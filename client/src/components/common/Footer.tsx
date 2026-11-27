@@ -153,15 +153,31 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Barra Inferior */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#5C5C5C]">
-          <p>© {currentYear} {config?.name || 'Horacio Loria'} — Todos los derechos reservados. Necochea, Argentina.</p>
-          <div className="flex items-center gap-4">
-            <Link to="/contacto" className="hover:text-[#8C8C88] transition-colors">
+        {/* Barra Inferior con Firma de Desarrollador */}
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#7A7A75] border-t border-[#262626]/80 mt-2">
+          <p className="text-center md:text-left">
+            © {currentYear} {config?.name || 'Horacio Loria'} — Todos los derechos reservados. Necochea, Argentina.
+          </p>
+
+          {/* Firma de Autor */}
+          <div className="flex items-center gap-1.5 text-center">
+            <span>Sitio desarrollado por</span>
+            <a
+              href="https://agustinpollan.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#C5A880] hover:text-white underline underline-offset-4 font-medium transition-colors inline-flex items-center gap-1"
+            >
+              <span>Agustín Pollán</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-4 text-center">
+            <Link to="/contacto" className="hover:text-white transition-colors">
               Términos & Contacto
             </Link>
-            <span>•</span>
-            <Link to="/admin" className="hover:text-white text-[#5C5C5C] transition-colors flex items-center gap-1">
+            <span className="text-[#3D3D3D]">•</span>
+            <Link to="/admin" className="hover:text-white text-[#7A7A75] transition-colors flex items-center gap-1">
               <span>Panel CMS</span>
             </Link>
           </div>
