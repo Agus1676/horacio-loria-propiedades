@@ -1,0 +1,123 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Property {
+  id             String          @id @default(uuid())
+  slug           String          @unique
+  title          String
+  description    String
+  operation      String          // "VENTA", "ALQUILER", "TEMPORARIO"
+  propertyType   String          // "CASA", "DEPARTAMENTO", "LOTE", "LOCAL", "CHALET", "OFICINA", "CAMPO"
+  price          Float?
+  currency       String          @default("USD") // "USD", "ARS"
+  consultPrice   Boolean         @default(false)
+  expenses       Float?          // Expensas en ARS
+  address        String
+  zone           String          // "Villa Balnearia", "Centro", "Parque Miguel Lillo", "Quequén", "Barrio Norte"
+  city           String          @default("Necochea")
+  state          String          @default("Buenos Aires")
+  latitude       Float?
+  longitude      Float?
+  totalSurface   Float?          // m²
+  coveredSurface Float?          // m²
+  rooms          Int?            // Ambientes
+  bedrooms       Int?            // Dormitorios
+  bathrooms      Int?            // Baños
+  garages        Int?            // Cocheras
+  age            Int?            // Antigüedad (años)
+  disposition    String?         // "Frente", "Contrafrente", "Lateral"
+  floor          String?         // "Planta Baja", "Piso 3", etc.
+  status         String          @default("DISPONIBLE") // "DISPONIBLE", "RESERVADO", "VENDIDO", "PAUSADO"
+  featured       Boolean         @default(false)
+  refCode        String          @unique // Código de referencia: "HL-101"
+  amenities      String          @default("[]") // JSON string de amenities
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  images         PropertyImage[]
+  inquiries      Inquiry[]
+}
+
+model PropertyImage {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url        String
+  isMain     Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model Inquiry {
+  id         String    @id @default(uuid())
+  propertyId String?
+  property   Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  name       String
+  email      String
+  phone      String
+  message    String
+  status     String    @default("NUEVA") // "NUEVA", "CONTACTADA", "ARCHIVADA"
+  notes      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model ValuationRequest {
+  id               String   @id @default(uuid())
+  name             String
+  email            String
+  phone            String
+  propertyType     String
+  address          String
+  zone             String?
+  desiredOperation String   @default("Venta") // "Venta", "Alquiler", "Tasación informativa"
+  approxSurface    Float?
+  rooms            Int?
+  comments         String?
+  status           String   @default("PENDIENTE") // "PENDIENTE", "CONTACTADA", "ARCHIVADA"
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model SiteConfig {
+  id                 String   @id @default("default")
+  name               String   @default("HORACIO LORIA")
+  subtitle           String   @default("Propiedades")
+  logoUrl            String?
+  heroImage          String?
+  heroTitle          String   @default("Bienes Raíces de Distinción en Necochea y Costa Atlántica")
+  heroSubtitle       String   @default("Asesoramiento inmobiliario con visión arquitectónica, transparencia y dedicación absoluta.")
+  aboutPhoto         String?
+  aboutTitle         String   @default("Trayectoria, Rigor Profesional y Compromiso")
+  aboutText          String   @default("Con una profunda vocación por el desarrollo urbano y el patrimonio arquitectónico de Necochea y Quequén, Horacio Loria Propiedades ofrece un servicio integral para la comercialización de residencias de alto nivel, departamentos con vista al mar y fracciones estratégicas.")
+  aboutMetrics       String   @default("[{\"label\":\"Años de Experiencia\",\"value\":\"+25\"},{\"label\":\"Operaciones Concretadas\",\"value\":\"+1.200\"},{\"label\":\"Satisfacción de Clientes\",\"value\":\"99%\"}]")
+  valuationCtaTitle  String   @default("¿Desea conocer el valor real de su inmueble?")
+  valuationCtaText   String   @default("Realizamos tasaciones profesionales fundamentadas en el mercado actual, garantizando confidencialidad y el mejor posicionamiento para su propiedad.")
+  matricula          String   @default("T° III F° 142 Col. Martilleros Necochea")
+  whatsappNumber     String   @default("2262 61-4161")
+  whatsappLinkNumber String   @default("5492262614161")
+  phone              String   @default("(02262) 42-5588")
+  email              String   @default("contacto@horacioloriapropiedades.com.ar")
+  address            String   @default("Calle 4 N° 3943, Necochea, Provincia de Buenos Aires")
+  hours              String   @default("De 9:00 a 16:00 hs")
+  instagram          String   @default("https://instagram.com/horacioloriapropiedades")
+  facebook           String   @default("https://facebook.com/horacioloriapropiedades")
+  googleMapsUrl      String   @default("https://maps.google.com/?q=Calle+4+3943+Necochea")
+  updatedAt          DateTime @updatedAt
+}
