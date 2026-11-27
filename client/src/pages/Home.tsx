@@ -67,8 +67,8 @@ export const Home: React.FC = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* 1. HERO INMERSIVO (85vh) */}
-      <section className="relative h-[85vh] min-h-[580px] max-h-[880px] w-full flex items-center justify-center overflow-hidden">
+      {/* 1. HERO INMERSIVO (75vh) */}
+      <section className="relative h-[75vh] min-h-[500px] max-h-[720px] w-full flex items-center justify-center overflow-hidden">
         {/* Imagen de Fondo Arquitectónica */}
         <div className="absolute inset-0 z-0">
           <img
@@ -81,14 +81,14 @@ export const Home: React.FC = () => {
         </div>
 
         {/* Contenido Central del Hero */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center pt-16">
-          <span className="text-white/80 text-[11px] sm:text-xs uppercase tracking-[0.3em] font-medium mb-3">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center pt-12">
+          <span className="text-white/80 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-medium mb-2.5">
             Necochea & Costa Atlántica
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-white font-medium tracking-tight max-w-4xl leading-tight">
+          <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl text-white font-medium tracking-tight max-w-4xl leading-tight">
             {config?.heroTitle || 'Bienes Raíces de Distinción en Necochea y Costa Atlántica'}
           </h1>
-          <p className="mt-4 text-xs sm:text-base text-stone-tag/90 font-light max-w-2xl leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm text-stone-tag/90 font-light max-w-2xl leading-relaxed">
             {config?.heroSubtitle || 'Asesoramiento inmobiliario con visión arquitectónica, transparencia y dedicación absoluta.'}
           </p>
 
@@ -168,14 +168,14 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 2. PROPIEDADES DESTACADAS */}
-      <section className="py-20 bg-alabaster border-b border-stone-border">
+      <section className="py-14 sm:py-16 bg-alabaster border-b border-stone-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
             <div>
               <span className="text-xs uppercase tracking-[0.24em] text-bronze font-semibold">
                 Selección Curada
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-semibold mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl text-charcoal font-semibold mt-1">
                 Propiedades Destacadas
               </h2>
             </div>
@@ -209,21 +209,21 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 3. COLECCIONES / ACCESOS RÁPIDOS */}
-      <section className="py-20 bg-surface border-b border-stone-border">
+      <section className="py-14 sm:py-16 bg-surface border-b border-stone-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <span className="text-xs uppercase tracking-[0.24em] text-bronze font-semibold">
               Tipologías
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-semibold mt-1">
+            <h2 className="font-serif text-2xl sm:text-3xl text-charcoal font-semibold mt-1">
               Colecciones Inmobiliarias
             </h2>
-            <p className="text-xs sm:text-sm text-stone-secondary font-light mt-3">
+            <p className="text-xs sm:text-sm text-stone-secondary font-light mt-2">
               Filtre rápidamente por la tipología y estilo de propiedad de su preferencia.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <Link
               to="/propiedades?propertyType=DEPARTAMENTO"
               className="group p-6 bg-alabaster border border-stone-border hover:border-bronze transition-all duration-300 flex flex-col justify-between"
@@ -280,22 +280,22 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 4. BLOQUE DE TASACIONES PROFESIONALES */}
-      <section className="py-20 bg-charcoal text-white relative overflow-hidden">
+      <section className="py-14 sm:py-16 bg-charcoal text-white relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="text-xs uppercase tracking-[0.24em] text-bronze-light font-semibold">
             Valoración Inmobiliaria
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold mt-3 max-w-3xl mx-auto leading-tight">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold mt-2.5 max-w-3xl mx-auto leading-tight">
             {config?.valuationCtaTitle || '¿Desea conocer el valor real de su inmueble?'}
           </h2>
-          <p className="mt-4 text-xs sm:text-base text-stone-light max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm text-stone-light max-w-2xl mx-auto font-light leading-relaxed">
             {config?.valuationCtaText ||
               'Realizamos tasaciones profesionales fundamentadas en el mercado actual, garantizando confidencialidad y el mejor posicionamiento para su propiedad.'}
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to="/tasaciones"
-              className="w-full sm:w-auto bg-bronze hover:bg-bronze-dark text-white px-8 py-3.5 text-xs uppercase tracking-[0.18em] font-medium transition-colors"
+              className="w-full sm:w-auto bg-bronze hover:bg-bronze-dark text-white px-7 py-3 text-xs uppercase tracking-[0.16em] font-medium transition-colors"
             >
               Solicitar Tasación Online
             </Link>
@@ -303,7 +303,7 @@ export const Home: React.FC = () => {
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto border border-white/30 hover:border-white text-white px-8 py-3.5 text-xs uppercase tracking-[0.18em] font-medium transition-colors flex items-center justify-center gap-2"
+              className="w-full sm:w-auto border border-white/30 hover:border-white text-white px-7 py-3 text-xs uppercase tracking-[0.16em] font-medium transition-colors flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 text-bronze-light" strokeWidth={1.5} />
               <span>Consultar por WhatsApp</span>
@@ -313,12 +313,12 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 5. SECCIÓN INSTITUCIONAL (NOSOTROS / TRAYECTORIA) */}
-      <section className="py-24 bg-alabaster">
+      <section className="py-16 sm:py-18 bg-alabaster">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Foto Institucional */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/5] bg-stone-tag overflow-hidden border border-stone-border shadow-card">
+              <div className="relative aspect-[4/5] bg-stone-tag overflow-hidden border border-stone-border shadow-card max-w-sm mx-auto lg:max-w-none">
                 <img
                   src={config?.aboutPhoto || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'}
                   alt="Horacio Loria Propiedades - Trayectoria"
@@ -327,14 +327,14 @@ export const Home: React.FC = () => {
               </div>
               {/* Badge de Matrícula */}
               {config?.matricula && (
-                <div className="absolute -bottom-5 right-4 sm:right-6 bg-surface p-4 border border-stone-border shadow-elevated max-w-xs">
+                <div className="absolute -bottom-4 right-2 sm:right-4 bg-surface p-3 border border-stone-border shadow-elevated max-w-xs">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-bronze shrink-0" strokeWidth={1.5} />
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-stone-secondary font-medium">
+                    <ShieldCheck className="w-3.5 h-3.5 text-bronze shrink-0" strokeWidth={1.5} />
+                    <span className="text-[9px] uppercase tracking-[0.16em] text-stone-secondary font-medium">
                       Matrícula Oficial
                     </span>
                   </div>
-                  <p className="text-xs font-serif font-bold text-charcoal mt-1">
+                  <p className="text-[11px] font-serif font-bold text-charcoal mt-0.5">
                     {config.matricula}
                   </p>
                 </div>
@@ -346,32 +346,32 @@ export const Home: React.FC = () => {
               <span className="text-xs uppercase tracking-[0.24em] text-bronze font-semibold">
                 Sobre la Inmobiliaria
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-charcoal font-semibold mt-2 leading-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl text-charcoal font-semibold mt-1.5 leading-tight">
                 {config?.aboutTitle || 'Trayectoria, Rigor Profesional y Compromiso'}
               </h2>
-              <p className="mt-6 text-xs sm:text-sm text-stone-secondary font-light leading-relaxed whitespace-pre-line">
+              <p className="mt-4 text-xs sm:text-sm text-stone-secondary font-light leading-relaxed whitespace-pre-line">
                 {config?.aboutText ||
                   'Con una profunda vocación por el desarrollo urbano y el patrimonio arquitectónico de Necochea y Quequén, Horacio Loria Propiedades ofrece un servicio integral para la comercialización de residencias de alto nivel, departamentos con vista al mar y fracciones estratégicas.'}
               </p>
 
               {/* Grilla de Métricas Dinámicas */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10 pt-8 border-t border-stone-border">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-stone-border">
                 {metricsList.map((metric, idx) => (
                   <div key={idx} className="flex flex-col">
-                    <span className="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">
+                    <span className="font-serif text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
                       {metric.value}
                     </span>
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-stone-secondary mt-1">
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-stone-secondary mt-0.5">
                       {metric.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-10">
+              <div className="mt-8">
                 <Link
                   to="/nosotros"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-charcoal hover:text-bronze border-b border-charcoal hover:border-bronze pb-1 transition-colors"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-charcoal hover:text-bronze border-b border-charcoal hover:border-bronze pb-0.5 transition-colors"
                 >
                   <span>Conocer más sobre nuestra trayectoria</span>
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />

@@ -31,8 +31,8 @@ export const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-alabaster/95 backdrop-blur-md shadow-subtle border-b border-stone-border py-3.5'
-            : 'bg-alabaster/90 backdrop-blur-sm border-b border-stone-border/60 py-4.5'
+            ? 'bg-alabaster/95 backdrop-blur-md shadow-subtle border-b border-stone-border py-2.5'
+            : 'bg-alabaster/90 backdrop-blur-sm border-b border-stone-border/60 py-3'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,14 +43,14 @@ export const Header: React.FC = () => {
                 <img
                   src={config.logoUrl}
                   alt={config.name || 'Horacio Loria Propiedades'}
-                  className="h-10 w-auto max-w-[190px] object-contain transition-transform group-hover:scale-[1.01]"
+                  className="h-8 w-auto max-w-[170px] object-contain transition-transform group-hover:scale-[1.01]"
                 />
               ) : (
                 <div className="flex flex-col">
-                  <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.12em] text-charcoal uppercase leading-none">
+                  <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-charcoal uppercase leading-none">
                     {config?.name || 'HORACIO LORIA'}
                   </span>
-                  <span className="text-[10px] sm:text-xs tracking-[0.28em] text-stone-secondary uppercase font-medium mt-1">
+                  <span className="text-[9px] sm:text-[10px] tracking-[0.28em] text-stone-secondary uppercase font-medium mt-0.5">
                     {config?.subtitle || 'Propiedades'}
                   </span>
                 </div>

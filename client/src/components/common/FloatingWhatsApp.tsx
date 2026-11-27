@@ -29,9 +29,9 @@ export const FloatingWhatsApp: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escribinos por WhatsApp"
-        className="w-12 h-12 sm:w-13 sm:h-13 bg-forest hover:bg-forest-dark text-white rounded-full flex items-center justify-center shadow-card hover:shadow-elevated transition-all duration-300 transform group-hover:scale-105 border border-forest-light/40"
+        className="w-11 h-11 sm:w-12 sm:h-12 bg-forest hover:bg-forest-dark text-white rounded-full flex items-center justify-center shadow-card hover:shadow-elevated transition-all duration-300 transform group-hover:scale-105 border border-forest-light/40"
       >
-        <MessageCircle className="w-6 h-6" strokeWidth={1.5} />
+        <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
       </a>
     </aside>
   );
