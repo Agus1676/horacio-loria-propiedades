@@ -2,9 +2,12 @@
   "name": "horacio-loria-propiedades",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Plataforma web boutique y CMS integral para Horacio Loria Propiedades",
   "scripts": {
-    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "node serve.js",
+    "dev": "node serve.js",
+    "dev:split": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
     "build": "npm run build --prefix client",

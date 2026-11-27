@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 
@@ -44,6 +45,25 @@ app.use('/api/admin', statsRoutes);
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// Servir Frontend compilado (Vite / React) unificado en el mismo servidor
+const candidateDistPaths = [
+  path.resolve(process.cwd(), '../client/dist'),
+  path.resolve(process.cwd(), 'client/dist'),
+  path.resolve(process.cwd(), 'dist/client'),
+];
+const clientDist = candidateDistPaths.find((p) => fs.existsSync(p));
+
+if (clientDist) {
+  console.log(`[Horacio Loria] Frontend detectado en ${clientDist}, sirviendo en el mismo puerto.`);
+  app.use(express.static(clientDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
 
 // Manejador 404 para rutas API inexistentes
 app.use('/api/*', (_req, res) => {
