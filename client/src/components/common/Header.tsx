@@ -31,8 +31,8 @@ export const Header: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-alabaster/95 backdrop-blur-md shadow-subtle border-b border-stone-border py-2.5'
-            : 'bg-alabaster/90 backdrop-blur-sm border-b border-stone-border/60 py-3'
+            ? 'bg-white/95 backdrop-blur-md shadow-subtle border-b border-stone-border/80 py-2.5'
+            : 'bg-white/90 backdrop-blur-sm border-b border-stone-border/50 py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,7 +50,7 @@ export const Header: React.FC = () => {
                   <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-charcoal uppercase leading-none">
                     {config?.name || 'HORACIO LORIA'}
                   </span>
-                  <span className="text-[9px] sm:text-[10px] tracking-[0.28em] text-stone-secondary uppercase font-medium mt-0.5">
+                  <span className="text-[9px] tracking-[0.28em] text-[#8C7355] uppercase font-semibold mt-0.5">
                     {config?.subtitle || 'Propiedades'}
                   </span>
                 </div>
@@ -99,9 +99,9 @@ export const Header: React.FC = () => {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-2 border border-bronze/40 hover:border-bronze px-3.5 py-1.5 rounded-none text-xs font-medium uppercase tracking-[0.12em] text-charcoal hover:bg-bronze hover:text-white transition-all duration-300"
+                className="hidden sm:inline-flex items-center gap-2 border border-[#8C7355]/40 hover:border-[#8C7355] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal hover:bg-[#8C7355] hover:text-white transition-all duration-300"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-bronze group-hover:text-white" strokeWidth={1.5} />
+                <MessageCircle className="w-3.5 h-3.5 text-[#8C7355] group-hover:text-white" strokeWidth={1.5} />
                 <span>{config?.whatsappNumber || '2262 61-4161'}</span>
               </a>
 
@@ -168,7 +168,7 @@ export const Header: React.FC = () => {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-charcoal text-white text-center py-3 text-xs uppercase tracking-[0.18em] font-medium hover:bg-bronze transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-[#8C7355] text-white text-center py-3 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#725C43] transition-colors flex items-center justify-center gap-2"
           >
             <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
             <span>Consultar por WhatsApp</span>
