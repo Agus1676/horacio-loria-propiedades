@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   const waLink = `https://wa.me/${config?.whatsappLinkNumber || '5492262614161'}?text=${encodeURIComponent(
-    'Hola, quiero hacer una consulta desde la web de Horacio Loria Propiedades.'
+    'Hola Horacio Loria Propiedades, quiero consultar disponibilidad de alquiler temporal en Necochea.'
   )}`;
 
   return (
@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
               {config?.logoUrl ? (
                 <img
                   src={config.logoUrl}
-                  alt={config.name || 'Horacio Loria Propiedades'}
+                  alt={config.name || 'Horacio Loria Alquileres Temporales'}
                   className="h-7 w-auto object-contain brightness-0 invert opacity-95"
                 />
               ) : (
@@ -30,14 +30,14 @@ export const Footer: React.FC = () => {
                   <span className="font-serif text-base font-bold tracking-[0.14em] text-white uppercase leading-none">
                     {config?.name || 'HORACIO LORIA'}
                   </span>
-                  <span className="text-[9px] tracking-[0.24em] text-[#C5A880] uppercase font-medium mt-0.5">
-                    {config?.subtitle || 'Propiedades'}
+                  <span className="text-[9px] tracking-[0.22em] text-[#C5A880] uppercase font-medium mt-0.5">
+                    {config?.subtitle || 'Alquileres Temporales'}
                   </span>
                 </div>
               )}
             </Link>
             <p className="text-[11px] text-[#8C8C88] leading-relaxed max-w-sm font-light">
-              Bienes raíces de distinción y gestión inmobiliaria integral en Necochea y Quequén. Asesoramiento con rigor técnico y criterio arquitectónico.
+              Especialistas en alquileres temporales en Necochea y Quequén. Departamentos frente al mar, casas y chalets verificados con atención personal.
             </p>
             {config?.matricula && (
               <div className="flex items-center gap-1.5 pt-0.5 text-[10px] text-[#7A7A75]">
@@ -50,22 +50,12 @@ export const Footer: React.FC = () => {
           {/* Columna 2: Navegación (2 cols) */}
           <div className="lg:col-span-2 flex flex-col gap-1.5">
             <span className="text-[10px] tracking-[0.18em] uppercase font-semibold text-white/90">
-              Explorar
+              Alojamientos
             </span>
             <ul className="flex flex-col gap-1 text-[11px] text-[#8C8C88]">
               <li>
-                <Link to="/propiedades?operation=VENTA" className="hover:text-white transition-colors">
-                  Propiedades en Venta
-                </Link>
-              </li>
-              <li>
-                <Link to="/propiedades?operation=ALQUILER" className="hover:text-white transition-colors">
-                  Propiedades en Alquiler
-                </Link>
-              </li>
-              <li>
                 <Link to="/propiedades?propertyType=DEPARTAMENTO" className="hover:text-white transition-colors">
-                  Departamentos Frente al Mar
+                  Departamentos
                 </Link>
               </li>
               <li>
@@ -74,8 +64,18 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/propiedades?propertyType=CHALET" className="hover:text-white transition-colors">
+                  Chalets Familiares
+                </Link>
+              </li>
+              <li>
+                <Link to="/propiedades?zone=Villa+Balnearia" className="hover:text-white transition-colors">
+                  Villa Balnearia
+                </Link>
+              </li>
+              <li>
                 <Link to="/tasaciones" className="hover:text-white transition-colors">
-                  Tasaciones Profesionales
+                  Publicá tu Propiedad
                 </Link>
               </li>
               <li>
@@ -118,16 +118,16 @@ export const Footer: React.FC = () => {
           {/* Columna 4: Canal Directo & WhatsApp (3 cols) */}
           <div className="lg:col-span-3 flex flex-col gap-2">
             <span className="text-[10px] tracking-[0.18em] uppercase font-semibold text-white/90">
-              Canal Directo
+              Reservas & Consultas
             </span>
             <p className="text-[11px] text-[#8C8C88] font-light leading-relaxed">
-              Respuestas ágiles para consultas comerciales, visitas a propiedades o coordinación de tasaciones.
+              Consultá fechas, disponibilidad y tarifas por día, semana o quincena directamente por WhatsApp.
             </p>
             <a
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#8C7355] hover:bg-[#725C43] text-white py-2 px-3 text-[11px] uppercase tracking-[0.12em] font-medium transition-colors self-start rounded-xs"
+              className="inline-flex items-center justify-center gap-2 bg-[#8C7355] hover:bg-[#725C43] text-white py-2 px-3 text-[11px] uppercase tracking-[0.12em] font-medium transition-colors self-start"
             >
               <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
               <span>WhatsApp: {config?.whatsappNumber || '2262 61-4161'}</span>
@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-6 h-6 rounded-xs border border-[#2a2a2a] hover:border-[#8C7355] flex items-center justify-center text-[#8C8C88] hover:text-white transition-colors"
+                  className="w-6 h-6 border border-[#2a2a2a] hover:border-[#8C7355] flex items-center justify-center text-[#8C8C88] hover:text-white transition-colors"
                 >
                   <Instagram className="w-3 h-3" strokeWidth={1.5} />
                 </a>
@@ -152,7 +152,7 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="w-6 h-6 rounded-xs border border-[#2a2a2a] hover:border-[#8C7355] flex items-center justify-center text-[#8C8C88] hover:text-white transition-colors"
+                  className="w-6 h-6 border border-[#2a2a2a] hover:border-[#8C7355] flex items-center justify-center text-[#8C8C88] hover:text-white transition-colors"
                 >
                   <Facebook className="w-3 h-3" strokeWidth={1.5} />
                 </a>
@@ -164,7 +164,7 @@ export const Footer: React.FC = () => {
         {/* Sub-Footer Compacto con Firma de Autor */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[10px] text-[#70706B]">
           <p className="text-center sm:text-left">
-            © {currentYear} {config?.name || 'HORACIO LORIA'} — Todos los derechos reservados. Necochea, Argentina.
+            © {currentYear} {config?.name || 'HORACIO LORIA'} — Alquileres Temporales en Necochea.
           </p>
 
           {/* Firma de Autor Agustín Pollán */}
@@ -182,7 +182,7 @@ export const Footer: React.FC = () => {
 
           <div className="flex items-center gap-3 text-center">
             <Link to="/contacto" className="hover:text-white transition-colors">
-              Términos & Contacto
+              Contacto
             </Link>
             <span className="text-[#333333]">&bull;</span>
             <Link to="/admin" className="hover:text-white text-[#70706B] transition-colors">

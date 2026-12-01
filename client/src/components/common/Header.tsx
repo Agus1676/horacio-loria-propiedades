@@ -17,13 +17,12 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Cerrar menú mobile al cambiar de ruta
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
   const waLink = `https://wa.me/${config?.whatsappLinkNumber || '5492262614161'}?text=${encodeURIComponent(
-    'Hola, quiero hacer una consulta desde la web de Horacio Loria Propiedades.'
+    'Hola Horacio Loria Propiedades, quiero consultar disponibilidad de alquiler temporal en Necochea.'
   )}`;
 
   return (
@@ -42,7 +41,7 @@ export const Header: React.FC = () => {
               {config?.logoUrl ? (
                 <img
                   src={config.logoUrl}
-                  alt={config.name || 'Horacio Loria Propiedades'}
+                  alt={config.name || 'Horacio Loria Alquileres Temporales'}
                   className="h-8 w-auto max-w-[170px] object-contain transition-transform group-hover:scale-[1.01]"
                 />
               ) : (
@@ -50,8 +49,8 @@ export const Header: React.FC = () => {
                   <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-charcoal uppercase leading-none">
                     {config?.name || 'HORACIO LORIA'}
                   </span>
-                  <span className="text-[9px] tracking-[0.28em] text-[#8C7355] uppercase font-semibold mt-0.5">
-                    {config?.subtitle || 'Propiedades'}
+                  <span className="text-[9px] tracking-[0.24em] text-[#8C7355] uppercase font-semibold mt-0.5">
+                    {config?.subtitle || 'Alquileres Temporales'}
                   </span>
                 </div>
               )}
@@ -61,23 +60,23 @@ export const Header: React.FC = () => {
             <nav className="hidden md:flex items-center gap-8">
               <Link
                 to="/propiedades"
-                className={`text-xs uppercase tracking-[0.18em] font-medium transition-colors hover:text-bronze ${
+                className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors hover:text-bronze ${
                   location.pathname === '/propiedades' ? 'text-bronze font-semibold' : 'text-charcoal'
                 }`}
               >
-                Propiedades
+                Alojamientos
               </Link>
               <Link
                 to="/tasaciones"
-                className={`text-xs uppercase tracking-[0.18em] font-medium transition-colors hover:text-bronze ${
+                className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors hover:text-bronze ${
                   location.pathname === '/tasaciones' ? 'text-bronze font-semibold' : 'text-charcoal'
                 }`}
               >
-                Tasaciones
+                Propietarios
               </Link>
               <Link
                 to="/nosotros"
-                className={`text-xs uppercase tracking-[0.18em] font-medium transition-colors hover:text-bronze ${
+                className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors hover:text-bronze ${
                   location.pathname === '/nosotros' ? 'text-bronze font-semibold' : 'text-charcoal'
                 }`}
               >
@@ -85,7 +84,7 @@ export const Header: React.FC = () => {
               </Link>
               <Link
                 to="/contacto"
-                className={`text-xs uppercase tracking-[0.18em] font-medium transition-colors hover:text-bronze ${
+                className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors hover:text-bronze ${
                   location.pathname === '/contacto' ? 'text-bronze font-semibold' : 'text-charcoal'
                 }`}
               >
@@ -99,9 +98,9 @@ export const Header: React.FC = () => {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-2 border border-[#8C7355]/40 hover:border-[#8C7355] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal hover:bg-[#8C7355] hover:text-white transition-all duration-300"
+                className="hidden sm:inline-flex items-center gap-2 border border-[#8C7355]/40 hover:border-[#8C7355] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal hover:bg-[#8C7355] hover:text-white transition-all duration-300 group"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#8C7355] group-hover:text-white" strokeWidth={1.5} />
+                <MessageCircle className="w-3.5 h-3.5 text-[#8C7355] group-hover:text-white transition-colors" strokeWidth={1.5} />
                 <span>{config?.whatsappNumber || '2262 61-4161'}</span>
               </a>
 
@@ -133,14 +132,14 @@ export const Header: React.FC = () => {
             to="/propiedades"
             className="font-serif text-2xl text-charcoal hover:text-bronze flex items-center justify-between"
           >
-            <span>Propiedades</span>
+            <span>Alojamientos</span>
             <ArrowUpRight className="w-5 h-5 text-stone-secondary" strokeWidth={1.5} />
           </Link>
           <Link
             to="/tasaciones"
             className="font-serif text-2xl text-charcoal hover:text-bronze flex items-center justify-between"
           >
-            <span>Tasaciones</span>
+            <span>Publicá tu Propiedad</span>
             <ArrowUpRight className="w-5 h-5 text-stone-secondary" strokeWidth={1.5} />
           </Link>
           <Link
@@ -171,7 +170,7 @@ export const Header: React.FC = () => {
             className="w-full bg-[#8C7355] text-white text-center py-3 text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#725C43] transition-colors flex items-center justify-center gap-2"
           >
             <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
-            <span>Consultar por WhatsApp</span>
+            <span>Consultar Disponibilidad</span>
           </a>
         </div>
       </div>

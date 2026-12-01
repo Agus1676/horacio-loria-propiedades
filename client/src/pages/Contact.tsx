@@ -53,7 +53,7 @@ export const Contact: React.FC = () => {
             Contacto & Ubicación
           </h1>
           <p className="mt-3 text-xs sm:text-base text-stone-secondary font-light leading-relaxed">
-            Estamos a su entera disposición para responder consultas comerciales, tasar propiedades o programar visitas guiadas.
+            Consultanos por disponibilidad de fechas, tarifas por noche o quincena, o cómo sumar tu propiedad a nuestra cartera de alquileres temporales.
           </p>
         </div>
 

@@ -34,7 +34,10 @@ export const PropertyDetail: React.FC = () => {
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 
-  // Estados del Formulario de Consulta Rápida
+  // Estados del Formulario de Consulta Rápida y Fechas (Alquiler Temporal)
+  const [checkIn, setCheckIn] = useState<string>('');
+  const [checkOut, setCheckOut] = useState<string>('');
+  const [guests, setGuests] = useState<string>('2');
   const [inquiryName, setInquiryName] = useState<string>('');
   const [inquiryEmail, setInquiryEmail] = useState<string>('');
   const [inquiryPhone, setInquiryPhone] = useState<string>('');
@@ -51,7 +54,7 @@ export const PropertyDetail: React.FC = () => {
         const data = await propertiesApi.getBySlugOrId(slug);
         setProperty(data);
         setInquiryMessage(
-          `Hola Horacio Loria Propiedades, me interesa recibir más información y coordinar una visita para la propiedad "${data.title}" (Ref: ${data.refCode}).`
+          `Hola Horacio Loria Propiedades, quiero consultar disponibilidad y tarifa para "${data.title}" (Ref: ${data.refCode}).`
         );
       } catch (err: any) {
         console.error('Error al cargar propiedad:', err);
@@ -112,8 +115,10 @@ export const PropertyDetail: React.FC = () => {
     ? property.images
     : [{ id: '1', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0, propertyId: property.id }];
 
+  const isTemporal = property.operation === 'TEMPORARIO';
+
   const formatPrice = () => {
-    if (property.consultPrice || !property.price) return 'Consultar Precio';
+    if (property.consultPrice || !property.price) return 'Consultar Tarifa';
     return `${property.currency} ${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(property.price)}`;
   };
 
@@ -125,21 +130,28 @@ export const PropertyDetail: React.FC = () => {
     }
   })();
 
-  // Mensaje y Link de WhatsApp Dinámico para esta propiedad
+  // Mensaje y Link de WhatsApp Dinámico para Alquiler Temporal
   const propertyUrl = typeof window !== 'undefined' ? window.location.href : `https://horacioloriapropiedades.com.ar/propiedades/${property.slug}`;
-  const dynamicWaText = `Hola Horacio Loria Propiedades, me interesa la propiedad "${property.title}" (Ref: ${property.refCode}) publicada a ${formatPrice()} en ${propertyUrl}`;
+  const datesPart = checkIn || checkOut
+    ? ` | Fechas: ${checkIn || 'A definir'} al ${checkOut || 'A definir'} | Huéspedes: ${guests}`
+    : ` | Huéspedes: ${guests}`;
+  const ratePart = isTemporal && !property.consultPrice && property.price ? `${formatPrice()} / noche` : formatPrice();
+  const dynamicWaText = `Hola Horacio Loria Propiedades, consulto disponibilidad para "${property.title}" (Ref: ${property.refCode}, ${ratePart})${datesPart}. Link: ${propertyUrl}`;
   const waLink = `https://wa.me/${config?.whatsappLinkNumber || '5492262614161'}?text=${encodeURIComponent(dynamicWaText)}`;
 
   const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmittingInquiry(true);
     try {
+      const fullMessage = checkIn || checkOut
+        ? `[Ingreso: ${checkIn || 'A definir'} | Salida: ${checkOut || 'A definir'} | Huéspedes: ${guests}]\n${inquiryMessage}`
+        : `[Huéspedes: ${guests}]\n${inquiryMessage}`;
       await inquiriesApi.create({
         propertyId: property.id,
         name: inquiryName,
         email: inquiryEmail,
         phone: inquiryPhone,
-        message: inquiryMessage,
+        message: fullMessage,
       });
       setInquirySuccess(true);
       setInquiryName('');
@@ -217,10 +229,13 @@ export const PropertyDetail: React.FC = () => {
               <MapPin className="w-4 h-4 text-bronze shrink-0" strokeWidth={1.5} />
               <span>{property.address}, {property.zone}, {property.city}</span>
             </div>
-            <div className="flex items-baseline gap-2">
+            <div className="flex items-baseline gap-1.5">
               <span className="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
                 {formatPrice()}
               </span>
+              {isTemporal && !property.consultPrice && property.price ? (
+                <span className="text-xs sm:text-sm text-stone-secondary font-medium">/ noche</span>
+              ) : null}
               {property.expenses ? (
                 <span className="text-xs text-stone-secondary font-medium">
                   + Expensas: ARS ${new Intl.NumberFormat('es-AR').format(property.expenses)}
@@ -438,12 +453,58 @@ export const PropertyDetail: React.FC = () => {
           {/* COLUMNA DERECHA (SIDEBAR STICKY DE CONTACTO Y WHATSAPP) */}
           <aside className="lg:col-span-4">
             <div className="sticky top-28 bg-surface p-6 sm:p-7 border border-stone-border shadow-elevated">
-              <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-stone-secondary block mb-1">
-                Atención Directa
+              <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-bronze block mb-1">
+                Reserva & Disponibilidad
               </span>
               <h3 className="font-serif text-2xl font-bold text-charcoal mb-4">
-                ¿Le interesa esta propiedad?
+                Consultá tus fechas
               </h3>
+
+              {/* Selector de Fechas y Huéspedes para Alquiler Temporal */}
+              <div className="grid grid-cols-2 gap-2.5 mb-3">
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.12em] text-stone-secondary font-medium mb-1">
+                    Ingreso
+                  </label>
+                  <input
+                    type="date"
+                    value={checkIn}
+                    onChange={(e) => setCheckIn(e.target.value)}
+                    className="w-full bg-alabaster border border-stone-border text-xs text-charcoal p-2 focus:outline-none focus:border-bronze"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.12em] text-stone-secondary font-medium mb-1">
+                    Salida
+                  </label>
+                  <input
+                    type="date"
+                    value={checkOut}
+                    onChange={(e) => setCheckOut(e.target.value)}
+                    className="w-full bg-alabaster border border-stone-border text-xs text-charcoal p-2 focus:outline-none focus:border-bronze"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-[10px] uppercase tracking-[0.12em] text-stone-secondary font-medium mb-1">
+                  Cantidad de Huéspedes
+                </label>
+                <select
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="w-full bg-alabaster border border-stone-border text-xs text-charcoal p-2 focus:outline-none focus:border-bronze"
+                >
+                  <option value="1">1 persona</option>
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="5">5 personas</option>
+                  <option value="6">6 personas</option>
+                  <option value="7">7 personas</option>
+                  <option value="8+">8 o más personas</option>
+                </select>
+              </div>
 
               {/* BOTÓN PRINCIPAL DE WHATSAPP DINÁMICO */}
               <a
@@ -452,8 +513,8 @@ export const PropertyDetail: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-full bg-[#1B3B2B] hover:bg-[#142C20] text-white py-3.5 px-4 text-xs uppercase tracking-[0.16em] font-medium transition-colors flex items-center justify-center gap-2.5 mb-6 text-center shadow-subtle"
               >
-                <MessageCircle className="w-4 h-4 text-[#8C7355]" strokeWidth={1.5} />
-                <span>Consultar por WhatsApp</span>
+                <MessageCircle className="w-4 h-4 text-[#C5A880]" strokeWidth={1.5} />
+                <span>Consultar Disponibilidad</span>
               </a>
 
               <div className="relative flex py-2 items-center">
@@ -553,7 +614,9 @@ export const PropertyDetail: React.FC = () => {
       {/* BARRA INFERIOR FIJA EN MOBILE */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md border-t border-stone-border p-3 px-4 flex items-center justify-between gap-4 shadow-elevated">
         <div className="flex flex-col">
-          <span className="text-[10px] uppercase tracking-[0.12em] text-stone-secondary">Valor</span>
+          <span className="text-[10px] uppercase tracking-[0.12em] text-stone-secondary">
+            {isTemporal ? 'Tarifa / noche' : 'Valor'}
+          </span>
           <span className="font-serif text-lg font-bold text-charcoal">{formatPrice()}</span>
         </div>
         <a
@@ -562,8 +625,8 @@ export const PropertyDetail: React.FC = () => {
           rel="noopener noreferrer"
           className="bg-[#1B3B2B] hover:bg-[#142C20] text-white py-2.5 px-5 text-xs uppercase tracking-[0.14em] font-medium flex items-center gap-2"
         >
-          <MessageCircle className="w-4 h-4 text-[#8C7355]" strokeWidth={1.5} />
-          <span>WhatsApp</span>
+          <MessageCircle className="w-4 h-4 text-[#C5A880]" strokeWidth={1.5} />
+          <span>Disponibilidad</span>
         </a>
       </div>
 

@@ -87,10 +87,10 @@ export const Properties: React.FC = () => {
         <div className="border-b border-stone-border pb-8 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs uppercase tracking-[0.24em] text-bronze font-semibold">
-              Bienes Raíces en Necochea & Quequén
+              Alquileres Temporales en Necochea & Quequén
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl text-charcoal font-semibold mt-1">
-              Catálogo de Propiedades
+              Alojamientos Disponibles
             </h1>
           </div>
 

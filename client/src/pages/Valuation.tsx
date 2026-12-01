@@ -12,7 +12,7 @@ export const Valuation: React.FC = () => {
   const [propertyType, setPropertyType] = useState('DEPARTAMENTO');
   const [address, setAddress] = useState('');
   const [zone, setZone] = useState('');
-  const [desiredOperation, setDesiredOperation] = useState('Venta');
+  const [desiredOperation, setDesiredOperation] = useState('Alquiler Temporal');
   const [approxSurface, setApproxSurface] = useState('');
   const [rooms, setRooms] = useState('');
   const [comments, setComments] = useState('');
@@ -38,14 +38,14 @@ export const Valuation: React.FC = () => {
       });
       setSuccess(true);
     } catch (err) {
-      console.error('Error al enviar tasación:', err);
+      console.error('Error al enviar solicitud:', err);
       alert('Ocurrió un error al enviar su solicitud. Puede contactarnos directamente por WhatsApp.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const waText = `Hola Horacio Loria Propiedades, quiero solicitar la tasación de una propiedad en Necochea/Quequén (${desiredOperation} de ${propertyType} en ${address || 'Necochea'}).`;
+  const waText = `Hola Horacio Loria Propiedades, soy propietario y quiero sumar mi propiedad para ${desiredOperation} en Necochea/Quequén (${propertyType} en ${address || 'Necochea'}).`;
   const waLink = `https://wa.me/${config?.whatsappLinkNumber || '5492262614161'}?text=${encodeURIComponent(waText)}`;
 
   return (
@@ -54,27 +54,27 @@ export const Valuation: React.FC = () => {
         {/* Encabezado Editorial */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-xs uppercase tracking-[0.24em] text-bronze font-semibold">
-            Servicio Profesional
+            Para Propietarios
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-charcoal mt-2 leading-tight">
-            Tasaciones de Propiedades en Necochea & Quequén
+            Publicá tu Propiedad en Alquiler Temporal
           </h1>
           <p className="mt-4 text-xs sm:text-base text-stone-secondary font-light leading-relaxed">
-            Determinamos el valor real de mercado de su inmueble combinando análisis comparativo de mercado, rigor técnico y profundo conocimiento zonal.
+            Sumá tu departamento, casa o chalet a nuestra cartera en Necochea y Quequén. Nos ocupamos de las consultas, reservas, entrega de llaves y cuidado del inmueble.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Formulario de Tasación */}
+          {/* Formulario para Propietarios */}
           <div className="lg:col-span-8 bg-surface p-6 sm:p-10 border border-stone-border shadow-subtle">
             {success ? (
               <div className="text-center py-8">
                 <CheckCircle2 className="w-12 h-12 text-bronze mx-auto mb-4" strokeWidth={1.5} />
                 <h3 className="font-serif text-2xl font-bold text-charcoal mb-2">
-                  Solicitud de Tasación Recibida
+                  Solicitud Recibida
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-secondary max-w-md mx-auto mb-6 leading-relaxed">
-                  Muchas gracias por confiar en Horacio Loria Propiedades. Nuestro equipo técnico analizará los datos de su inmueble y se comunicará con usted para coordinar una inspección ocular o brindarle una primera estimación fundada.
+                  Muchas gracias por confiar en Horacio Loria Propiedades. Nos comunicaremos a la brevedad para coordinar una visita, fotografiar el inmueble y sumarlo a nuestra cartera de alquileres temporales.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-3">
                   <a
@@ -133,9 +133,9 @@ export const Valuation: React.FC = () => {
                         onChange={(e) => setDesiredOperation(e.target.value)}
                         className="w-full bg-alabaster border border-stone-border text-xs text-charcoal p-2.5 focus:outline-none focus:border-bronze"
                       >
-                        <option value="Venta">Deseo Vender</option>
-                        <option value="Alquiler">Deseo Alquilar</option>
-                        <option value="Tasación informativa">Tasación Informativa / Sucesión</option>
+                        <option value="Alquiler Temporal">Alquiler Temporal (Verano / Escapadas)</option>
+                        <option value="Alquiler Todo el Año">Alquiler Temporal Todo el Año</option>
+                        <option value="Consulta General">Otra Consulta de Propietario</option>
                       </select>
                     </div>
 

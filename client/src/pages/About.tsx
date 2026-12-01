@@ -33,7 +33,7 @@ export const About: React.FC = () => {
             {config?.aboutTitle || 'Trayectoria, Rigor Profesional y Compromiso'}
           </h1>
           <p className="mt-4 text-xs sm:text-base text-stone-secondary font-light leading-relaxed">
-            Especialistas en bienes raíces de alto nivel y desarrollo inmobiliario en Necochea y Quequén.
+            Especialistas en alquileres temporales en Necochea y Quequén. Respaldo, verificación y atención personalizada durante toda tu estadía.
           </p>
         </div>
 

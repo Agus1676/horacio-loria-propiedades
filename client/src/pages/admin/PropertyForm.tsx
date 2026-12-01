@@ -18,21 +18,21 @@ const COMMON_AMENITIES = [
   'Vista al mar',
   'Balcón terraza con parrilla',
   'Cochera cubierta',
-  'Calefacción por losa radiante',
-  'Doble Vidriado Hermético (DVH)',
-  'Seguridad y cámaras 24hs',
-  'Baulera individual',
-  'Apto crédito',
-  'Piscina climatizada',
-  'Gran parque arbolado',
-  'Galería con parrilla techada',
-  'Hogar a leña de diseño',
-  'Riego por aspersión',
-  'Calefacción central',
-  'Gas natural instalado',
+  'Wi-Fi fibra óptica',
+  'Aire acondicionado',
+  'Smart TV',
+  'Piscina con solárium',
+  'Gran parque cercado',
+  'Quincho con parrilla',
+  'Lavarropas automático',
+  'Ropa blanca opcional',
+  'Acepta mascotas (Pet Friendly)',
+  'A 1 cuadra de la playa',
+  'Microondas y cafetera',
+  'Vajilla completa',
   'Edificio con ascensor',
-  'Electricidad trifásica',
-  'Lavadero independiente',
+  'Calefacción',
+  'Ducha exterior post-playa',
 ];
 
 export const PropertyForm: React.FC = () => {
@@ -47,7 +47,7 @@ export const PropertyForm: React.FC = () => {
   // Datos del Formulario
   const [title, setTitle] = useState('');
   const [refCode, setRefCode] = useState('');
-  const [operation, setOperation] = useState<'VENTA' | 'ALQUILER' | 'TEMPORARIO'>('VENTA');
+  const [operation, setOperation] = useState<'VENTA' | 'ALQUILER' | 'TEMPORARIO'>('TEMPORARIO');
   const [propertyType, setPropertyType] = useState('DEPARTAMENTO');
   const [currency, setCurrency] = useState<'USD' | 'ARS'>('USD');
   const [price, setPrice] = useState<string>('');
