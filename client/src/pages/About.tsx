@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { ShieldCheck } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { AboutMetric } from '../types';
-import { EASE, buildWaLink } from '../lib/motion';
+import { buildWaLink } from '../lib/motion';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 export const About: React.FC = () => {
   const { config } = useSiteConfig();
@@ -26,55 +27,66 @@ export const About: React.FC = () => {
   );
 
   return (
-    <div className="bg-white text-obsidian pt-28">
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-hairline">
-        <p className="mono-label text-obsidian/50 mb-5">Estudio & Trayectoria</p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="display display-xl !font-light max-w-4xl"
-        >
-          {config?.aboutTitle || 'Respaldo, confianza y atención directa en cada estadía.'}
-        </motion.h1>
-      </section>
-
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-        <div className="lg:col-span-5">
-          <div className="aspect-[4/5] bg-paper overflow-hidden border border-hairline">
-            <img
-              src={config?.aboutPhoto || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'}
-              alt={config?.name || 'Horacio Loria'}
-              className="w-full h-full object-cover"
-            />
-          </div>
-          {config?.matricula && (
-            <p className="mono-label text-obsidian/55 mt-4">Matrícula · {config.matricula}</p>
-          )}
-        </div>
-
-        <div className="lg:col-span-7 space-y-10">
-          <div className="text-base sm:text-lg text-obsidian/75 leading-relaxed whitespace-pre-line max-w-2xl">
-            {config?.aboutText ||
-              'En Horacio Loria Propiedades nos especializamos en alquileres temporales en Necochea y Quequén durante la temporada de verano, fines de semana largos y escapadas todo el año.'}
+    <div className="bg-white text-neutral-900 pt-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-5">
+            <div className="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden border border-neutral-200 shadow-sm">
+              <img
+                src={config?.aboutPhoto || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'}
+                alt={config?.name || 'Horacio Loria'}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            {config?.matricula && (
+              <p className="inline-flex items-center gap-1.5 text-xs text-neutral-500 mt-3">
+                <ShieldCheck className="w-4 h-4 text-[#8C7355]" />
+                <span>{config.matricula}</span>
+              </p>
+            )}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 pt-10 border-t border-hairline">
-            {metrics.map((m, idx) => (
-              <div key={idx}>
-                <p className="display display-md !font-light">{m.value}</p>
-                <p className="mono-label text-obsidian/50 mt-2">{m.label}</p>
-              </div>
-            ))}
-          </div>
+          <div className="lg:col-span-7 space-y-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7355] mb-1.5">
+                Sobre nosotros
+              </p>
+              <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900">
+                {config?.aboutTitle || 'Respaldo, confianza y atención directa en cada estadía'}
+              </h1>
+            </div>
 
-          <div className="flex flex-wrap gap-4 pt-4">
-            <Link to="/propiedades" className="bg-obsidian text-ivory px-7 py-4 mono-label hover:bg-coast transition-colors">
-              Explorar estadías
-            </Link>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="border border-obsidian/25 px-7 py-4 mono-label hover:border-obsidian transition-colors">
-              Hablar por WhatsApp
-            </a>
+            <div className="text-sm sm:text-base text-neutral-600 leading-relaxed whitespace-pre-line">
+              {config?.aboutText ||
+                'En Horacio Loria Propiedades nos especializamos en alquileres temporales en Necochea y Quequén durante la temporada de verano, fines de semana largos y escapadas todo el año.'}
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-neutral-200">
+              {metrics.map((m, idx) => (
+                <div key={idx} className="bg-neutral-50 rounded-lg p-3.5 border border-neutral-100">
+                  <p className="font-display text-xl sm:text-2xl font-bold text-neutral-900">{m.value}</p>
+                  <p className="text-xs text-neutral-500 mt-0.5">{m.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                to="/propiedades"
+                className="h-10 px-5 rounded-lg bg-[#0F1115] hover:bg-neutral-800 text-white text-sm font-medium inline-flex items-center transition-colors"
+              >
+                Ver alojamientos
+              </Link>
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-10 px-5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Consultar por WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

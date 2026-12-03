@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { MapPin, Clock, Phone, Mail } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { inquiriesApi } from '../services/api';
-import { EASE, buildWaLink } from '../lib/motion';
+import { buildWaLink } from '../lib/motion';
+import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 export const Contact: React.FC = () => {
   const { config } = useSiteConfig();
@@ -30,82 +31,119 @@ export const Contact: React.FC = () => {
     }
   };
 
-  const field = 'w-full bg-white border border-hairline text-sm px-4 py-3.5 focus:outline-none focus:border-obsidian';
-  const lab = 'mono-label text-[0.62rem] text-obsidian/50 block mb-2';
+  const field = 'w-full h-10 bg-neutral-50 border border-neutral-200 rounded-lg text-sm text-neutral-900 px-3.5 focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors';
+  const lab = 'text-xs font-medium text-neutral-600 block mb-1.5';
 
   return (
-    <div className="bg-paper text-obsidian pt-28">
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 py-16 sm:py-24 border-b border-hairline">
-        <p className="mono-label text-obsidian/50 mb-5">Contacto directo</p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="display display-xl !font-light max-w-4xl"
-        >
-          Oficina en Necochea, atención personalizada todo el año.
-        </motion.h1>
-      </section>
-
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-        <div className="lg:col-span-5 space-y-8">
-          <div>
-            <p className="mono-label text-obsidian/45 mb-2">Dirección</p>
-            <p className="text-base text-obsidian">{config?.address || 'Calle 4 N° 3943, Necochea, Provincia de Buenos Aires'}</p>
-          </div>
-          <div>
-            <p className="mono-label text-obsidian/45 mb-2">Horarios</p>
-            <p className="text-base text-obsidian">{config?.hours || 'De 9:00 a 16:00 hs'}</p>
-          </div>
-          <div>
-            <p className="mono-label text-obsidian/45 mb-2">WhatsApp & Teléfono</p>
-            <p className="font-mono text-base text-obsidian">{config?.whatsappNumber || '2262 61-4161'}</p>
-            {config?.phone && <p className="font-mono text-sm text-obsidian/65 mt-1">{config.phone}</p>}
-          </div>
-          {config?.email && (
-            <div>
-              <p className="mono-label text-obsidian/45 mb-2">Email</p>
-              <p className="text-sm text-obsidian break-all">{config.email}</p>
-            </div>
-          )}
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-block bg-obsidian text-ivory px-7 py-4 mono-label hover:bg-coast transition-colors">
-            Abrir WhatsApp · {config?.whatsappNumber || '2262 61-4161'}
-          </a>
+    <div className="bg-[#F8F8F6] text-neutral-900 pt-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <div className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7355] mb-1.5">
+            Contacto
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900">
+            Atención directa en Necochea
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-600 mt-1.5 max-w-xl">
+            Escribinos por disponibilidad de fechas, tarifas por noche o para publicar tu propiedad.
+          </p>
         </div>
 
-        <div className="lg:col-span-7 bg-white border border-hairline p-6 sm:p-10">
-          {sent ? (
-            <div className="py-12">
-              <p className="mono-label text-coast mb-3">Enviado</p>
-              <h3 className="display display-md !font-light">Recibimos tu consulta.</h3>
-              <p className="text-sm text-obsidian/65 mt-3">Te responderemos a la brevedad desde nuestra oficina en Necochea.</p>
-              <button onClick={() => setSent(false)} className="mt-8 border border-obsidian/25 px-6 py-3 mono-label hover:border-obsidian">
-                Enviar otro mensaje
-              </button>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm space-y-5">
+            <div className="space-y-4 text-sm text-neutral-700">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-neutral-900">Oficina</p>
+                  <p className="text-neutral-600">{config?.address || 'Calle 4 N° 3943, Necochea, Provincia de Buenos Aires'}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-neutral-900">Horarios</p>
+                  <p className="text-neutral-600">{config?.hours || 'De 9:00 a 16:00 hs'}</p>
+                </div>
+              </div>
+              {config?.phone && (
+                <div className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-neutral-900">Teléfono fijo</p>
+                    <p className="text-neutral-600">{config.phone}</p>
+                  </div>
+                </div>
+              )}
+              {config?.email && (
+                <div className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-neutral-900">Email</p>
+                    <p className="text-neutral-600 break-all">{config.email}</p>
+                  </div>
+                </div>
+              )}
             </div>
-          ) : (
-            <form onSubmit={submit} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <label>
-                <span className={lab}>Nombre y apellido *</span>
-                <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
-              </label>
-              <label>
-                <span className={lab}>Teléfono / WhatsApp *</span>
-                <input required type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={field} />
-              </label>
-              <label className="sm:col-span-2">
-                <span className={lab}>Email</span>
-                <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={field} />
-              </label>
-              <label className="sm:col-span-2">
-                <span className={lab}>Mensaje *</span>
-                <textarea required rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${field} resize-none`} />
-              </label>
-              <button disabled={sending} className="sm:col-span-2 bg-obsidian text-ivory py-4 mono-label hover:bg-coast transition-colors disabled:opacity-50">
-                {sending ? 'Enviando...' : 'Enviar mensaje'}
-              </button>
-            </form>
-          )}
+
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full h-11 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>WhatsApp · {config?.whatsappNumber || '2262 61-4161'}</span>
+            </a>
+          </div>
+
+          <div className="lg:col-span-7 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm">
+            {sent ? (
+              <div className="py-8 text-center">
+                <h3 className="font-display text-xl font-semibold text-neutral-900">Mensaje enviado</h3>
+                <p className="text-sm text-neutral-600 mt-1.5">Te responderemos a la brevedad desde nuestra oficina.</p>
+                <button
+                  type="button"
+                  onClick={() => setSent(false)}
+                  className="mt-5 h-10 px-5 rounded-lg bg-[#0F1115] text-white text-sm font-medium hover:bg-neutral-800"
+                >
+                  Enviar otro mensaje
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label>
+                  <span className={lab}>Nombre y apellido *</span>
+                  <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
+                </label>
+                <label>
+                  <span className={lab}>Teléfono / WhatsApp *</span>
+                  <input required type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={field} />
+                </label>
+                <label className="sm:col-span-2">
+                  <span className={lab}>Email</span>
+                  <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={field} />
+                </label>
+                <label className="sm:col-span-2">
+                  <span className={lab}>Mensaje *</span>
+                  <textarea
+                    required
+                    rows={4}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full bg-neutral-50 border border-neutral-200 rounded-lg text-sm text-neutral-900 p-3.5 focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors resize-none"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="sm:col-span-2 h-11 rounded-lg bg-[#0F1115] hover:bg-neutral-800 text-white text-sm font-semibold transition-colors disabled:opacity-50"
+                >
+                  {sending ? 'Enviando...' : 'Enviar mensaje'}
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </section>
     </div>

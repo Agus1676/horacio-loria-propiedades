@@ -5,8 +5,8 @@ import { Catalog } from '../components/home/Catalog';
 export const Properties: React.FC = () => {
   const { stays, loading } = useStays();
   return (
-    <div className="bg-white pt-16">
-      <Catalog stays={stays} loading={loading} title="Todas las estadías" />
+    <div className="bg-[#F8F8F6] pt-16 min-h-screen">
+      <Catalog stays={stays} loading={loading} title="Catálogo de alojamientos" />
     </div>
   );
 };

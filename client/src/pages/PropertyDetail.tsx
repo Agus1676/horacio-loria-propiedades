@@ -21,14 +21,14 @@ export const PropertyDetail: React.FC = () => {
   }, [slug]);
 
   if (loading) {
-    return <div className="bg-white min-h-screen pt-40 text-center mono-label text-obsidian/50">Cargando…</div>;
+    return <div className="bg-white min-h-[60vh] pt-32 text-center text-sm text-neutral-500">Cargando propiedad...</div>;
   }
   if (!property) {
     return (
-      <div className="bg-white min-h-screen pt-40 text-center">
-        <p className="display display-md !font-light">Esta estadía no está disponible.</p>
-        <Link to="/propiedades" className="inline-block mt-8 mono-label border border-obsidian/25 px-6 py-3 hover:border-obsidian">
-          Ver todas las estadías
+      <div className="bg-white min-h-[60vh] pt-32 text-center px-4">
+        <p className="font-display text-2xl font-semibold text-neutral-900">Esta propiedad no está disponible.</p>
+        <Link to="/propiedades" className="inline-flex items-center h-10 mt-5 px-5 rounded-lg bg-[#0F1115] text-white text-sm font-medium hover:bg-neutral-800">
+          Ver todos los alojamientos
         </Link>
       </div>
     );

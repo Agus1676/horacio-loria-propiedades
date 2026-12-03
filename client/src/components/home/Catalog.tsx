@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { LayoutGroup, motion, AnimatePresence } from 'framer-motion';
+import { X } from 'lucide-react';
 import { Property } from '../../types';
 import { FILTERS, COLLECTIONS, applyFilters } from '../../lib/stays';
 import { useStay } from '../../context/StayContext';
@@ -13,7 +14,7 @@ interface Props {
   title?: string;
 }
 
-export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Estadías disponibles' }) => {
+export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos disponibles' }) => {
   const { filter, collection, guests, zone, type, setStay } = useStay();
   const [open, setOpen] = useState<Property | null>(null);
 
@@ -22,34 +23,45 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Estadías di
     [stays, filter, collection, guests, zone, type]
   );
   const activeCol = COLLECTIONS.find((c) => c.id === collection);
-  const hasExtra = collection || zone || type;
+  const hasExtra = Boolean(collection || zone || type);
 
   return (
-    <section id="catalogo" className="bg-white text-obsidian scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 sm:py-28">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-8 border-b border-hairline">
+    <section id="catalogo" className="bg-[#F8F8F6] text-neutral-900 py-10 md:py-14 scroll-mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-6 border-b border-neutral-200">
           <div>
-            <p className="mono-label text-obsidian/50 mb-4">Catálogo · {list.length} {list.length === 1 ? 'estadía' : 'estadías'}</p>
-            <h2 className="display display-lg !font-light">{title}</h2>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7355] mb-1">
+              Catálogo · {list.length} {list.length === 1 ? 'propiedad' : 'propiedades'}
+            </p>
+            <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-neutral-900">
+              {title}
+            </h2>
           </div>
 
           <LayoutGroup id="stay-filters">
-            <div className="flex gap-1 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Filtros de estadías">
+            <div
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-neutral-200/70 overflow-x-auto no-scrollbar max-w-full"
+              role="tablist"
+              aria-label="Filtros de estadías"
+            >
               {FILTERS.map((f) => {
                 const active = filter === f.id;
                 return (
                   <button
                     key={f.id}
+                    type="button"
                     role="tab"
                     aria-selected={active}
                     onClick={() => setStay({ filter: f.id })}
-                    className={`relative shrink-0 px-5 py-3 mono-label transition-colors duration-300 ${active ? 'text-ivory' : 'text-obsidian/60 hover:text-obsidian'}`}
+                    className={`relative shrink-0 h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 ${
+                      active ? 'text-white' : 'text-neutral-600 hover:text-neutral-900'
+                    }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="pill"
-                        transition={{ duration: 0.55, ease: EASE }}
-                        className="absolute inset-0 bg-obsidian"
+                        transition={{ duration: 0.35, ease: EASE }}
+                        className="absolute inset-0 rounded-lg bg-[#0F1115] shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{f.label}</span>
@@ -61,45 +73,60 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Estadías di
         </div>
 
         {hasExtra && (
-          <div className="flex flex-wrap items-center gap-3 mt-6">
-            <span className="mono-label text-obsidian/45 text-[0.65rem]">Filtrando por</span>
+          <div className="flex flex-wrap items-center gap-2 mt-4">
+            <span className="text-xs text-neutral-500">Filtros activos:</span>
             {[activeCol?.title, zone, type && type.toLowerCase()].filter(Boolean).map((t) => (
-              <span key={t} className="mono-label text-[0.65rem] bg-paper px-3 py-1.5">{t}</span>
+              <span
+                key={t}
+                className="inline-flex items-center gap-1 text-xs font-medium bg-white border border-neutral-200 text-neutral-700 px-2.5 py-1 rounded-md"
+              >
+                {t}
+              </span>
             ))}
-            <button onClick={() => setStay({ collection: '', zone: '', type: '' })} className="mono-label text-[0.65rem] text-coast underline underline-offset-4">
-              Limpiar
+            <button
+              type="button"
+              onClick={() => setStay({ collection: '', zone: '', type: '' })}
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#0F3D5E] hover:underline ml-1"
+            >
+              <X className="w-3.5 h-3.5" /> Limpiar filtros
             </button>
           </div>
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 mt-12">
-            {[1, 2].map((n) => (
-              <div key={n} className="aspect-[16/10] bg-paper animate-pulse" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="aspect-[4/3] rounded-xl bg-neutral-200 animate-pulse" />
             ))}
           </div>
         ) : list.length === 0 ? (
-          <div className="py-24 text-center">
-            <p className="display display-md !font-light">Sin resultados para esta combinación.</p>
+          <div className="py-14 text-center bg-white rounded-xl border border-neutral-200 mt-8 px-4">
+            <p className="font-display text-lg font-semibold text-neutral-900">
+              No encontramos propiedades con esa combinación.
+            </p>
+            <p className="text-sm text-neutral-500 mt-1">
+              Probá ampliando la búsqueda o consultanos directo por WhatsApp.
+            </p>
             <button
+              type="button"
               onClick={() => setStay({ filter: 'ALL', collection: '', zone: '', type: '', guests: '2' })}
-              className="mt-6 mono-label border border-obsidian/25 px-6 py-3 hover:border-obsidian transition-colors"
+              className="mt-4 h-10 px-5 rounded-lg bg-[#0F1115] text-white text-sm font-medium hover:bg-neutral-800 transition-colors"
             >
-              Ver todas las estadías
+              Ver todas las propiedades
             </button>
           </div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 mt-12">
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             <AnimatePresence mode="popLayout">
               {list.map((p) => (
                 <motion.div
                   key={p.id}
                   layout
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
+                  viewport={{ once: true, margin: '-40px' }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.8, ease: EASE }}
+                  transition={{ duration: 0.45, ease: EASE }}
                 >
                   <StayCard property={p} onOpen={setOpen} />
                 </motion.div>

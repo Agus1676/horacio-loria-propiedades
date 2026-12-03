@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSiteConfig } from '../../context/SiteConfigContext';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ChevronRight } from 'lucide-react';
 import { EASE, buildWaLink } from '../../lib/motion';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const NAV = [
   { to: '/propiedades', label: 'Estadías' },
@@ -19,7 +20,7 @@ export const Header: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -34,38 +35,40 @@ export const Header: React.FC = () => {
     'Hola Horacio Loria Propiedades, quiero consultar disponibilidad de alquiler temporal en Necochea.'
   );
 
+  const solid = scrolled || open || location.pathname !== '/';
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled || open || location.pathname !== '/'
-            ? 'bg-obsidian/90 backdrop-blur-xl border-b border-white/10 py-3'
-            : 'bg-transparent border-b border-transparent py-5'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          solid
+            ? 'bg-[#0F1115]/95 backdrop-blur-md border-b border-white/10 py-3'
+            : 'bg-gradient-to-b from-black/60 to-transparent py-4'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 flex items-center justify-between">
-          <Link to="/" className="flex flex-col leading-none text-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <Link to="/" className="flex flex-col leading-none text-white">
             {config?.logoUrl ? (
-              <img src={config.logoUrl} alt={config.name} className="h-7 w-auto object-contain brightness-0 invert" />
+              <img src={config.logoUrl} alt={config.name} className="h-8 w-auto object-contain brightness-0 invert" />
             ) : (
               <>
-                <span className="font-display font-medium text-[15px] sm:text-base tracking-[0.18em] uppercase">
+                <span className="font-display font-semibold text-base sm:text-lg tracking-[0.08em] uppercase">
                   {config?.name || 'HORACIO LORIA'}
                 </span>
-                <span className="mono-label text-[0.6rem] text-sand mt-1">
+                <span className="text-[11px] font-medium text-[#C8B6A6] tracking-wide mt-0.5">
                   {config?.subtitle || 'Alquileres Temporales'}
                 </span>
               </>
             )}
           </Link>
 
-          <nav className="hidden md:flex items-center gap-9">
+          <nav className="hidden md:flex items-center gap-7">
             {NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className={`mono-label transition-colors duration-300 ${
-                  location.pathname === n.to ? 'text-sand' : 'text-ivory/70 hover:text-ivory'
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  location.pathname === n.to ? 'text-white' : 'text-white/75 hover:text-white'
                 }`}
               >
                 {n.label}
@@ -73,22 +76,23 @@ export const Header: React.FC = () => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <a
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 border border-white/25 hover:border-sand hover:text-sand text-ivory px-4 py-2 mono-label transition-colors duration-300"
+              className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-sm font-medium transition-colors duration-200"
             >
-              {config?.whatsappNumber || '2262 61-4161'}
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>{config?.whatsappNumber || '2262 61-4161'}</span>
             </a>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-              className="md:hidden p-2 text-ivory"
+              className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
             >
-              {open ? <X className="w-6 h-6" strokeWidth={1.5} /> : <Menu className="w-6 h-6" strokeWidth={1.5} />}
+              {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -97,41 +101,37 @@ export const Header: React.FC = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="fixed inset-0 z-40 bg-obsidian text-ivory pt-28 px-6 pb-8 flex flex-col justify-between md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="fixed inset-x-0 top-[57px] bottom-0 z-40 bg-[#0F1115] text-white px-5 py-6 flex flex-col justify-between md:hidden border-t border-white/10"
           >
-            <nav className="flex flex-col">
-              {NAV.map((n, i) => (
-                <motion.div
+            <nav className="flex flex-col divide-y divide-white/10">
+              {NAV.map((n) => (
+                <Link
                   key={n.to}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.1 + i * 0.07 }}
+                  to={n.to}
+                  className="flex items-center justify-between py-3.5 text-lg font-medium text-white/90 hover:text-white"
                 >
-                  <Link
-                    to={n.to}
-                    className="flex items-center justify-between py-5 border-b border-white/12 display text-4xl"
-                  >
-                    <span>{n.label}</span>
-                    <ArrowUpRight className="w-6 h-6 text-sand" strokeWidth={1.5} />
-                  </Link>
-                </motion.div>
+                  <span>{n.label}</span>
+                  <ChevronRight className="w-4 h-4 text-white/40" />
+                </Link>
               ))}
             </nav>
-            <div className="space-y-4">
-              <p className="mono-label text-ivory/50">
+
+            <div className="space-y-3 pt-4 border-t border-white/10">
+              <p className="text-xs text-white/60">
                 {config?.address || 'Calle 4 N° 3943, Necochea'} · {config?.hours || 'De 9:00 a 16:00 hs'}
               </p>
               <a
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full bg-ivory text-obsidian text-center py-4 mono-label"
+                className="w-full h-11 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors"
               >
-                Consultar disponibilidad
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Consultar por WhatsApp</span>
               </a>
             </div>
           </motion.div>

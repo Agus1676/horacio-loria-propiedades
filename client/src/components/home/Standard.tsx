@@ -1,76 +1,98 @@
-import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ShieldCheck, Handshake, MapPinned } from 'lucide-react';
 import { EASE } from '../../lib/motion';
 
 const BLOCKS = [
   {
     n: '01',
+    icon: ShieldCheck,
     title: 'Propiedades verificadas',
-    text: 'Visitamos y fotografiamos cada alojamiento. Lo que ves es lo que encontrás: equipamiento real, ubicación exacta y capacidad confirmada.',
-    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80',
+    text: 'Visitamos y relevamos cada alojamiento antes de publicarlo: equipamiento real, ubicación precisa y capacidad confirmada.',
+    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1400&q=80',
   },
   {
     n: '02',
+    icon: Handshake,
     title: 'Reserva directa, sin comisiones ocultas',
-    text: 'Hablás con la inmobiliaria, no con una plataforma. La tarifa que te pasamos es la que pagás, con condiciones claras desde el primer mensaje.',
-    image: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80',
+    text: 'Trato directo con nuestra inmobiliaria en Necochea. Tarifas claras por día, semana o quincena desde la primera consulta.',
+    image: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&q=80',
   },
   {
     n: '03',
-    title: 'Asistencia local real',
-    text: 'Oficina propia en Calle 4 N° 3943, Necochea. Entrega de llaves en mano y respuesta durante toda tu estadía, no solo antes de reservar.',
-    image: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1600&q=80',
+    icon: MapPinned,
+    title: 'Oficina y asistencia local real',
+    text: 'Atención presencial en Calle 4 N° 3943, entrega de llaves en mano y acompañamiento durante toda tu estadía.',
+    image: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=80',
   },
 ];
 
 export const Standard: React.FC = () => {
-  const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 60%', 'end 70%'] });
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    setActive(Math.min(BLOCKS.length - 1, Math.max(0, Math.floor(v * BLOCKS.length))));
-  });
 
   return (
-    <section ref={ref} className="bg-obsidian text-ivory border-t border-white/12">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 sm:py-28">
-        <p className="mono-label text-sand mb-4">Estándar de estadía</p>
-        <h2 className="display display-lg !font-light max-w-3xl mb-16 sm:mb-24">Tres compromisos antes de cada llegada.</h2>
+    <section className="bg-[#0F1115] text-white py-10 md:py-14 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#C8B6A6] mb-1.5">
+            Respaldo inmobiliario
+          </p>
+          <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight">
+            Por qué alquilar con Horacio Loria
+          </h2>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          <div className="hidden lg:block">
-            <div className="sticky top-24 aspect-[4/5] max-h-[78vh] w-full overflow-hidden bg-graphite">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-neutral-900 border border-white/10">
               <AnimatePresence mode="sync">
                 <motion.img
                   key={active}
                   src={BLOCKS[active].image}
                   alt={BLOCKS[active].title}
-                  initial={{ opacity: 0, scale: 1.08 }}
+                  initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 1.1, ease: EASE }}
+                  transition={{ duration: 0.5, ease: EASE }}
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               </AnimatePresence>
             </div>
           </div>
 
-          <div>
-            {BLOCKS.map((b, i) => (
-              <motion.div
-                key={b.n}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.9, ease: EASE }}
-                className="lg:min-h-[78vh] py-12 lg:py-0 flex flex-col justify-center border-t border-white/12 lg:first:border-t-0"
-              >
-                <img src={b.image} alt={b.title} loading="lazy" className="lg:hidden w-full aspect-[16/10] object-cover mb-8" />
-                <span className={`font-mono text-sm transition-colors duration-500 ${active === i ? 'text-sand' : 'text-ivory/35'}`}>{b.n}</span>
-                <h3 className="display display-md !font-normal mt-5 max-w-md">{b.title}</h3>
-                <p className="mt-6 max-w-md text-ivory/60 leading-relaxed">{b.text}</p>
-              </motion.div>
-            ))}
+          <div className="lg:col-span-6 flex flex-col gap-3">
+            {BLOCKS.map((b, i) => {
+              const Icon = b.icon;
+              const isSelected = active === i;
+              return (
+                <button
+                  key={b.n}
+                  type="button"
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => setActive(i)}
+                  className={`text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 ${
+                    isSelected
+                      ? 'bg-white/[0.07] border-[#C8B6A6]/50'
+                      : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05]'
+                  }`}
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4 text-[#C8B6A6]" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs text-[#C8B6A6]">{b.n}</span>
+                        <h3 className="font-display text-base sm:text-lg font-semibold text-white">
+                          {b.title}
+                        </h3>
+                      </div>
+                      <p className="mt-1.5 text-sm text-neutral-400 leading-relaxed">{b.text}</p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

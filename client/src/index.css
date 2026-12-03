@@ -15,30 +15,9 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
-  }
 }
 
-/* Tipografía de agencia (sitio público) */
-.display {
-  font-family: Manrope, Inter, system-ui, sans-serif;
-  font-weight: 300;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
-}
-.display-xl { font-size: clamp(2.8rem, 6vw, 5.5rem); }
-.display-lg { font-size: clamp(2.2rem, 4.4vw, 4rem); }
-.display-md { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
-.mono-label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* Lenis */
+/* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
@@ -51,8 +30,8 @@ a, button {
 /* Scrollbar sutil */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: #F8F7F4; }
-::-webkit-scrollbar-thumb { background: #D8D4CC; }
-::-webkit-scrollbar-thumb:hover { background: #0B0C0E; }
+::-webkit-scrollbar-thumb { background: #D0CEC7; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #0F1115; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin } from 'lucide-react';
 import { Property } from '../../types';
-import { buildWaLink, formatRate, parseAmenities } from '../../lib/motion';
+import { buildWaLink, parseAmenities } from '../../lib/motion';
 import { maxGuests } from '../../lib/stays';
 import { useSiteConfig } from '../../context/SiteConfigContext';
 import { useStay } from '../../context/StayContext';
+import { WhatsAppIcon } from '../common/WhatsAppIcon';
 
 interface Props {
   property: Property;
@@ -24,14 +25,10 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
     setIdx((i) => (i + d + photos.length) % photos.length);
   };
 
-  const spec = [
-    `${maxGuests(property)} Huéspedes`,
-    property.bedrooms ? `${property.bedrooms} Dorm` : property.rooms ? `${property.rooms} Amb` : null,
-    property.garages ? 'Cochera' : null,
-    wifi ? 'Wi-Fi' : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const formattedPrice =
+    property.consultPrice || !property.price
+      ? 'Consultar tarifa'
+      : `${property.currency} ${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(property.price)}`;
 
   const dates = checkIn || checkOut ? ` Fechas: ${checkIn || 'a definir'} al ${checkOut || 'a definir'}.` : '';
   const wa = buildWaLink(
@@ -40,9 +37,9 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
   );
 
   return (
-    <article className="group">
+    <article className="group bg-white rounded-xl border border-neutral-200 hover:border-neutral-300 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden h-full">
       <div
-        className="relative aspect-[16/10] overflow-hidden bg-paper cursor-pointer"
+        className="relative aspect-[4/3] overflow-hidden bg-neutral-100 cursor-pointer"
         onClick={() => onOpen(property)}
       >
         {photos.map((ph, i) => (
@@ -51,35 +48,37 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
             src={ph.url}
             alt={`${property.title} foto ${i + 1}`}
             loading={i === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-[900ms] ease-out group-hover:scale-[1.03] ${
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] ${
               i === idx ? 'opacity-100' : 'opacity-0'
             }`}
           />
         ))}
-        <span className="absolute top-4 left-4 mono-label text-[0.65rem] bg-obsidian/80 text-ivory px-3 py-1.5">
+        <span className="absolute top-3 left-3 font-mono text-[11px] font-medium bg-[#0F1115]/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-md">
           {property.refCode}
         </span>
         {photos.length > 1 && (
           <>
             <button
+              type="button"
               aria-label="Foto anterior"
               onClick={(e) => go(e, -1)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-white/90 text-obsidian opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-md:opacity-100"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center bg-white/90 hover:bg-white text-neutral-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 max-md:opacity-100"
             >
-              <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
+              type="button"
               aria-label="Foto siguiente"
               onClick={(e) => go(e, 1)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-white/90 text-obsidian opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-md:opacity-100"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center bg-white/90 hover:bg-white text-neutral-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 max-md:opacity-100"
             >
-              <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+              <ChevronRight className="w-4 h-4" />
             </button>
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">
+            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 px-2 py-1 rounded-full bg-black/35 backdrop-blur-xs">
               {photos.map((_, i) => (
                 <span
                   key={i}
-                  className={`h-[3px] transition-all duration-300 ${i === idx ? 'w-6 bg-white' : 'w-3 bg-white/50'}`}
+                  className={`h-1.5 rounded-full transition-all duration-200 ${i === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/60'}`}
                 />
               ))}
             </div>
@@ -87,41 +86,78 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
         )}
       </div>
 
-      <div className="pt-5">
-        <div className="flex items-start justify-between gap-6">
-          <div className="min-w-0">
-            <p className="mono-label text-[0.65rem] text-obsidian/50">
-              {property.zone} · {property.city}
-            </p>
-            <h3 className="font-display font-normal text-xl sm:text-2xl tracking-[-0.03em] text-obsidian mt-2 leading-tight">
-              {property.title.split('—')[0].trim()}
-            </h3>
+      <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between">
+        <div>
+          <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 mb-1.5">
+            <span className="inline-flex items-center gap-1 font-medium truncate">
+              <MapPin className="w-3.5 h-3.5 text-[#8C7355] shrink-0" />
+              {property.zone}, {property.city}
+            </span>
           </div>
-          <div className="text-right shrink-0">
-            <p className="font-mono text-sm sm:text-base text-obsidian">
-              {formatRate(property.price, property.currency, property.consultPrice)}
-            </p>
-            {!property.consultPrice && property.price ? (
-              <p className="mono-label text-[0.6rem] text-obsidian/45 mt-1">/ noche</p>
+
+          <h3
+            onClick={() => onOpen(property)}
+            className="font-display font-semibold text-base sm:text-lg text-neutral-900 hover:text-[#0F3D5E] cursor-pointer leading-snug line-clamp-2 transition-colors"
+          >
+            {property.title.split('—')[0].trim()}
+          </h3>
+
+          {/* Amenities resumidos con íconos chicos */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-neutral-600">
+            <span className="inline-flex items-center gap-1">
+              <Users className="w-3.5 h-3.5 text-neutral-400" />
+              {maxGuests(property)} pers.
+            </span>
+            {(property.bedrooms || property.rooms) && (
+              <span className="inline-flex items-center gap-1">
+                <BedDouble className="w-3.5 h-3.5 text-neutral-400" />
+                {property.bedrooms ? `${property.bedrooms} dorm.` : `${property.rooms} amb.`}
+              </span>
+            )}
+            {property.garages ? (
+              <span className="inline-flex items-center gap-1">
+                <Car className="w-3.5 h-3.5 text-neutral-400" />
+                Cochera
+              </span>
             ) : null}
+            {wifi && (
+              <span className="inline-flex items-center gap-1">
+                <Wifi className="w-3.5 h-3.5 text-neutral-400" />
+                Wi-Fi
+              </span>
+            )}
           </div>
         </div>
-        <p className="mt-4 text-[13px] text-obsidian/60">{spec}</p>
-        <div className="mt-5 flex gap-3">
-          <button
-            onClick={() => onOpen(property)}
-            className="flex-1 bg-obsidian text-ivory py-3.5 mono-label hover:bg-coast transition-colors duration-300"
-          >
-            Ver ficha
-          </button>
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 text-center border border-obsidian/20 text-obsidian py-3.5 mono-label hover:border-obsidian transition-colors duration-300"
-          >
-            Consultar
-          </a>
+
+        <div className="mt-4 pt-3.5 border-t border-neutral-100">
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="text-xs text-neutral-500">Tarifa estimada</span>
+            <div className="text-right">
+              <span className="font-display text-lg font-bold text-neutral-900">{formattedPrice}</span>
+              {!property.consultPrice && property.price ? (
+                <span className="text-xs text-neutral-500 ml-1">/ noche</span>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => onOpen(property)}
+              className="h-10 px-3 rounded-lg bg-[#0F1115] hover:bg-[#1E232B] text-white text-sm font-medium transition-colors"
+            >
+              Ver ficha
+            </button>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-10 px-3 rounded-lg border border-neutral-200 hover:border-[#25D366] hover:bg-[#25D366]/10 text-neutral-800 hover:text-neutral-900 text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+              <span>Consultar</span>
+            </a>
+          </div>
         </div>
       </div>
     </article>

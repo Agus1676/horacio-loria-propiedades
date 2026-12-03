@@ -1,42 +1,9 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { MapPin, Clock, Phone, Mail, Instagram, Facebook, ShieldCheck } from 'lucide-react';
 import { useSiteConfig } from '../../context/SiteConfigContext';
 import { buildWaLink } from '../../lib/motion';
-
-const MagneticButton: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 180, damping: 18 });
-  const sy = useSpring(y, { stiffness: 180, damping: 18 });
-
-  const onMove = (e: React.MouseEvent) => {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.25);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.35);
-  };
-  const onLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.a
-      ref={ref}
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={{ x: sx, y: sy }}
-      className="inline-flex items-center justify-center bg-ivory text-obsidian hover:bg-sand transition-colors duration-300 px-8 py-5 mono-label"
-    >
-      {children}
-    </motion.a>
-  );
-};
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   const { config } = useSiteConfig();
@@ -48,86 +15,135 @@ export const Footer: React.FC = () => {
   const mapQuery = encodeURIComponent(config?.address || 'Calle 4 3943, Necochea, Buenos Aires');
 
   return (
-    <footer className="bg-obsidian text-ivory border-t border-white/12 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 pt-20 sm:pt-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 pb-16">
-          <div className="lg:col-span-5">
-            <p className="mono-label text-sand mb-5">Reservas directas</p>
-            <h2 className="display display-lg max-w-md">Tu próxima estadía frente al Atlántico.</h2>
-            <div className="mt-10">
-              <MagneticButton href={wa}>Escribir por WhatsApp · {config?.whatsappNumber || '2262 61-4161'}</MagneticButton>
+    <footer className="bg-[#0F1115] text-neutral-200 py-10 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          {/* Columna 1: Marca + frase + botón WhatsApp */}
+          <div className="space-y-3.5">
+            <Link to="/" className="inline-flex flex-col leading-none text-white">
+              {config?.logoUrl ? (
+                <img src={config.logoUrl} alt={config.name} className="h-8 w-auto object-contain brightness-0 invert" />
+              ) : (
+                <>
+                  <span className="font-display font-semibold text-lg tracking-[0.08em] uppercase">
+                    {config?.name || 'HORACIO LORIA'}
+                  </span>
+                  <span className="text-xs text-[#C8B6A6] font-medium mt-1">
+                    {config?.subtitle || 'Alquileres Temporales'}
+                  </span>
+                </>
+              )}
+            </Link>
+            <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
+              Alquileres temporales verificados en Necochea y Quequén. Reserva directa y atención personalizada durante toda tu estadía.
+            </p>
+            {config?.matricula && (
+              <p className="flex items-center gap-1.5 text-xs text-neutral-400">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C8B6A6] shrink-0" />
+                <span>{config.matricula}</span>
+              </p>
+            )}
+            <div className="pt-1">
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-medium transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>WhatsApp · {config?.whatsappNumber || '2262 61-4161'}</span>
+              </a>
             </div>
           </div>
 
-          <div className="lg:col-span-3 space-y-8">
-            <div>
-              <p className="mono-label text-ivory/40 mb-3">Oficina</p>
-              <p className="text-sm text-ivory/80 leading-relaxed">
-                {config?.address || 'Calle 4 N° 3943, Necochea, Provincia de Buenos Aires'}
-              </p>
-            </div>
-            <div>
-              <p className="mono-label text-ivory/40 mb-3">Horarios</p>
-              <p className="text-sm text-ivory/80">{config?.hours || 'De 9:00 a 16:00 hs'}</p>
-            </div>
-            <div>
-              <p className="mono-label text-ivory/40 mb-3">Contacto</p>
-              <p className="text-sm text-ivory/80">{config?.phone}</p>
-              <p className="text-sm text-ivory/80 break-all">{config?.email}</p>
-            </div>
-            <div className="flex gap-6 mono-label">
+          {/* Columna 2: Oficina, horarios, contacto y redes */}
+          <div className="space-y-3">
+            <h3 className="text-sm font-semibold text-white">Oficina & Contacto</h3>
+            <ul className="space-y-2.5 text-sm text-neutral-400">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#C8B6A6] shrink-0 mt-0.5" />
+                <span>{config?.address || 'Calle 4 N° 3943, Necochea, Provincia de Buenos Aires'}</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Clock className="w-4 h-4 text-[#C8B6A6] shrink-0" />
+                <span>{config?.hours || 'De 9:00 a 16:00 hs'}</span>
+              </li>
+              {config?.phone && (
+                <li className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-[#C8B6A6] shrink-0" />
+                  <span>{config.phone}</span>
+                </li>
+              )}
+              {config?.email && (
+                <li className="flex items-center gap-2.5">
+                  <Mail className="w-4 h-4 text-[#C8B6A6] shrink-0" />
+                  <span className="truncate">{config.email}</span>
+                </li>
+              )}
+            </ul>
+            <div className="flex items-center gap-2.5 pt-1">
               {config?.instagram && (
-                <a href={config.instagram} target="_blank" rel="noopener noreferrer" className="text-ivory/60 hover:text-sand transition-colors">
-                  Instagram
+                <a
+                  href={config.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
                 </a>
               )}
               {config?.facebook && (
-                <a href={config.facebook} target="_blank" rel="noopener noreferrer" className="text-ivory/60 hover:text-sand transition-colors">
-                  Facebook
+                <a
+                  href={config.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-neutral-300 hover:text-white transition-colors"
+                >
+                  <Facebook className="w-4 h-4" />
                 </a>
               )}
+              <div className="flex items-center gap-3 ml-2 text-xs text-neutral-400">
+                <Link to="/propiedades" className="hover:text-white transition-colors">Estadías</Link>
+                <span>·</span>
+                <Link to="/tasaciones" className="hover:text-white transition-colors">Propietarios</Link>
+                <span>·</span>
+                <Link to="/nosotros" className="hover:text-white transition-colors">Nosotros</Link>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <div className="aspect-[4/3] w-full border border-white/12 overflow-hidden bg-graphite">
-              <iframe
-                title="Ubicación de la oficina"
-                loading="lazy"
-                className="w-full h-full grayscale contrast-[1.05] opacity-80"
-                src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`}
-              />
-            </div>
+          {/* Columna 3: Mapa compacto */}
+          <div className="w-full h-44 rounded-lg overflow-hidden border border-white/10 bg-neutral-900">
+            <iframe
+              title="Ubicación de la oficina en Necochea"
+              loading="lazy"
+              className="w-full h-full grayscale contrast-[1.05] opacity-90"
+              src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`}
+            />
           </div>
         </div>
 
-        <div className="border-t border-white/12 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 mono-label text-ivory/45">
-          <p>© {year} {config?.name || 'HORACIO LORIA'} · Necochea, Argentina</p>
+        {/* Línea inferior compacta */}
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+          <p>© {year} {config?.name || 'Horacio Loria'} — Necochea, Argentina.</p>
           <p>
             Sitio desarrollado por{' '}
             <a
               href="https://agustinpollan.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sand hover:text-ivory transition-colors underline underline-offset-4"
+              className="text-[#C8B6A6] hover:text-white underline underline-offset-2 font-medium transition-colors"
             >
               Agustín Pollán
             </a>
           </p>
-          <div className="flex gap-6">
-            <Link to="/contacto" className="hover:text-ivory transition-colors">Contacto</Link>
-            <Link to="/admin" className="hover:text-ivory transition-colors">Panel CMS</Link>
+          <div className="flex items-center gap-4">
+            <Link to="/contacto" className="hover:text-neutral-300 transition-colors">Contacto</Link>
+            <Link to="/admin" className="hover:text-neutral-300 transition-colors">Panel CMS</Link>
           </div>
         </div>
-      </div>
-
-      <div aria-hidden className="select-none pointer-events-none pt-6 pb-8 px-4">
-        <p
-          className="display font-light uppercase text-center text-ivory/90 whitespace-nowrap leading-[0.86]"
-          style={{ fontSize: 'clamp(2.25rem, 10.6vw, 10.5rem)', letterSpacing: '-0.05em' }}
-        >
-          {config?.name || 'HORACIO LORIA'}
-        </p>
       </div>
     </footer>
   );

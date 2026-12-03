@@ -8,10 +8,10 @@ import { useLenis } from 'lenis/react';
 import { EASE } from '../../lib/motion';
 
 const SPAN = [
-  'md:col-span-7 h-[300px] sm:h-[360px] md:h-[390px]',
-  'md:col-span-5 h-[300px] sm:h-[360px] md:h-[390px]',
-  'md:col-span-5 h-[300px] sm:h-[360px] md:h-[370px]',
-  'md:col-span-7 h-[300px] sm:h-[360px] md:h-[370px]',
+  'md:col-span-7 h-52 sm:h-60',
+  'md:col-span-5 h-52 sm:h-60',
+  'md:col-span-5 h-52 sm:h-60',
+  'md:col-span-7 h-52 sm:h-60',
 ];
 
 export const Collections: React.FC<{ stays: Property[] }> = ({ stays }) => {
@@ -22,47 +22,62 @@ export const Collections: React.FC<{ stays: Property[] }> = ({ stays }) => {
     setStay({ collection: id, filter: 'ALL', zone: '', type: '' });
     const el = document.getElementById('catalogo');
     if (el) {
-      if (lenis) lenis.scrollTo(el, { offset: -40, duration: 1.5 });
+      if (lenis) lenis.scrollTo(el, { offset: -64, duration: 1.2 });
       else el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <section className="bg-obsidian text-ivory border-t border-white/12">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 sm:py-28">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+    <section className="bg-[#0F1115] text-white py-10 md:py-14 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7">
           <div>
-            <p className="mono-label text-sand mb-4">Colecciones curadas</p>
-            <h2 className="display display-lg !font-light max-w-2xl">Elegí cómo querés vivir la costa.</h2>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C8B6A6] mb-1.5">
+              Colecciones
+            </p>
+            <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight">
+              Elegí cómo querés vivir la costa
+            </h2>
           </div>
-          <p className="max-w-xs text-sm text-ivory/55">Cuatro formas de recorrer nuestra cartera. Cada colección filtra el catálogo al instante.</p>
+          <p className="text-sm text-neutral-400 max-w-sm">
+            Seleccioná una colección para filtrar los alojamientos disponibles al instante.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           {COLLECTIONS.map((c, i) => {
             const count = stays.filter(c.match).length;
             return (
               <motion.button
                 key={c.id}
                 onClick={() => pick(c.id)}
-                initial={{ opacity: 0, y: 36 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.9, ease: EASE, delay: i * 0.08 }}
-                className={`group relative overflow-hidden bg-graphite text-left border border-white/10 ${SPAN[i]}`}
-                aria-label={`${c.title}, ${count} estadías`}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, ease: EASE, delay: i * 0.06 }}
+                className={`group relative overflow-hidden rounded-xl bg-neutral-900 text-left border border-white/10 ${SPAN[i]}`}
+                aria-label={`${c.title}, ${count} propiedades`}
               >
-                <img src={c.image} alt={c.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/25 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex items-end justify-between gap-4">
+                <img
+                  src={c.image}
+                  alt={c.title}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
                   <div>
-                    <p className="mono-label text-[0.65rem] text-sand mb-2.5">{c.kicker}</p>
-                    <h3 className="display display-md !font-normal">{c.title}</h3>
+                    <p className="text-xs font-medium text-[#C8B6A6] mb-1">{c.kicker}</p>
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-white leading-snug">
+                      {c.title}
+                    </h3>
                   </div>
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-xs text-ivory/85 hidden sm:inline">{String(count).padStart(2, '0')} propiedades</span>
-                    <span className="w-10 h-10 border border-white/30 flex items-center justify-center group-hover:bg-ivory group-hover:text-obsidian transition-colors duration-500">
-                      <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                  <div className="flex items-center gap-2.5 shrink-0">
+                    <span className="text-xs font-medium text-white/85 bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/15">
+                      {count} {count === 1 ? 'opción' : 'opciones'}
+                    </span>
+                    <span className="w-8 h-8 rounded-lg bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-white group-hover:text-[#0F1115] transition-colors">
+                      <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
                 </div>
