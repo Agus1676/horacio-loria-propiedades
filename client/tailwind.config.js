@@ -26,6 +26,14 @@ export default {
           light: '#A58B6D',
           subtle: '#F4EFEA',
         },
+        obsidian: '#0B0C0E',
+        graphite: '#14161A',
+        ivory: '#F5F5F3',
+        gallery: '#FFFFFF',
+        paper: '#F4F4F2',
+        hairline: '#E5E5E0',
+        coast: { DEFAULT: '#0F3D5E', light: '#1D4ED8' },
+        sand: '#C8B6A6',
         forest: {
           DEFAULT: '#1B3B2B',
           dark: '#142C20',
@@ -34,7 +42,9 @@ export default {
       },
       fontFamily: {
         serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
         'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02)',

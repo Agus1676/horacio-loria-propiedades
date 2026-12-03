@@ -8,6 +8,8 @@ import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
 import { FloatingWhatsApp } from './components/common/FloatingWhatsApp';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { StayProvider } from './context/StayContext';
+import { SmoothScroll } from './components/fx/SmoothScroll';
 
 // Páginas Públicas
 import { Home } from './pages/Home';
@@ -29,14 +31,18 @@ import { SiteEditor } from './pages/admin/SiteEditor';
 // Layout del Sitio Público con Header, Footer y Botón Flotante
 const PublicLayout: React.FC = () => {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-grow">
-        <Outlet />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <StayProvider>
+      <SmoothScroll>
+        <div className="flex flex-col min-h-screen bg-obsidian">
+          <Header />
+          <main className="flex-grow">
+            <Outlet />
+          </main>
+          <Footer />
+          <FloatingWhatsApp />
+        </div>
+      </SmoothScroll>
+    </StayProvider>
   );
 };
 

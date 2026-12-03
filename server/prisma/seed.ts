@@ -365,8 +365,9 @@ async function main() {
         'Cocina con barra',
       ]),
       images: [
-        { url: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0 },
-        { url: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 1 },
+        { url: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0 },
+        { url: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 1 },
+        { url: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 2 },
       ],
     },
     {

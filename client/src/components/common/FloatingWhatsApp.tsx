@@ -1,37 +1,46 @@
-import React from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
 import { useSiteConfig } from '../../context/SiteConfigContext';
-import { MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { buildWaLink } from '../../lib/motion';
 
 export const FloatingWhatsApp: React.FC = () => {
   const { config } = useSiteConfig();
-  const location = useLocation();
+  const [visible, setVisible] = useState(false);
 
-  const isPropertyDetail = location.pathname.startsWith('/propiedades/') && location.pathname.split('/').length > 2;
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const nearBottom = y + window.innerHeight > document.documentElement.scrollHeight - 420;
+      setVisible(y > 360 && !nearBottom);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const waLink = `https://wa.me/${config?.whatsappLinkNumber || '5492262614161'}?text=${encodeURIComponent(
-    'Hola, quiero hacer una consulta desde la web de Horacio Loria Propiedades.'
-  )}`;
+  const waLink = buildWaLink(
+    config?.whatsappLinkNumber,
+    'Hola Horacio Loria Propiedades, quiero consultar disponibilidad de alquiler temporal en Necochea.'
+  );
 
   return (
     <aside
-      aria-label="Contacto por WhatsApp"
-      className={`fixed right-6 z-40 flex items-center group focus:outline-none transition-all duration-300 ${
-        isPropertyDetail ? 'bottom-20 sm:bottom-6' : 'bottom-6'
+      aria-label="Contacto directo por WhatsApp"
+      className={`fixed right-5 bottom-5 z-40 transition-all duration-500 ${
+        visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >
-      {/* Tooltip elegante */}
-      <span className="hidden sm:inline-block mr-3 px-3 py-1.5 bg-charcoal text-white text-[11px] uppercase tracking-[0.14em] font-medium shadow-elevated border border-stone-border/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
-        Consultar por WhatsApp
-      </span>
       <a
         href={waLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Escribinos por WhatsApp"
-        className="w-11 h-11 sm:w-12 sm:h-12 bg-forest hover:bg-forest-dark text-white rounded-full flex items-center justify-center shadow-card hover:shadow-elevated transition-all duration-300 transform group-hover:scale-105 border border-forest-light/40"
+        aria-label="Escribir por WhatsApp"
+        className="inline-flex items-center gap-2.5 bg-obsidian text-ivory border border-white/20 hover:border-sand hover:text-sand px-4 py-3 mono-label transition-colors duration-300"
       >
-        <MessageCircle className="w-5 h-5" strokeWidth={1.5} />
+        <span className="w-1.5 h-1.5 bg-sand inline-block" />
+        <span className="hidden sm:inline">WhatsApp</span>
+        <span className="sm:hidden">WA</span>
+        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
       </a>
     </aside>
   );

@@ -314,8 +314,9 @@ export const SEED_PROPERTIES: Property[] = [
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     images: [
-      { id: 'img-7-1', propertyId: 'hl-prop-7', url: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0 },
-      { id: 'img-7-2', propertyId: 'hl-prop-7', url: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 1 },
+      { id: 'img-7-1', propertyId: 'hl-prop-7', url: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0 },
+      { id: 'img-7-2', propertyId: 'hl-prop-7', url: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 1 },
+      { id: 'img-7-3', propertyId: 'hl-prop-7', url: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 2 },
     ],
   },
   {
