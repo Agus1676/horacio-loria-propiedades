@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, X, MapPin } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { AboutMetric } from '../types';
 import { buildWaLink } from '../lib/motion';
@@ -8,6 +8,7 @@ import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 
 export const About: React.FC = () => {
   const { config } = useSiteConfig();
+  const [zoomSrc, setZoomSrc] = useState<string | null>(null);
 
   let metrics: AboutMetric[] = [];
   try {
@@ -21,6 +22,12 @@ export const About: React.FC = () => {
     ];
   }
 
+  const mainPhoto =
+    config?.aboutPhoto && !config.aboutPhoto.includes('photo-1560518883-ce09059eeffa')
+      ? config.aboutPhoto
+      : '/images/oficina-frente.jpg';
+  const secondPhoto = '/images/oficina-interior.webp';
+
   const wa = buildWaLink(
     config?.whatsappLinkNumber,
     'Hola Horacio Loria Propiedades, quiero consultar desde la sección Nosotros.'
@@ -29,24 +36,44 @@ export const About: React.FC = () => {
   return (
     <div className="bg-white text-neutral-900 pt-20">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-5">
-            <div className="aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden border border-neutral-200 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Galería real de la oficina (Frente + Interior) */}
+          <div className="lg:col-span-5 space-y-3">
+            <button
+              type="button"
+              onClick={() => setZoomSrc(mainPhoto)}
+              className="group relative block w-full aspect-[4/3] bg-neutral-100 rounded-xl overflow-hidden border border-neutral-200 shadow-sm text-left"
+            >
               <img
-                src={config?.aboutPhoto || 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80'}
-                alt={config?.name || 'Horacio Loria'}
-                className="w-full h-full object-cover"
+                src={mainPhoto}
+                alt="Oficina Horacio Loria Inmobiliaria - Alquileres Temporarios"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
-            </div>
-            {config?.matricula && (
-              <p className="inline-flex items-center gap-1.5 text-xs text-neutral-500 mt-3">
-                <ShieldCheck className="w-4 h-4 text-[#8C7355]" />
-                <span>{config.matricula}</span>
-              </p>
-            )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setZoomSrc(secondPhoto)}
+              className="group relative block w-full aspect-[16/10] bg-neutral-100 rounded-xl overflow-hidden border border-neutral-200 shadow-sm text-left"
+            >
+              <img
+                src={secondPhoto}
+                alt="Interior de oficina Horacio Loria Negocios Inmobiliarios"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium bg-[#0F1115]/80 backdrop-blur-xs text-white px-2.5 py-1 rounded-md">
+                <MapPin className="w-3 h-3 text-[#C8B6A6]" />
+                Oficina en Calle 4 N° 3943, Necochea
+              </span>
+            </button>
+
+            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 pt-0.5">
+              <ShieldCheck className="w-4 h-4 text-[#8C7355]" />
+              <span>{config?.matricula || 'Matrícula N° 371'} · Colegio de Martilleros de Necochea</span>
+            </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-5 lg:pt-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7355] mb-1.5">
                 Sobre nosotros
@@ -90,6 +117,28 @@ export const About: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {zoomSrc && (
+        <div
+          className="fixed inset-0 z-[120] bg-black/90 flex items-center justify-center p-4"
+          onClick={() => setZoomSrc(null)}
+        >
+          <button
+            type="button"
+            aria-label="Cerrar imagen"
+            onClick={() => setZoomSrc(null)}
+            className="absolute top-4 right-4 text-white p-2 rounded-lg bg-white/10 hover:bg-white/20"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          <img
+            src={zoomSrc}
+            alt="Oficina Horacio Loria"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[86vh] max-w-[92vw] object-contain rounded-xl shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 };

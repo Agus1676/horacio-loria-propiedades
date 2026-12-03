@@ -372,7 +372,7 @@ export const SEED_SITE_CONFIG: SiteConfig = {
   heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80',
   heroTitle: 'Alquileres Temporales en Necochea y Quequén',
   heroSubtitle: 'Departamentos frente al mar, chalets junto al Parque Miguel Lillo y casas equipadas para disfrutar tus vacaciones con respaldo local.',
-  aboutPhoto: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80',
+  aboutPhoto: '/images/oficina-frente.jpg',
   aboutTitle: 'Respaldo, Confianza y Atención Directa en cada Estadía',
   aboutText: 'En Horacio Loria Propiedades nos especializamos en alquileres temporales en Necochea y Quequén durante la temporada de verano, fines de semana largos y escapadas todo el año.\n\nCada departamento, casa y chalet de nuestra cartera es verificado personalmente para garantizar equipamiento real, ubicación exacta y transparencia en la reserva, con oficina física y atención directa durante toda tu estadía.',
   aboutMetrics: JSON.stringify([
@@ -387,7 +387,7 @@ export const SEED_SITE_CONFIG: SiteConfig = {
   whatsappNumber: '2262 61-4161',
   whatsappLinkNumber: '5492262614161',
   phone: '(02262) 42-5588',
-  email: 'contacto@horacioloriapropiedades.com.ar',
+  email: 'naloria400@gmail.com',
   address: 'Calle 4 N° 3943, Necochea, Provincia de Buenos Aires',
   hours: 'De 9:00 a 16:00 hs',
   instagram: 'https://instagram.com/horacioloriapropiedades',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Clock, Phone, Mail } from 'lucide-react';
+import { MapPin, Clock, Phone, Mail, ShieldCheck } from 'lucide-react';
 import { useSiteConfig } from '../context/SiteConfigContext';
 import { inquiriesApi } from '../services/api';
 import { buildWaLink } from '../lib/motion';
@@ -51,6 +51,23 @@ export const Contact: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm space-y-5">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="aspect-[4/3] rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100">
+                <img
+                  src="/images/oficina-frente.jpg"
+                  alt="Frente oficina Horacio Loria Inmobiliaria"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[4/3] rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100">
+                <img
+                  src="/images/oficina-interior.webp"
+                  alt="Oficina Horacio Loria Negocios Inmobiliarios"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
             <div className="space-y-4 text-sm text-neutral-700">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
@@ -75,15 +92,22 @@ export const Contact: React.FC = () => {
                   </div>
                 </div>
               )}
-              {config?.email && (
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-900">Email</p>
-                    <p className="text-neutral-600 break-all">{config.email}</p>
-                  </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 text-[#8C7355] shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-neutral-900">Email</p>
+                  <a
+                    href={`mailto:${config?.email || 'naloria400@gmail.com'}`}
+                    className="text-neutral-600 hover:text-neutral-900 underline underline-offset-2 break-all"
+                  >
+                    {config?.email || 'naloria400@gmail.com'}
+                  </a>
                 </div>
-              )}
+              </div>
+              <div className="flex items-center gap-2 text-xs text-neutral-500 pt-1">
+                <ShieldCheck className="w-4 h-4 text-[#8C7355] shrink-0" />
+                <span>{config?.matricula || 'Matrícula N° 371'}</span>
+              </div>
             </div>
 
             <a

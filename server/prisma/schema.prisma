@@ -113,7 +113,7 @@ model SiteConfig {
   whatsappNumber     String   @default("2262 61-4161")
   whatsappLinkNumber String   @default("5492262614161")
   phone              String   @default("(02262) 42-5588")
-  email              String   @default("contacto@horacioloriapropiedades.com.ar")
+  email              String   @default("naloria400@gmail.com")
   address            String   @default("Calle 4 N° 3943, Necochea, Provincia de Buenos Aires")
   hours              String   @default("De 9:00 a 16:00 hs")
   instagram          String   @default("https://instagram.com/horacioloriapropiedades")
