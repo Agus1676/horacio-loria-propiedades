@@ -47,7 +47,7 @@ async function main() {
       ]),
       valuationCtaTitle: '¿Tenés una casa o departamento para alquilar en temporada?',
       valuationCtaText: 'Sumá tu propiedad a nuestra cartera de alquileres temporales. Nos encargamos de la difusión, reserva segura, entrega de llaves y cuidado integral del inmueble.',
-      matricula: 'T° III F° 142 Col. Martilleros y Corredores Públicos de Necochea',
+      matricula: 'Matrícula N° 371',
       whatsappNumber: '2262 61-4161',
       whatsappLinkNumber: '5492262614161',
       phone: '(02262) 42-5588',

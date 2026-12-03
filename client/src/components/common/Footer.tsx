@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLenis } from 'lenis/react';
 import { MapPin, Clock, Phone, Mail, Instagram, Facebook, ShieldCheck } from 'lucide-react';
 import { useSiteConfig } from '../../context/SiteConfigContext';
 import { buildWaLink } from '../../lib/motion';
@@ -7,7 +8,17 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   const { config } = useSiteConfig();
+  const lenis = useLenis();
   const year = new Date().getFullYear();
+
+  const handleLogoClick = () => {
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 0.9 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const wa = buildWaLink(
     config?.whatsappLinkNumber,
     'Hola Horacio Loria Propiedades, quiero consultar disponibilidad de alquiler temporal en Necochea.'
@@ -18,14 +29,14 @@ export const Footer: React.FC = () => {
     <footer className="bg-[#0F1115] text-neutral-200 py-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-          {/* Columna 1: Marca + frase + botón WhatsApp */}
+          {/* Columna 1: Marca + matrícula + botón WhatsApp */}
           <div className="space-y-3.5">
-            <Link to="/" className="inline-flex flex-col leading-none text-white">
+            <Link to="/" onClick={handleLogoClick} className="inline-flex flex-col leading-none text-white group">
               {config?.logoUrl ? (
                 <img src={config.logoUrl} alt={config.name} className="h-8 w-auto object-contain brightness-0 invert" />
               ) : (
                 <>
-                  <span className="font-display font-semibold text-lg tracking-[0.08em] uppercase">
+                  <span className="font-display font-semibold text-lg tracking-[0.08em] uppercase group-hover:text-[#C8B6A6] transition-colors">
                     {config?.name || 'HORACIO LORIA'}
                   </span>
                   <span className="text-xs text-[#C8B6A6] font-medium mt-1">
@@ -37,13 +48,11 @@ export const Footer: React.FC = () => {
             <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
               Alquileres temporales verificados en Necochea y Quequén. Reserva directa y atención personalizada durante toda tu estadía.
             </p>
-            {config?.matricula && (
-              <p className="flex items-center gap-1.5 text-xs text-neutral-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C8B6A6] shrink-0" />
-                <span>{config.matricula}</span>
-              </p>
-            )}
-            <div className="pt-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/[0.05] border border-white/10 text-xs font-medium text-neutral-200">
+              <ShieldCheck className="w-4 h-4 text-[#C8B6A6] shrink-0" />
+              <span>{config?.matricula || 'Matrícula N° 371'}</span>
+            </div>
+            <div className="pt-0.5">
               <a
                 href={wa}
                 target="_blank"
@@ -127,7 +136,7 @@ export const Footer: React.FC = () => {
 
         {/* Línea inferior compacta */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-          <p>© {year} {config?.name || 'Horacio Loria'} — Necochea, Argentina.</p>
+          <p>© {year} {config?.name || 'Horacio Loria'} · {config?.matricula || 'Matrícula N° 371'} · Necochea.</p>
           <p>
             Sitio desarrollado por{' '}
             <a

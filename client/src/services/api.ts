@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import axios from 'axios';
 import { Property, SiteConfig, Inquiry, ValuationRequest, User, Pagination } from '../types';
-import { SEED_PROPERTIES } from './seedData';
+import { SEED_PROPERTIES, SEED_SITE_CONFIG } from './seedData';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
@@ -19,7 +19,7 @@ api.interceptors.request.use((config) => {
 
 // Helper de persistencia local para fallback offline/despliegue estático
 const getLocalProperties = (): Property[] => {
-  const saved = localStorage.getItem('hl_properties_cache');
+  const saved = localStorage.getItem('hl_properties_cache_v4');
   if (saved) {
     try {
       return JSON.parse(saved);
@@ -31,7 +31,7 @@ const getLocalProperties = (): Property[] => {
 };
 
 const saveLocalProperties = (props: Property[]) => {
-  localStorage.setItem('hl_properties_cache', JSON.stringify(props));
+  localStorage.setItem('hl_properties_cache_v4', JSON.stringify(props));
 };
 
 // Auth API
@@ -485,7 +485,7 @@ export const configApi = {
     } catch {
       // fallback
     }
-    const saved = localStorage.getItem('hl_site_config');
+    const saved = localStorage.getItem('hl_site_config_v4');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -493,44 +493,14 @@ export const configApi = {
         // fallback
       }
     }
-    return {
-      id: 'default',
-      name: 'HORACIO LORIA',
-      subtitle: 'Propiedades',
-      logoUrl: null,
-      heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80',
-      heroTitle: 'Bienes Raíces de Distinción en Necochea y Costa Atlántica',
-      heroSubtitle: 'Asesoramiento inmobiliario con visión arquitectónica, transparencia y dedicación absoluta.',
-      aboutPhoto: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80',
-      aboutTitle: 'Trayectoria, Rigor Profesional y Compromiso',
-      aboutText: 'Con más de 25 años de vocación continua en el desarrollo urbano y el patrimonio inmobiliario de Necochea y Quequén, Horacio Loria Propiedades brinda un servicio exclusivo para la compra, venta, alquiler y tasación de residencias de categoría, departamentos frente al mar y fracciones de inversión estratégica.',
-      aboutMetrics: JSON.stringify([
-        { label: 'Años de Trayectoria', value: '+25' },
-        { label: 'Propiedades Gestionadas', value: '+1.400' },
-        { label: 'Clientes Satisfechos', value: '99%' },
-        { label: 'Zonas de Cobertura', value: 'Necochea & Quequén' },
-      ]),
-      valuationCtaTitle: '¿Desea conocer el valor real de su inmueble?',
-      valuationCtaText: 'Realizamos tasaciones profesionales fundamentadas en el mercado actual, garantizando confidencialidad y el mejor posicionamiento para su propiedad.',
-      matricula: 'T° III F° 142 Col. Martilleros Necochea',
-      whatsappNumber: '2262 61-4161',
-      whatsappLinkNumber: '5492262614161',
-      phone: '(02262) 42-5588',
-      email: 'contacto@horacioloriapropiedades.com.ar',
-      address: 'Calle 4 N° 3943, Necochea, Provincia de Buenos Aires',
-      hours: 'De 9:00 a 16:00 hs',
-      instagram: 'https://instagram.com/horacioloriapropiedades',
-      facebook: 'https://facebook.com/horacioloriapropiedades',
-      googleMapsUrl: 'https://maps.google.com/?q=Calle+4+3943+Necochea',
-      updatedAt: new Date().toISOString(),
-    };
+    return SEED_SITE_CONFIG;
   },
 
   update: async (data: Partial<SiteConfig>): Promise<SiteConfig> => {
     try {
       const res = await api.put('/config', data);
       if (res.data) {
-        localStorage.setItem('hl_site_config', JSON.stringify(res.data));
+        localStorage.setItem('hl_site_config_v4', JSON.stringify(res.data));
         return res.data;
       }
     } catch {
@@ -538,7 +508,7 @@ export const configApi = {
     }
     const current = await configApi.get();
     const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
-    localStorage.setItem('hl_site_config', JSON.stringify(updated));
+    localStorage.setItem('hl_site_config_v4', JSON.stringify(updated));
     return updated;
   },
 };

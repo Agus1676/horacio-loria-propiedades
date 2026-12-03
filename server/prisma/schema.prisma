@@ -109,7 +109,7 @@ model SiteConfig {
   aboutMetrics       String   @default("[{\"label\":\"Años de Experiencia\",\"value\":\"+25\"},{\"label\":\"Operaciones Concretadas\",\"value\":\"+1.200\"},{\"label\":\"Satisfacción de Clientes\",\"value\":\"99%\"}]")
   valuationCtaTitle  String   @default("¿Desea conocer el valor real de su inmueble?")
   valuationCtaText   String   @default("Realizamos tasaciones profesionales fundamentadas en el mercado actual, garantizando confidencialidad y el mejor posicionamiento para su propiedad.")
-  matricula          String   @default("T° III F° 142 Col. Martilleros Necochea")
+  matricula          String   @default("Matrícula N° 371")
   whatsappNumber     String   @default("2262 61-4161")
   whatsappLinkNumber String   @default("5492262614161")
   phone              String   @default("(02262) 42-5588")
