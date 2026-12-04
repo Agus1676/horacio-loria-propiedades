@@ -17,6 +17,18 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Interceptor para rechazar respuestas HTML (ocurre en Vercel cuando /api/* cae en rewrite a index.html)
+api.interceptors.response.use((response) => {
+  const ct = String(response.headers?.['content-type'] || '');
+  if (
+    ct.includes('text/html') ||
+    (typeof response.data === 'string' && response.data.trimStart().startsWith('<'))
+  ) {
+    return Promise.reject(new Error('API endpoint returned HTML fallback'));
+  }
+  return response;
+});
+
 // Helper de persistencia local para fallback offline/despliegue estático
 const getLocalProperties = (): Property[] => {
   const saved = localStorage.getItem('hl_properties_cache_v4');
@@ -143,7 +155,7 @@ export const propertiesApi = {
   getZones: async (): Promise<string[]> => {
     try {
       const res = await api.get('/properties/zones');
-      if (res.data) return res.data;
+      if (Array.isArray(res.data)) return res.data;
     } catch {
       // fallback
     }
@@ -155,7 +167,7 @@ export const propertiesApi = {
   getBySlugOrId: async (slugOrId: string): Promise<Property> => {
     try {
       const res = await api.get(`/properties/${slugOrId}`);
-      if (res.data) return res.data;
+      if (res.data && typeof res.data === 'object' && 'id' in res.data) return res.data;
     } catch {
       // fallback
     }
@@ -481,7 +493,7 @@ export const configApi = {
   get: async (): Promise<SiteConfig> => {
     try {
       const res = await api.get('/config');
-      if (res.data) return res.data;
+      if (res.data && typeof res.data === 'object' && 'name' in res.data) return res.data;
     } catch {
       // fallback
     }
