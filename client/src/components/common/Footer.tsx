@@ -57,10 +57,10 @@ export const Footer: React.FC = () => {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2.5 h-10 px-4 rounded-lg bg-white hover:bg-neutral-100 text-[#0F1115] text-sm font-semibold transition-colors shadow-sm"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp · {config?.whatsappNumber || '2262 61-4161'}</span>
+                <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
+                <span>WhatsApp {config?.whatsappNumber || '2262 61-4161'}</span>
               </a>
             </div>
           </div>

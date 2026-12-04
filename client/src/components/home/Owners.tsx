@@ -77,9 +77,9 @@ export const Owners: React.FC = () => {
           </label>
           <button
             type="submit"
-            className="sm:col-span-2 h-11 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            className="sm:col-span-2 h-11 rounded-lg bg-[#0F1115] hover:bg-neutral-800 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
           >
-            <WhatsAppIcon className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
             <span>Contactar por WhatsApp</span>
           </button>
         </form>

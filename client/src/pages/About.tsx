@@ -108,9 +108,9 @@ export const About: React.FC = () => {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                className="h-10 px-5 rounded-lg border border-neutral-300 bg-white hover:border-neutral-900 text-neutral-900 text-sm font-medium inline-flex items-center gap-2 transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
                 <span>Consultar por WhatsApp</span>
               </a>
             </div>

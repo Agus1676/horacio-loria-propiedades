@@ -94,9 +94,9 @@ export const Header: React.FC = () => {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-sm font-medium transition-colors duration-200"
+              className="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-full bg-white text-[#0F1115] hover:bg-[#C8B6A6] text-[13px] font-semibold tracking-tight transition-colors duration-200 shadow-sm"
             >
-              <WhatsAppIcon className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
               <span>{config?.whatsappNumber || '2262 61-4161'}</span>
             </a>
             <button
@@ -141,9 +141,9 @@ export const Header: React.FC = () => {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full h-11 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors"
+                className="w-full h-11 rounded-lg bg-white hover:bg-neutral-100 text-[#0F1115] text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
                 <span>Consultar por WhatsApp</span>
               </a>
             </div>

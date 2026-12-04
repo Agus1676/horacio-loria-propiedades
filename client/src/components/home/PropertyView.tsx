@@ -274,9 +274,9 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 h-11 rounded-lg w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
+                className="mt-4 h-11 rounded-lg w-full bg-[#0F1115] hover:bg-neutral-800 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
               >
-                <WhatsAppIcon className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <span>Consultar por WhatsApp</span>
               </a>
 

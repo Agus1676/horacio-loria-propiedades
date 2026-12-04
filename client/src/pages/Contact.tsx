@@ -114,10 +114,10 @@ export const Contact: React.FC = () => {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full h-11 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+              className="w-full h-11 rounded-lg border border-neutral-300 bg-white hover:border-neutral-900 text-neutral-900 text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>WhatsApp · {config?.whatsappNumber || '2262 61-4161'}</span>
+              <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
+              <span>Escribir por WhatsApp · {config?.whatsappNumber || '2262 61-4161'}</span>
             </a>
           </div>
 
