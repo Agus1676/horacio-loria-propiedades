@@ -11,9 +11,11 @@ import {
   ClipboardPaste,
   ImagePlus,
   Loader2,
+  GitMerge,
 } from 'lucide-react';
 import {
   ParsedPropertyDraft,
+  ParseZipResult,
   compressImage,
   extractPropertyFields,
   parseWhatsAppZip,
@@ -28,6 +30,7 @@ export const QuickImport: React.FC = () => {
 
   // Estado Modo 1: Importación desde ZIP de WhatsApp
   const [drafts, setDrafts] = useState<ParsedPropertyDraft[]>([]);
+  const [zipStats, setZipStats] = useState<ParseZipResult['stats'] | null>(null);
   const [parsingZip, setParsingZip] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
@@ -65,8 +68,9 @@ export const QuickImport: React.FC = () => {
     setParsingZip(true);
     setPublishedCount(null);
     try {
-      const parsed = await parseWhatsAppZip(file);
+      const { drafts: parsed, stats } = await parseWhatsAppZip(file);
       setDrafts(parsed);
+      setZipStats(stats);
       if (parsed.length === 0) {
         alert('No se detectaron mensajes con propiedades en ese archivo. Verificá que sea el .zip exportado de WhatsApp.');
       }
@@ -77,6 +81,27 @@ export const QuickImport: React.FC = () => {
       setParsingZip(false);
       e.target.value = '';
     }
+  };
+
+  const mergeWithPrevious = (idx: number) => {
+    if (idx <= 0) return;
+    setDrafts((prev) => {
+      const copy = [...prev];
+      const upper = copy[idx - 1];
+      const current = copy[idx];
+      const combinedText = [upper.description, current.description]
+        .filter((t) => t && !/^Propiedad importada \d+$/.test(t))
+        .join('\n')
+        .trim();
+      const reExtracted = combinedText ? extractPropertyFields(combinedText) : null;
+      copy[idx - 1] = {
+        ...upper,
+        ...(reExtracted || {}),
+        images: [...upper.images, ...current.images],
+      };
+      copy.splice(idx, 1);
+      return copy;
+    });
   };
 
   const updateDraft = (id: string, patch: Partial<ParsedPropertyDraft>) => {
@@ -356,6 +381,11 @@ export const QuickImport: React.FC = () => {
                   <p className="text-sm font-medium">
                     {selectedCount} de {drafts.length} propiedades listas para publicar
                   </p>
+                  {zipStats && (
+                    <p className="text-[11px] text-stone-light mt-0.5">
+                      {zipStats.parsedMessages} mensajes leídos · {zipStats.matchedImages} de {zipStats.totalImagesInZip} fotos vinculadas
+                    </p>
+                  )}
                 </div>
 
                 <button
@@ -392,16 +422,28 @@ export const QuickImport: React.FC = () => {
                       />
                       <span className="text-xs font-mono font-semibold text-charcoal">
                         #{idx + 1} · {d.images.length} {d.images.length === 1 ? 'foto' : 'fotos'}
+                        {d.timestampLabel ? ` · ${d.timestampLabel}` : ''}
                       </span>
                     </label>
 
-                    <button
-                      type="button"
-                      onClick={() => setDrafts((prev) => prev.filter((x) => x.id !== d.id))}
-                      className="text-xs text-red-600 hover:text-red-800 inline-flex items-center gap-1"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" /> Descartar
-                    </button>
+                    <div className="flex items-center gap-3">
+                      {idx > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => mergeWithPrevious(idx)}
+                          className="text-xs text-charcoal hover:text-bronze inline-flex items-center gap-1 border border-stone-border px-2.5 py-1 bg-alabaster"
+                        >
+                          <GitMerge className="w-3.5 h-3.5" /> Unir con la de arriba
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setDrafts((prev) => prev.filter((x) => x.id !== d.id))}
+                        className="text-xs text-red-600 hover:text-red-800 inline-flex items-center gap-1"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Descartar
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
