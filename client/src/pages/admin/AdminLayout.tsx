@@ -12,7 +12,8 @@ import {
   Menu,
   X,
   User,
-  ShieldCheck
+  ShieldCheck,
+  Upload
 } from 'lucide-react';
 
 export const AdminLayout: React.FC = () => {
@@ -30,6 +31,7 @@ export const AdminLayout: React.FC = () => {
   const navItems = [
     { name: 'Dashboard', path: '/admin', icon: LayoutDashboard },
     { name: 'Propiedades', path: '/admin/propiedades', icon: Home },
+    { name: 'Importar WhatsApp', path: '/admin/importar', icon: Upload },
     { name: 'Consultas & Tasaciones', path: '/admin/consultas', icon: MessageSquare },
     { name: 'Editor del Sitio (CMS)', path: '/admin/configuracion', icon: Sliders },
   ];

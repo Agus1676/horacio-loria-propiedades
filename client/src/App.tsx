@@ -27,6 +27,7 @@ import { PropertyList } from './pages/admin/PropertyList';
 import { PropertyForm } from './pages/admin/PropertyForm';
 import { Inquiries } from './pages/admin/Inquiries';
 import { SiteEditor } from './pages/admin/SiteEditor';
+import { QuickImport } from './pages/admin/QuickImport';
 
 // Layout del Sitio Público con Header, Footer y Botón Flotante
 const PublicLayout: React.FC = () => {
@@ -72,6 +73,7 @@ export const App: React.FC = () => {
                 <Route path="propiedades" element={<PropertyList />} />
                 <Route path="propiedades/nueva" element={<PropertyForm />} />
                 <Route path="propiedades/:id" element={<PropertyForm />} />
+                <Route path="importar" element={<QuickImport />} />
                 <Route path="consultas" element={<Inquiries />} />
                 <Route path="configuracion" element={<SiteEditor />} />
               </Route>

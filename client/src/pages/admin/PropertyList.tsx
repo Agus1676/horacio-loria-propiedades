@@ -11,7 +11,8 @@ import {
   ExternalLink,
   DollarSign,
   Check,
-  X
+  X,
+  Upload
 } from 'lucide-react';
 
 export const PropertyList: React.FC = () => {
@@ -115,13 +116,23 @@ export const PropertyList: React.FC = () => {
           </h1>
         </div>
 
-        <Link
-          to="/admin/propiedades/nueva"
-          className="bg-charcoal hover:bg-bronze text-white px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium transition-colors flex items-center gap-2 self-start sm:self-center shadow-subtle"
-        >
-          <Plus className="w-4 h-4" strokeWidth={1.5} />
-          <span>Nueva Propiedad</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
+          <Link
+            to="/admin/importar"
+            className="border border-charcoal text-charcoal hover:bg-charcoal hover:text-white px-4 py-2.5 text-xs uppercase tracking-[0.14em] font-medium transition-colors flex items-center gap-2"
+          >
+            <Upload className="w-4 h-4" strokeWidth={1.5} />
+            <span>Importar WhatsApp</span>
+          </Link>
+
+          <Link
+            to="/admin/propiedades/nueva"
+            className="bg-charcoal hover:bg-bronze text-white px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium transition-colors flex items-center gap-2 shadow-subtle"
+          >
+            <Plus className="w-4 h-4" strokeWidth={1.5} />
+            <span>Nueva Propiedad</span>
+          </Link>
+        </div>
       </div>
 
       {/* Barra de Filtros y Búsqueda */}
