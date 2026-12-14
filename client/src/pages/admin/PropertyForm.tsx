@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { propertiesApi, uploadApi } from '../../services/api';
-import { Property, PropertyImage } from '../../types';
+import { Property, PropertyBooking, PropertyImage } from '../../types';
+import { AvailabilityCalendar } from '../../components/common/AvailabilityCalendar';
 import {
   ArrowLeft,
   Upload,
@@ -78,6 +79,7 @@ export const PropertyForm: React.FC = () => {
 
   // Galería de Imágenes
   const [images, setImages] = useState<{ id?: string; url: string; isMain: boolean; order: number }[]>([]);
+  const [bookings, setBookings] = useState<PropertyBooking[]>([]);
   const [uploadingImages, setUploadingImages] = useState(false);
   const [imageUrlInput, setImageUrlInput] = useState('');
 
@@ -130,6 +132,7 @@ export const PropertyForm: React.FC = () => {
               }))
             );
           }
+          setBookings(prop.bookings || []);
         })
         .catch((err) => {
           console.error('Error al cargar propiedad:', err);
@@ -812,6 +815,32 @@ export const PropertyForm: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {isEditing && id && operation !== 'VENTA' && (
+          <section className="bg-pure border border-stone-border p-6 space-y-4">
+            <h2 className="text-xs uppercase tracking-widest text-bronze font-semibold border-b border-stone-border pb-2">
+              Calendario de Disponibilidad (Verde = Disponible · Rojo = Reservado)
+            </h2>
+            <p className="text-xs text-stone-secondary">
+              Marcá los rangos de fechas reservadas para que aparezcan en rojo en la ficha pública de la propiedad.
+            </p>
+            <AvailabilityCalendar
+              bookings={bookings}
+              propertyStatus={status}
+              editable
+              onAddBooking={async (data) => {
+                const created = await propertiesApi.addBooking(id, data);
+                setBookings((prev) =>
+                  [...prev, created].sort((a, b) => a.startDate.localeCompare(b.startDate))
+                );
+              }}
+              onRemoveBooking={async (bookingId) => {
+                await propertiesApi.removeBooking(id, bookingId);
+                setBookings((prev) => prev.filter((b) => b.id !== bookingId));
+              }}
+            />
+          </section>
+        )}
 
         {/* Botones de Envío */}
         <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-border">

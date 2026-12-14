@@ -12,15 +12,20 @@ interface Props {
   stays: Property[];
   loading: boolean;
   title?: string;
+  fixedOperation?: 'VENTA' | 'TEMPORARIO';
 }
 
-export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos disponibles' }) => {
+export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos y propiedades', fixedOperation }) => {
   const { filter, collection, guests, zone, type, setStay } = useStay();
   const [open, setOpen] = useState<Property | null>(null);
 
+  const visibleFilters = fixedOperation === 'VENTA'
+    ? FILTERS.filter((f) => f.id === 'ALL' || f.id === 'PARKING')
+    : FILTERS;
+
   const list = useMemo(
-    () => applyFilters(stays, { filter, collection, guests, zone, type }),
-    [stays, filter, collection, guests, zone, type]
+    () => applyFilters(stays, { filter, collection, guests, zone, type, fixedOperation }),
+    [stays, filter, collection, guests, zone, type, fixedOperation]
   );
   const activeCol = COLLECTIONS.find((c) => c.id === collection);
   const hasExtra = Boolean(collection || zone || type);
@@ -38,13 +43,13 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos
             </h2>
           </div>
 
-          <LayoutGroup id="stay-filters">
+          <LayoutGroup id={`stay-filters-${fixedOperation || 'home'}`}>
             <div
               className="inline-flex items-center gap-1 p-1 rounded-xl bg-neutral-200/70 overflow-x-auto no-scrollbar max-w-full"
               role="tablist"
-              aria-label="Filtros de estadías"
+              aria-label="Filtros de propiedades"
             >
-              {FILTERS.map((f) => {
+              {visibleFilters.map((f) => {
                 const active = filter === f.id;
                 return (
                   <button
@@ -59,7 +64,7 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos
                   >
                     {active && (
                       <motion.span
-                        layoutId="pill"
+                        layoutId={`pill-${fixedOperation || 'home'}`}
                         transition={{ duration: 0.35, ease: EASE }}
                         className="absolute inset-0 rounded-lg bg-[#0F1115] shadow-xs"
                       />

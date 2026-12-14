@@ -57,6 +57,7 @@ export const App: React.FC = () => {
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Home />} />
               <Route path="/propiedades" element={<Properties />} />
+              <Route path="/ventas" element={<Properties fixedOperation="VENTA" />} />
               <Route path="/propiedades/:slug" element={<PropertyDetail />} />
               <Route path="/tasaciones" element={<Valuation />} />
               <Route path="/nosotros" element={<About />} />

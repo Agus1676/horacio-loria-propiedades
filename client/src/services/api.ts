@@ -31,7 +31,7 @@ api.interceptors.response.use((response) => {
 
 // Helper de persistencia local para fallback offline/despliegue estático
 const getLocalProperties = (): Property[] => {
-  const saved = localStorage.getItem('hl_properties_cache_v4');
+  const saved = localStorage.getItem('hl_properties_cache_v5');
   if (saved) {
     try {
       return JSON.parse(saved);
@@ -43,7 +43,7 @@ const getLocalProperties = (): Property[] => {
 };
 
 const saveLocalProperties = (props: Property[]) => {
-  localStorage.setItem('hl_properties_cache_v4', JSON.stringify(props));
+  localStorage.setItem('hl_properties_cache_v5', JSON.stringify(props));
 };
 
 // Auth API
@@ -212,7 +212,14 @@ export const propertiesApi = {
         floor: data.floor ?? null,
         status: data.status || 'DISPONIBLE',
         featured: Boolean(data.featured),
-        refCode: data.refCode || `HL-${props.length + 101}`,
+        refCode:
+          data.refCode ||
+          `HL-${
+            props.reduce((max, p) => {
+              const m = p.refCode?.match(/(\d+)/);
+              return m ? Math.max(max, parseInt(m[1], 10)) : max;
+            }, 99) + 1
+          }`,
         amenities: typeof data.amenities === 'string' ? data.amenities : JSON.stringify(data.amenities || []),
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -304,6 +311,48 @@ export const propertiesApi = {
       const props = getLocalProperties().filter((p) => p.id !== id);
       saveLocalProperties(props);
       return { message: 'Eliminada localmente' };
+    }
+  },
+
+  addBooking: async (
+    propertyId: string,
+    data: { startDate: string; endDate: string; guestName?: string; notes?: string }
+  ) => {
+    try {
+      const res = await api.post(`/properties/${propertyId}/bookings`, data);
+      return res.data;
+    } catch {
+      const props = getLocalProperties();
+      const idx = props.findIndex((p) => p.id === propertyId);
+      const newBooking = {
+        id: `bk-${Date.now()}`,
+        propertyId,
+        startDate: data.startDate,
+        endDate: data.endDate,
+        guestName: data.guestName || null,
+        notes: data.notes || null,
+        status: 'RESERVADO',
+      };
+      if (idx !== -1) {
+        props[idx].bookings = [...(props[idx].bookings || []), newBooking];
+        saveLocalProperties(props);
+      }
+      return newBooking;
+    }
+  },
+
+  removeBooking: async (propertyId: string, bookingId: string) => {
+    try {
+      const res = await api.delete(`/properties/${propertyId}/bookings/${bookingId}`);
+      return res.data;
+    } catch {
+      const props = getLocalProperties();
+      const idx = props.findIndex((p) => p.id === propertyId);
+      if (idx !== -1) {
+        props[idx].bookings = (props[idx].bookings || []).filter((b) => b.id !== bookingId);
+        saveLocalProperties(props);
+      }
+      return { message: 'Liberada' };
     }
   },
 };
@@ -497,7 +546,7 @@ export const configApi = {
     } catch {
       // fallback
     }
-    const saved = localStorage.getItem('hl_site_config_v5');
+    const saved = localStorage.getItem('hl_site_config_v6');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -512,7 +561,7 @@ export const configApi = {
     try {
       const res = await api.put('/config', data);
       if (res.data) {
-        localStorage.setItem('hl_site_config_v5', JSON.stringify(res.data));
+        localStorage.setItem('hl_site_config_v6', JSON.stringify(res.data));
         return res.data;
       }
     } catch {
@@ -520,7 +569,7 @@ export const configApi = {
     }
     const current = await configApi.get();
     const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
-    localStorage.setItem('hl_site_config_v5', JSON.stringify(updated));
+    localStorage.setItem('hl_site_config_v6', JSON.stringify(updated));
     return updated;
   },
 };

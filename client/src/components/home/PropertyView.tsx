@@ -8,6 +8,7 @@ import { useSiteConfig } from '../../context/SiteConfigContext';
 import { useStay } from '../../context/StayContext';
 import { inquiriesApi } from '../../services/api';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
+import { AvailabilityCalendar } from '../common/AvailabilityCalendar';
 
 const RULES = [
   'Ingreso desde las 14:00 hs y salida hasta las 10:00 hs.',
@@ -38,9 +39,12 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
     : [{ id: 'x', propertyId: property.id, url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80', isMain: true, order: 0 }];
   const amenities = parseAmenities(property.amenities);
   const cap = maxGuests(property);
+  const isSale = property.operation === 'VENTA';
   const formattedPrice =
     property.consultPrice || !property.price
-      ? 'Consultar tarifa'
+      ? isSale
+        ? 'Consultar valor'
+        : 'Consultar tarifa'
       : `${property.currency} ${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(property.price)}`;
 
   useEffect(() => {
@@ -59,7 +63,9 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
   const url = typeof window !== 'undefined' ? `${window.location.origin}/propiedades/${property.slug}` : '';
   const wa = buildWaLink(
     config?.whatsappLinkNumber,
-    `Hola Horacio Loria Propiedades, quiero consultar disponibilidad para "${property.title}" (Ref ${property.refCode}, ${formattedPrice}${property.price && !property.consultPrice ? ' por noche' : ''}). ${dates}Huéspedes: ${guests}. ${url}`
+    isSale
+      ? `Hola Horacio Loria Propiedades, quiero consultar por la propiedad en venta "${property.title}" (Ref ${property.refCode}, ${formattedPrice}). ${url}`
+      : `Hola Horacio Loria Propiedades, quiero consultar disponibilidad para "${property.title}" (Ref ${property.refCode}, ${formattedPrice}${property.price && !property.consultPrice ? ' por noche' : ''}). ${dates}Huéspedes: ${guests}. ${url}`
   );
 
   const sendLead = async (e: React.FormEvent) => {
@@ -71,7 +77,9 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
         name: form.name,
         email: '',
         phone: form.phone,
-        message: `[Ingreso: ${checkIn || 'a definir'} | Salida: ${checkOut || 'a definir'} | Huéspedes: ${guests}] Consulta por ${property.title} (${property.refCode}).`,
+        message: isSale
+          ? `Consulta por propiedad en venta ${property.title} (${property.refCode}).`
+          : `[Ingreso: ${checkIn || 'a definir'} | Salida: ${checkOut || 'a definir'} | Huéspedes: ${guests}] Consulta por ${property.title} (${property.refCode}).`,
       });
       setSent(true);
     } catch (err) {
@@ -106,7 +114,15 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-neutral-500">
+            <div className="flex items-center gap-2 text-xs font-medium text-neutral-500">
+              <span className="font-mono text-[11px] bg-neutral-100 text-neutral-700 px-2 py-0.5 rounded">
+                {property.refCode}
+              </span>
+              {isSale && (
+                <span className="text-[11px] uppercase tracking-wider font-semibold bg-[#8C7355]/15 text-[#8C7355] px-2 py-0.5 rounded">
+                  En Venta
+                </span>
+              )}
               <MapPin className="w-3.5 h-3.5 text-[#8C7355]" />
               <span>{property.zone}, {property.city}</span>
             </div>
@@ -115,9 +131,11 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
             </h1>
 
             <div className="mt-3 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-neutral-600">
-              <span className="inline-flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-neutral-400" /> {cap} Huéspedes
-              </span>
+              {!isSale && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="w-4 h-4 text-neutral-400" /> {cap} Huéspedes
+                </span>
+              )}
               {(property.bedrooms || property.rooms) && (
                 <span className="inline-flex items-center gap-1.5">
                   <BedDouble className="w-4 h-4 text-neutral-400" /> {property.bedrooms || property.rooms} {property.bedrooms ? 'Dorm.' : 'Amb.'}
@@ -213,17 +231,35 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
               </div>
             )}
 
-            <div className="mt-8 pt-6 border-t border-neutral-200">
-              <h2 className="text-base font-semibold text-neutral-900 mb-3">Condiciones de estadía</h2>
-              <ul className="space-y-2">
-                {RULES.map((r, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-neutral-600">
-                    <span className="font-mono text-xs text-neutral-400 pt-0.5">0{i + 1}</span>
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {!isSale && (
+              <div className="mt-8 pt-6 border-t border-neutral-200">
+                <h2 className="text-base font-semibold text-neutral-900 mb-3">Disponibilidad por fechas</h2>
+                <AvailabilityCalendar
+                  bookings={property.bookings}
+                  propertyStatus={property.status}
+                  selectedStart={checkIn}
+                  selectedEnd={checkOut}
+                  onSelectRange={(start, end) => {
+                    setCheckIn(start);
+                    setCheckOut(end);
+                  }}
+                />
+              </div>
+            )}
+
+            {!isSale && (
+              <div className="mt-8 pt-6 border-t border-neutral-200">
+                <h2 className="text-base font-semibold text-neutral-900 mb-3">Condiciones de estadía</h2>
+                <ul className="space-y-2">
+                  {RULES.map((r, i) => (
+                    <li key={i} className="flex gap-3 text-sm text-neutral-600">
+                      <span className="font-mono text-xs text-neutral-400 pt-0.5">0{i + 1}</span>
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="mt-8 pt-6 border-t border-neutral-200">
               <h2 className="text-base font-semibold text-neutral-900 mb-1.5">Ubicación</h2>
@@ -242,33 +278,37 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-24 rounded-xl border border-neutral-200 bg-white p-5 sm:p-6 shadow-md">
               <div className="flex items-baseline justify-between pb-4 border-b border-neutral-100">
-                <span className="text-xs text-neutral-500">Tarifa estimada</span>
+                <span className="text-xs text-neutral-500">{isSale ? 'Valor de venta' : 'Tarifa estimada'}</span>
                 <div>
                   <span className="font-display text-2xl font-bold text-neutral-900">{formattedPrice}</span>
-                  {property.price && !property.consultPrice ? (
+                  {!isSale && property.price && !property.consultPrice ? (
                     <span className="text-xs text-neutral-500 ml-1">/ noche</span>
                   ) : null}
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5 mt-4">
-                <label className="block">
-                  <span className="text-xs font-medium text-neutral-600 block mb-1">Ingreso</span>
-                  <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className={field} />
-                </label>
-                <label className="block">
-                  <span className="text-xs font-medium text-neutral-600 block mb-1">Salida</span>
-                  <input type="date" value={checkOut} min={checkIn} onChange={(e) => setCheckOut(e.target.value)} className={field} />
-                </label>
-              </div>
-              <label className="block mt-2.5">
-                <span className="text-xs font-medium text-neutral-600 block mb-1">Huéspedes (máx. {cap})</span>
-                <select value={guests} onChange={(e) => setGuests(e.target.value)} className={field}>
-                  {Array.from({ length: Math.min(cap, 8) }, (_, i) => i + 1).map((n) => (
-                    <option key={n} value={String(n)}>{n} {n === 1 ? 'persona' : 'personas'}</option>
-                  ))}
-                </select>
-              </label>
+              {!isSale && (
+                <>
+                  <div className="grid grid-cols-2 gap-2.5 mt-4">
+                    <label className="block">
+                      <span className="text-xs font-medium text-neutral-600 block mb-1">Ingreso</span>
+                      <input type="date" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} className={field} />
+                    </label>
+                    <label className="block">
+                      <span className="text-xs font-medium text-neutral-600 block mb-1">Salida</span>
+                      <input type="date" value={checkOut} min={checkIn} onChange={(e) => setCheckOut(e.target.value)} className={field} />
+                    </label>
+                  </div>
+                  <label className="block mt-2.5">
+                    <span className="text-xs font-medium text-neutral-600 block mb-1">Huéspedes (máx. {cap})</span>
+                    <select value={guests} onChange={(e) => setGuests(e.target.value)} className={field}>
+                      {Array.from({ length: Math.min(cap, 8) }, (_, i) => i + 1).map((n) => (
+                        <option key={n} value={String(n)}>{n} {n === 1 ? 'persona' : 'personas'}</option>
+                      ))}
+                    </select>
+                  </label>
+                </>
+              )}
 
               <a
                 href={wa}

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 
-export type StayFilter = 'ALL' | 'UP_TO_4' | 'FAMILY_5' | 'PARKING' | 'PET';
+export type StayFilter = 'ALL' | 'TEMPORARIO' | 'VENTA' | 'UP_TO_4' | 'FAMILY_5' | 'PARKING' | 'PET';
 
 interface StayState {
   checkIn: string;

@@ -120,6 +120,9 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
           images: {
             orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
           },
+          bookings: {
+            orderBy: { startDate: 'asc' },
+          },
         },
       }),
     ]);
@@ -166,6 +169,9 @@ router.get('/:slugOrId', async (req: Request, res: Response): Promise<void> => {
       include: {
         images: {
           orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
+        },
+        bookings: {
+          orderBy: { startDate: 'asc' },
         },
       },
     });
@@ -229,11 +235,19 @@ router.post('/', authenticateToken, async (req: Request, res: Response): Promise
       uniqueSlug = `${baseSlug}-${counter++}`;
     }
 
-    // Generar refCode si no fue provisto
+    // Generar refCode correlativo comenzando en HL-100
     let finalRefCode = refCode;
     if (!finalRefCode) {
-      const count = await prisma.property.count();
-      finalRefCode = `HL-${100 + count + 1}`;
+      const existingRefs = await prisma.property.findMany({ select: { refCode: true } });
+      let maxNum = 99;
+      for (const r of existingRefs) {
+        const m = r.refCode.match(/(\d+)/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > maxNum) maxNum = n;
+        }
+      }
+      finalRefCode = `HL-${maxNum + 1}`;
     }
 
     const createdProperty = await prisma.property.create({
@@ -375,6 +389,9 @@ router.put('/:id', authenticateToken, async (req: Request, res: Response): Promi
         images: {
           orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
         },
+        bookings: {
+          orderBy: { startDate: 'asc' },
+        },
       },
     });
 
@@ -445,6 +462,49 @@ router.patch('/:id/price', authenticateToken, async (req: Request, res: Response
   } catch (error) {
     console.error('Error en cambio de precio:', error);
     res.status(500).json({ error: 'Error al modificar precio.' });
+  }
+});
+
+// POST /api/properties/:id/bookings - Marcar fechas reservadas en calendario (Admin)
+router.post('/:id/bookings', authenticateToken, async (req: Request, res: Response): Promise<void> => {
+  try {
+    const propertyId = String(req.params.id);
+    const { startDate, endDate, guestName, notes, status = 'RESERVADO' } = req.body;
+
+    if (!startDate || !endDate) {
+      res.status(400).json({ error: 'Debe indicar fecha de inicio y fin.' });
+      return;
+    }
+
+    const booking = await prisma.propertyBooking.create({
+      data: {
+        propertyId,
+        startDate: String(startDate),
+        endDate: String(endDate),
+        guestName: guestName ? String(guestName) : null,
+        notes: notes ? String(notes) : null,
+        status: String(status),
+      },
+    });
+
+    res.status(201).json(booking);
+  } catch (error) {
+    console.error('Error al crear reserva en calendario:', error);
+    res.status(500).json({ error: 'Error al registrar fechas reservadas.' });
+  }
+});
+
+// DELETE /api/properties/:id/bookings/:bookingId - Liberar fechas reservadas (Admin)
+router.delete('/:id/bookings/:bookingId', authenticateToken, async (req: Request, res: Response): Promise<void> => {
+  try {
+    const bookingId = String(req.params.bookingId);
+    await prisma.propertyBooking.delete({
+      where: { id: bookingId },
+    });
+    res.json({ message: 'Fechas liberadas correctamente.' });
+  } catch (error) {
+    console.error('Error al liberar reserva:', error);
+    res.status(500).json({ error: 'Error al liberar fechas reservadas.' });
   }
 });
 

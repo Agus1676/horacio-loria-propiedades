@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/[0.05] border border-white/10 text-xs font-medium text-neutral-200">
               <ShieldCheck className="w-4 h-4 text-[#C8B6A6] shrink-0" />
-              <span>{config?.matricula || 'Matrícula N° 371'}</span>
+              <span>{config?.matricula || 'Matrícula N° 371 · Provincia de Buenos Aires'}</span>
             </div>
             <div className="pt-0.5">
               <a
@@ -116,6 +116,8 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-3 ml-2 text-xs text-neutral-400">
                 <Link to="/propiedades" className="hover:text-white transition-colors">Estadías</Link>
                 <span>·</span>
+                <Link to="/ventas" className="hover:text-white transition-colors">Ventas</Link>
+                <span>·</span>
                 <Link to="/tasaciones" className="hover:text-white transition-colors">Propietarios</Link>
                 <span>·</span>
                 <Link to="/nosotros" className="hover:text-white transition-colors">Nosotros</Link>
@@ -136,7 +138,7 @@ export const Footer: React.FC = () => {
 
         {/* Línea inferior compacta */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-          <p>© {year} {config?.name || 'Horacio Loria'} · {config?.matricula || 'Matrícula N° 371'} · Necochea.</p>
+          <p>© {year} {config?.name || 'Horacio Loria'} · {config?.matricula || 'Matrícula N° 371 · Provincia de Buenos Aires'}</p>
           <p>
             Sitio desarrollado por{' '}
             <a

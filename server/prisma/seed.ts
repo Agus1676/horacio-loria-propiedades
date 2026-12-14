@@ -9,6 +9,7 @@ async function main() {
   // 1. Limpieza de tablas
   await prisma.inquiry.deleteMany();
   await prisma.valuationRequest.deleteMany();
+  await prisma.propertyBooking.deleteMany();
   await prisma.propertyImage.deleteMany();
   await prisma.property.deleteMany();
   await prisma.user.deleteMany();
@@ -47,7 +48,7 @@ async function main() {
       ]),
       valuationCtaTitle: '¿Tenés una casa o departamento para alquilar en temporada?',
       valuationCtaText: 'Sumá tu propiedad a nuestra cartera de alquileres temporales. Nos encargamos de la difusión, reserva segura, entrega de llaves y cuidado integral del inmueble.',
-      matricula: 'Matrícula N° 371',
+      matricula: 'Matrícula N° 371 · Provincia de Buenos Aires',
       whatsappNumber: '2262 61-4161',
       whatsappLinkNumber: '5492262614161',
       phone: '(02262) 42-5588',
@@ -66,7 +67,7 @@ async function main() {
     {
       title: 'Semipiso Frente al Mar con Balcón Parrilla — Hasta 5 Personas',
       slug: 'semipiso-frente-al-mar-villa-balnearia',
-      refCode: 'HL-101',
+      refCode: 'HL-100',
       operation: 'TEMPORARIO',
       propertyType: 'DEPARTAMENTO',
       price: 120,
@@ -111,7 +112,7 @@ async function main() {
     {
       title: 'Casa Moderna con Piscina y Quincho junto al Parque — Hasta 6 Personas',
       slug: 'casa-piscina-parque-miguel-lillo',
-      refCode: 'HL-102',
+      refCode: 'HL-101',
       operation: 'TEMPORARIO',
       propertyType: 'CASA',
       price: 175,
@@ -156,7 +157,7 @@ async function main() {
     {
       title: 'Chalet sobre la Barranca de Quequén con Vista al Mar — Hasta 7 Personas',
       slug: 'chalet-vista-mar-quequen',
-      refCode: 'HL-103',
+      refCode: 'HL-102',
       operation: 'TEMPORARIO',
       propertyType: 'CHALET',
       price: 145,
@@ -200,7 +201,7 @@ async function main() {
     {
       title: 'Departamento 2 Ambientes a 1 Cuadra de la Playa — Hasta 4 Personas',
       slug: 'departamento-2-ambientes-villa-balnearia',
-      refCode: 'HL-104',
+      refCode: 'HL-103',
       operation: 'TEMPORARIO',
       propertyType: 'DEPARTAMENTO',
       price: 85000,
@@ -244,7 +245,7 @@ async function main() {
     {
       title: 'Chalet Familiar con Gran Jardín y Parrilla — Hasta 8 Personas',
       slug: 'chalet-familiar-parque-miguel-lillo',
-      refCode: 'HL-105',
+      refCode: 'HL-104',
       operation: 'TEMPORARIO',
       propertyType: 'CHALET',
       price: 150000,
@@ -288,7 +289,7 @@ async function main() {
     {
       title: 'Monoambiente Renovado a Metros de la Peatonal 83 — Hasta 3 Personas',
       slug: 'monoambiente-peatonal-villa-balnearia',
-      refCode: 'HL-106',
+      refCode: 'HL-105',
       operation: 'TEMPORARIO',
       propertyType: 'DEPARTAMENTO',
       price: 68000,
@@ -330,7 +331,7 @@ async function main() {
     {
       title: 'Casa de Playa Diseño Costero en Quequén — Hasta 5 Personas',
       slug: 'casa-playa-diseno-quequen',
-      refCode: 'HL-107',
+      refCode: 'HL-106',
       operation: 'TEMPORARIO',
       propertyType: 'CASA',
       price: 105,
@@ -373,7 +374,7 @@ async function main() {
     {
       title: 'Departamento Amplio 3 Ambientes en Centro — Hasta 4 Personas',
       slug: 'departamento-3-ambientes-centro-necochea',
-      refCode: 'HL-108',
+      refCode: 'HL-107',
       operation: 'TEMPORARIO',
       propertyType: 'DEPARTAMENTO',
       price: 75000,
@@ -412,6 +413,86 @@ async function main() {
         { url: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 1 },
       ],
     },
+    {
+      title: 'Lote Estratégico a 3 Cuadras del Mar en Quequén',
+      slug: 'lote-cerca-del-mar-quequen-venta',
+      refCode: 'HL-108',
+      operation: 'VENTA',
+      propertyType: 'LOTE',
+      price: 48000,
+      currency: 'USD',
+      consultPrice: false,
+      expenses: 0,
+      address: 'Calle 508 e/ 519 y 521',
+      zone: 'Quequén',
+      city: 'Necochea',
+      state: 'Buenos Aires',
+      latitude: -38.5661,
+      longitude: -58.6922,
+      totalSurface: 450,
+      coveredSurface: 0,
+      rooms: 0,
+      bedrooms: 0,
+      bathrooms: 0,
+      garages: 0,
+      age: 0,
+      disposition: '15m x 30m · Escritura inmediata',
+      floor: 'Terreno',
+      status: 'DISPONIBLE',
+      featured: true,
+      description: 'Excelente lote plano de 15 x 30 metros (450 m² totales) ubicado en zona residencial en pleno crecimiento en Quequén, a solo tres cuadras de la playa y paradores. Servicios de energía eléctrica y agua corriente disponibles sobre línea municipal. Ideal para proyecto de vivienda permanente o complejo de unidades para alquiler temporal. Listo para escriturar.',
+      amenities: JSON.stringify([
+        '450 m² (15 x 30 m)',
+        'A 3 cuadras del mar',
+        'Escritura inmediata',
+        'Zona residencial en expansión',
+        'Electricidad y agua',
+      ]),
+      images: [
+        { url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0 },
+      ],
+    },
+    {
+      title: 'Casa Residencial 3 Dormitorios con Parque en Venta',
+      slug: 'casa-residencial-parque-miguel-lillo-venta',
+      refCode: 'HL-109',
+      operation: 'VENTA',
+      propertyType: 'CASA',
+      price: 168000,
+      currency: 'USD',
+      consultPrice: false,
+      expenses: 0,
+      address: 'Calle 95 N° 420 e/ 8 y 10',
+      zone: 'Parque Miguel Lillo',
+      city: 'Necochea',
+      state: 'Buenos Aires',
+      latitude: -38.5889,
+      longitude: -58.7145,
+      totalSurface: 520,
+      coveredSurface: 185,
+      rooms: 4,
+      bedrooms: 3,
+      bathrooms: 2,
+      garages: 2,
+      age: 9,
+      disposition: 'Frente · Apto crédito',
+      floor: 'Planta Baja',
+      status: 'DISPONIBLE',
+      featured: true,
+      description: 'Sólida propiedad en venta en entorno residencial arbolado próximo al Parque Miguel Lillo. Desarrollada íntegramente en planta baja sobre lote de 520 m². Amplio estar-comedor, cocina separada con barra, tres dormitorios con placares, dos baños completos, quincho cubierto con parrilla, parque verde y cochera pasante para dos vehículos.',
+      amenities: JSON.stringify([
+        '520 m² totales · 185 m² cubiertos',
+        '3 dormitorios',
+        'Quincho con parrilla',
+        'Cochera para 2 autos',
+        'Apto crédito',
+        'Gas natural conectado',
+      ]),
+      images: [
+        { url: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80', isMain: true, order: 0 },
+        { url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', isMain: false, order: 1 },
+      ],
+    },
   ];
 
   for (const propData of propertiesData) {
@@ -427,9 +508,43 @@ async function main() {
     console.log(`✓ Alojamiento creado: [${created.refCode}] ${created.title}`);
   }
 
-  // 5. Consultas de ejemplo para el Panel Admin
-  const firstProp = await prisma.property.findFirst({ where: { refCode: 'HL-101' } });
-  const secondProp = await prisma.property.findFirst({ where: { refCode: 'HL-102' } });
+  // 5. Consultas y Reservas de Calendario de ejemplo
+  const firstProp = await prisma.property.findFirst({ where: { refCode: 'HL-100' } });
+  const secondProp = await prisma.property.findFirst({ where: { refCode: 'HL-101' } });
+
+  if (firstProp) {
+    await prisma.propertyBooking.createMany({
+      data: [
+        {
+          propertyId: firstProp.id,
+          startDate: '2026-12-20',
+          endDate: '2026-12-27',
+          guestName: 'Familia Fernández',
+          notes: 'Navidad confirmada',
+          status: 'RESERVADO',
+        },
+        {
+          propertyId: firstProp.id,
+          startDate: '2027-01-02',
+          endDate: '2027-01-15',
+          guestName: 'Reserva 1ra Quincena Enero',
+          notes: 'Seña abonada',
+          status: 'RESERVADO',
+        },
+      ],
+    });
+  }
+  if (secondProp) {
+    await prisma.propertyBooking.create({
+      data: {
+        propertyId: secondProp.id,
+        startDate: '2027-01-05',
+        endDate: '2027-01-12',
+        guestName: 'Reserva Enero',
+        status: 'RESERVADO',
+      },
+    });
+  }
 
   await prisma.inquiry.createMany({
     data: [

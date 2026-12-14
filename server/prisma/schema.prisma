@@ -50,7 +50,20 @@ model Property {
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   images         PropertyImage[]
+  bookings       PropertyBooking[]
   inquiries      Inquiry[]
+}
+
+model PropertyBooking {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  startDate  String   // Formato YYYY-MM-DD
+  endDate    String   // Formato YYYY-MM-DD
+  guestName  String?
+  notes      String?
+  status     String   @default("RESERVADO")
+  createdAt  DateTime @default(now())
 }
 
 model PropertyImage {
@@ -109,7 +122,7 @@ model SiteConfig {
   aboutMetrics       String   @default("[{\"label\":\"Años de Experiencia\",\"value\":\"+25\"},{\"label\":\"Operaciones Concretadas\",\"value\":\"+1.200\"},{\"label\":\"Satisfacción de Clientes\",\"value\":\"99%\"}]")
   valuationCtaTitle  String   @default("¿Desea conocer el valor real de su inmueble?")
   valuationCtaText   String   @default("Realizamos tasaciones profesionales fundamentadas en el mercado actual, garantizando confidencialidad y el mejor posicionamiento para su propiedad.")
-  matricula          String   @default("Matrícula N° 371")
+  matricula          String   @default("Matrícula N° 371 · Provincia de Buenos Aires")
   whatsappNumber     String   @default("2262 61-4161")
   whatsappLinkNumber String   @default("5492262614161")
   phone              String   @default("(02262) 42-5588")

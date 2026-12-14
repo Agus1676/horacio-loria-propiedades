@@ -86,7 +86,7 @@ export const About: React.FC = () => {
               <div className="py-3.5 flex justify-between gap-4">
                 <dt className="text-neutral-500">Habilitación</dt>
                 <dd className="font-medium text-neutral-900 text-right">
-                  {config?.matricula || 'Matrícula N° 371'} · Col. de Martilleros
+                  {config?.matricula || 'Matrícula N° 371 · Provincia de Buenos Aires'}
                 </dd>
               </div>
             </dl>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin, Maximize2 } from 'lucide-react';
 import { Property } from '../../types';
 import { buildWaLink, parseAmenities } from '../../lib/motion';
 import { maxGuests } from '../../lib/stays';
@@ -19,6 +19,8 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
   const [idx, setIdx] = useState(0);
   const amenities = parseAmenities(property.amenities);
   const wifi = amenities.some((a) => /wi-?fi/i.test(a));
+  const isSale = property.operation === 'VENTA';
+  const isTemporal = property.operation === 'TEMPORARIO';
 
   const go = (e: React.MouseEvent, d: number) => {
     e.stopPropagation();
@@ -27,14 +29,14 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
 
   const formattedPrice =
     property.consultPrice || !property.price
-      ? 'Consultar tarifa'
+      ? 'Consultar valor'
       : `${property.currency} ${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(property.price)}`;
 
   const dates = checkIn || checkOut ? ` Fechas: ${checkIn || 'a definir'} al ${checkOut || 'a definir'}.` : '';
-  const wa = buildWaLink(
-    config?.whatsappLinkNumber,
-    `Hola Horacio Loria Propiedades, consulto disponibilidad para "${property.title}" (Ref ${property.refCode}).${dates} Huéspedes: ${guests}.`
-  );
+  const waMsg = isSale
+    ? `Hola Horacio Loria Propiedades, consulto por "${property.title}" en venta (Ref ${property.refCode}).`
+    : `Hola Horacio Loria Propiedades, consulto disponibilidad para "${property.title}" (Ref ${property.refCode}).${dates} Huéspedes: ${guests}.`;
+  const wa = buildWaLink(config?.whatsappLinkNumber, waMsg);
 
   return (
     <article className="group bg-white rounded-xl border border-neutral-200 hover:border-neutral-300 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden h-full">
@@ -53,9 +55,16 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
             }`}
           />
         ))}
-        <span className="absolute top-3 left-3 font-mono text-[11px] font-medium bg-[#0F1115]/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-md">
-          {property.refCode}
-        </span>
+        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+          <span className="font-mono text-[11px] font-medium bg-[#0F1115]/85 backdrop-blur-sm text-white px-2.5 py-1 rounded-md">
+            {property.refCode}
+          </span>
+          {isSale && (
+            <span className="text-[11px] font-semibold bg-[#0F3D5E] text-white px-2.5 py-1 rounded-md uppercase tracking-wide">
+              Venta
+            </span>
+          )}
+        </div>
         {photos.length > 1 && (
           <>
             <button
@@ -102,25 +111,33 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
             {property.title.split('—')[0].trim()}
           </h3>
 
-          {/* Amenities resumidos con íconos chicos */}
+          {/* Specs resumidos con íconos chicos */}
           <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-neutral-600">
-            <span className="inline-flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-neutral-400" />
-              {maxGuests(property)} pers.
-            </span>
-            {(property.bedrooms || property.rooms) && (
+            {isTemporal && (
+              <span className="inline-flex items-center gap-1">
+                <Users className="w-3.5 h-3.5 text-neutral-400" />
+                {maxGuests(property)} pers.
+              </span>
+            )}
+            {property.bedrooms || property.rooms ? (
               <span className="inline-flex items-center gap-1">
                 <BedDouble className="w-3.5 h-3.5 text-neutral-400" />
                 {property.bedrooms ? `${property.bedrooms} dorm.` : `${property.rooms} amb.`}
               </span>
-            )}
+            ) : null}
+            {property.totalSurface ? (
+              <span className="inline-flex items-center gap-1">
+                <Maximize2 className="w-3.5 h-3.5 text-neutral-400" />
+                {property.totalSurface} m²
+              </span>
+            ) : null}
             {property.garages ? (
               <span className="inline-flex items-center gap-1">
                 <Car className="w-3.5 h-3.5 text-neutral-400" />
                 Cochera
               </span>
             ) : null}
-            {wifi && (
+            {isTemporal && wifi && (
               <span className="inline-flex items-center gap-1">
                 <Wifi className="w-3.5 h-3.5 text-neutral-400" />
                 Wi-Fi
@@ -131,10 +148,10 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
 
         <div className="mt-4 pt-3.5 border-t border-neutral-100">
           <div className="flex items-baseline justify-between mb-3">
-            <span className="text-xs text-neutral-500">Tarifa estimada</span>
+            <span className="text-xs text-neutral-500">{isSale ? 'Valor de venta' : 'Tarifa estimada'}</span>
             <div className="text-right">
               <span className="font-display text-lg font-bold text-neutral-900">{formattedPrice}</span>
-              {!property.consultPrice && property.price ? (
+              {isTemporal && !property.consultPrice && property.price ? (
                 <span className="text-xs text-neutral-500 ml-1">/ noche</span>
               ) : null}
             </div>
@@ -154,7 +171,7 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
               rel="noopener noreferrer"
               className="h-10 px-3 rounded-lg border border-neutral-200 hover:border-[#25D366] hover:bg-[#25D366]/10 text-neutral-800 hover:text-neutral-900 text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+              <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
               <span>Consultar</span>
             </a>
           </div>

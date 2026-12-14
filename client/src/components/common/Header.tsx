@@ -9,6 +9,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 const NAV = [
   { to: '/propiedades', label: 'Estadías' },
+  { to: '/ventas', label: 'Ventas' },
   { to: '/tasaciones', label: 'Propietarios' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
@@ -69,7 +70,7 @@ export const Header: React.FC = () => {
                 <span className="text-[11px] font-medium text-[#C8B6A6] tracking-wide mt-0.5 flex items-center gap-1.5">
                   <span>{config?.subtitle || 'Alquileres Temporales'}</span>
                   <span className="text-white/30">·</span>
-                  <span className="text-white/70">{config?.matricula || 'Matrícula N° 371'}</span>
+                  <span className="text-white/70">{config?.matricula || 'Matrícula N° 371 · Provincia de Buenos Aires'}</span>
                 </span>
               </>
             )}

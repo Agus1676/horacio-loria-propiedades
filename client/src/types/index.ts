@@ -6,6 +6,17 @@ export interface PropertyImage {
   order: number;
 }
 
+export interface PropertyBooking {
+  id: string;
+  propertyId: string;
+  startDate: string;
+  endDate: string;
+  guestName?: string | null;
+  notes?: string | null;
+  status: string;
+  createdAt?: string;
+}
+
 export interface Property {
   id: string;
   slug: string;
@@ -39,6 +50,7 @@ export interface Property {
   createdAt: string;
   updatedAt: string;
   images: PropertyImage[];
+  bookings?: PropertyBooking[];
 }
 
 export interface Inquiry {
