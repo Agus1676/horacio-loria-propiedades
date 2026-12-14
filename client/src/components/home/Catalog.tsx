@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LayoutGroup, motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Property } from '../../types';
 import { FILTERS, COLLECTIONS, applyFilters } from '../../lib/stays';
 import { useStay } from '../../context/StayContext';
@@ -15,9 +15,12 @@ interface Props {
   fixedOperation?: 'VENTA' | 'TEMPORARIO';
 }
 
+const PAGE_SIZE = 9;
+
 export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos y propiedades', fixedOperation }) => {
   const { filter, collection, guests, zone, type, setStay } = useStay();
   const [open, setOpen] = useState<Property | null>(null);
+  const [page, setPage] = useState(1);
 
   const visibleFilters = fixedOperation === 'VENTA'
     ? FILTERS.filter((f) => f.id === 'ALL' || f.id === 'PARKING')
@@ -27,6 +30,22 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos
     () => applyFilters(stays, { filter, collection, guests, zone, type, fixedOperation }),
     [stays, filter, collection, guests, zone, type, fixedOperation]
   );
+
+  useEffect(() => {
+    setPage(1);
+  }, [filter, collection, guests, zone, type, fixedOperation]);
+
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = useMemo(
+    () => list.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [list, safePage]
+  );
+
+  const goToPage = (nextPage: number) => {
+    setPage(nextPage);
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const activeCol = COLLECTIONS.find((c) => c.id === collection);
   const hasExtra = Boolean(collection || zone || type);
 
@@ -37,6 +56,7 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7355] mb-1">
               Catálogo · {list.length} {list.length === 1 ? 'propiedad' : 'propiedades'}
+              {totalPages > 1 ? ` · Página ${safePage} de ${totalPages}` : ''}
             </p>
             <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-tight text-neutral-900">
               {title}
@@ -121,23 +141,65 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos
             </button>
           </div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            <AnimatePresence mode="popLayout">
-              {list.map((p) => (
-                <motion.div
-                  key={p.id}
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: EASE }}
+          <>
+            <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+              <AnimatePresence mode="popLayout">
+                {paginated.map((p) => (
+                  <motion.div
+                    key={p.id}
+                    layout
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35, ease: EASE }}
+                  >
+                    <StayCard property={p} onOpen={setOpen} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {totalPages > 1 && (
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => goToPage(safePage - 1)}
+                  disabled={safePage === 1}
+                  className="h-9 px-3 rounded-lg border border-neutral-200 bg-white text-xs sm:text-sm font-medium text-neutral-700 hover:border-neutral-900 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 transition-colors"
                 >
-                  <StayCard property={p} onOpen={setOpen} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Anterior</span>
+                </button>
+
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => goToPage(n)}
+                      className={`w-9 h-9 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                        n === safePage
+                          ? 'bg-[#0F1115] text-white'
+                          : 'bg-white border border-neutral-200 text-neutral-700 hover:border-neutral-900'
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => goToPage(safePage + 1)}
+                  disabled={safePage === totalPages}
+                  className="h-9 px-3 rounded-lg border border-neutral-200 bg-white text-xs sm:text-sm font-medium text-neutral-700 hover:border-neutral-900 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Siguiente</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 
