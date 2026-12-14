@@ -50,6 +50,7 @@ model Property {
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   images         PropertyImage[]
+  videos         PropertyVideo[]
   bookings       PropertyBooking[]
   inquiries      Inquiry[]
 }
@@ -72,6 +73,16 @@ model PropertyImage {
   property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
   url        String
   isMain     Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model PropertyVideo {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url        String
+  title      String?
   order      Int      @default(0)
   createdAt  DateTime @default(now())
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin, Maximize2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin, Maximize2, Film } from 'lucide-react';
 import { Property } from '../../types';
 import { buildWaLink, parseAmenities } from '../../lib/motion';
 import { maxGuests } from '../../lib/stays';
@@ -62,6 +62,12 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
           {isSale && (
             <span className="text-[11px] font-semibold bg-[#0F3D5E] text-white px-2.5 py-1 rounded-md uppercase tracking-wide">
               Venta
+            </span>
+          )}
+          {property.videos && property.videos.length > 0 && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-black/75 backdrop-blur-sm text-white px-2 py-1 rounded-md">
+              <Film className="w-3 h-3" />
+              {property.videos.length === 1 ? 'Video' : `${property.videos.length} videos`}
             </span>
           )}
         </div>

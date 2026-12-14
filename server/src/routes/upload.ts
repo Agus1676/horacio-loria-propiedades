@@ -33,18 +33,28 @@ const fileFilter = (
   file: Express.Multer.File,
   cb: multer.FileFilterCallback
 ) => {
-  const allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'image/jpg'];
+  const allowedMimes = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/svg+xml',
+    'image/jpg',
+    'video/mp4',
+    'video/webm',
+    'video/quicktime',
+    'video/x-m4v',
+  ];
   if (allowedMimes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error('Tipo de archivo no permitido. Solo imágenes JPG, PNG, WEBP o SVG.'));
+    cb(new Error('Tipo de archivo no permitido. Solo imágenes (JPG, PNG, WEBP, SVG) o videos (MP4, WEBM, MOV).'));
   }
 };
 
 const upload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB máximo
+  limits: { fileSize: 50 * 1024 * 1024 }, // 50MB máximo
 });
 
 // POST /api/upload/single - Subir una sola imagen (Admin)

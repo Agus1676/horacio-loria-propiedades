@@ -212,6 +212,27 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
               })}
             </div>
 
+            {property.videos && property.videos.length > 0 && (
+              <div className="mt-8 pt-6 border-t border-neutral-200">
+                <h2 className="text-base font-semibold text-neutral-900 mb-3">
+                  Recorrido en Video ({property.videos.length})
+                </h2>
+                <div className={`grid gap-4 ${property.videos.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
+                  {property.videos.map((vid, i) => (
+                    <div key={vid.id || i} className="rounded-xl overflow-hidden bg-black border border-neutral-200">
+                      <video
+                        src={vid.url}
+                        controls
+                        preload="metadata"
+                        playsInline
+                        className="w-full aspect-video object-contain bg-black"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="mt-8">
               <h2 className="text-base font-semibold text-neutral-900 mb-2">Descripción</h2>
               <p className="text-sm sm:text-base leading-relaxed text-neutral-600">{property.description}</p>

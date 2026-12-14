@@ -120,6 +120,9 @@ router.get('/', async (req: Request, res: Response): Promise<void> => {
           images: {
             orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
           },
+          videos: {
+            orderBy: { order: 'asc' },
+          },
           bookings: {
             orderBy: { startDate: 'asc' },
           },
@@ -169,6 +172,9 @@ router.get('/:slugOrId', async (req: Request, res: Response): Promise<void> => {
       include: {
         images: {
           orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
+        },
+        videos: {
+          orderBy: { order: 'asc' },
         },
         bookings: {
           orderBy: { startDate: 'asc' },
@@ -220,6 +226,7 @@ router.post('/', authenticateToken, async (req: Request, res: Response): Promise
       refCode,
       amenities,
       images = [],
+      videos = [],
     } = req.body;
 
     if (!title || !operation || !propertyType || !address || !zone) {
@@ -287,9 +294,17 @@ router.post('/', authenticateToken, async (req: Request, res: Response): Promise
             order: img.order ?? idx,
           })),
         },
+        videos: {
+          create: (Array.isArray(videos) ? videos : []).map((vid: any, idx: number) => ({
+            url: typeof vid === 'string' ? vid : vid.url,
+            title: typeof vid === 'string' ? null : vid.title || null,
+            order: typeof vid === 'string' ? idx : vid.order ?? idx,
+          })),
+        },
       },
       include: {
         images: true,
+        videos: true,
       },
     });
 
@@ -333,6 +348,7 @@ router.put('/:id', authenticateToken, async (req: Request, res: Response): Promi
       refCode,
       amenities,
       images,
+      videos,
     } = req.body;
 
     const existing = await prisma.property.findUnique({ where: { id } });
@@ -352,6 +368,20 @@ router.put('/:id', authenticateToken, async (req: Request, res: Response): Promi
           order: img.order ?? idx,
         })),
       });
+    }
+
+    if (videos && Array.isArray(videos)) {
+      await prisma.propertyVideo.deleteMany({ where: { propertyId: id } });
+      if (videos.length > 0) {
+        await prisma.propertyVideo.createMany({
+          data: videos.map((vid: any, idx: number) => ({
+            propertyId: id,
+            url: typeof vid === 'string' ? vid : vid.url,
+            title: typeof vid === 'string' ? null : vid.title || null,
+            order: typeof vid === 'string' ? idx : vid.order ?? idx,
+          })),
+        });
+      }
     }
 
     const updated = await prisma.property.update({
@@ -388,6 +418,9 @@ router.put('/:id', authenticateToken, async (req: Request, res: Response): Promi
       include: {
         images: {
           orderBy: [{ isMain: 'desc' }, { order: 'asc' }],
+        },
+        videos: {
+          orderBy: { order: 'asc' },
         },
         bookings: {
           orderBy: { startDate: 'asc' },

@@ -77,11 +77,14 @@ export const PropertyForm: React.FC = () => {
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [customAmenity, setCustomAmenity] = useState('');
 
-  // Galería de Imágenes
+  // Galería de Imágenes y Videos
   const [images, setImages] = useState<{ id?: string; url: string; isMain: boolean; order: number }[]>([]);
+  const [videos, setVideos] = useState<{ id?: string; url: string; title?: string; order: number }[]>([]);
   const [bookings, setBookings] = useState<PropertyBooking[]>([]);
   const [uploadingImages, setUploadingImages] = useState(false);
+  const [uploadingVideos, setUploadingVideos] = useState(false);
   const [imageUrlInput, setImageUrlInput] = useState('');
+  const [videoUrlInput, setVideoUrlInput] = useState('');
 
   useEffect(() => {
     propertiesApi.getZones().then(setZones).catch(console.error);
@@ -133,6 +136,14 @@ export const PropertyForm: React.FC = () => {
             );
           }
           setBookings(prop.bookings || []);
+          setVideos(
+            (prop.videos || []).map((v, idx) => ({
+              id: v.id,
+              url: v.url,
+              title: v.title || undefined,
+              order: v.order ?? idx,
+            }))
+          );
         })
         .catch((err) => {
           console.error('Error al cargar propiedad:', err);
@@ -255,6 +266,7 @@ export const PropertyForm: React.FC = () => {
       description,
       amenities: JSON.stringify(selectedAmenities),
       images: images as any,
+      videos: videos as any,
     };
 
     try {
@@ -715,6 +727,89 @@ export const PropertyForm: React.FC = () => {
               No hay fotos cargadas aún. Suba archivos o pegue URLs para ilustrar la ficha.
             </div>
           )}
+
+          {/* Videos de la Propiedad */}
+          <div className="pt-4 mt-4 border-t border-stone-border space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 className="text-xs uppercase tracking-wider font-semibold text-charcoal">
+                  Videos del Recorrido (Opcional)
+                </h3>
+                <p className="text-[11px] text-stone-secondary">Formatos soportados: MP4, WEBM, MOV (máx. 50MB).</p>
+              </div>
+              <label className="cursor-pointer bg-alabaster hover:bg-stone-border/30 border border-stone-border px-4 py-2 text-xs font-medium text-charcoal flex items-center gap-2 transition-colors self-start">
+                <Upload className="w-3.5 h-3.5 text-bronze" />
+                {uploadingVideos ? 'Subiendo video...' : 'Subir Video(s)'}
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime"
+                  multiple
+                  disabled={uploadingVideos}
+                  onChange={async (e) => {
+                    const files = e.target.files;
+                    if (!files || files.length === 0) return;
+                    setUploadingVideos(true);
+                    try {
+                      const res = await uploadApi.multiple(Array.from(files));
+                      setVideos((prev) => [
+                        ...prev,
+                        ...res.files.map((f, idx) => ({
+                          url: f.url,
+                          order: prev.length + idx,
+                        })),
+                      ]);
+                    } catch (err) {
+                      console.error(err);
+                      alert('Error al subir el video.');
+                    } finally {
+                      setUploadingVideos(false);
+                      e.target.value = '';
+                    }
+                  }}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                type="url"
+                placeholder="O pegá una URL directa de video (.mp4)..."
+                value={videoUrlInput}
+                onChange={(e) => setVideoUrlInput(e.target.value)}
+                className="w-full bg-alabaster border border-stone-border text-xs text-charcoal p-2 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (!videoUrlInput.trim()) return;
+                  setVideos((prev) => [...prev, { url: videoUrlInput.trim(), order: prev.length }]);
+                  setVideoUrlInput('');
+                }}
+                className="bg-surface border border-stone-border hover:border-bronze text-charcoal text-xs px-4 py-2 shrink-0 font-medium"
+              >
+                + Añadir Video
+              </button>
+            </div>
+
+            {videos.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {videos.map((vid, idx) => (
+                  <div key={idx} className="relative border border-stone-border bg-black rounded overflow-hidden">
+                    <video src={vid.url} controls preload="metadata" className="w-full aspect-video object-contain" />
+                    <button
+                      type="button"
+                      onClick={() => setVideos((prev) => prev.filter((_, i) => i !== idx))}
+                      className="absolute top-2 right-2 bg-red-600 text-white p-1.5 rounded shadow hover:bg-red-700"
+                      title="Eliminar video"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
 
         {/* BLOQUE 5: AMENITIES Y DESCRIPCIÓN */}

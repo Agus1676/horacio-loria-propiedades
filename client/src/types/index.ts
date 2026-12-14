@@ -6,6 +6,14 @@ export interface PropertyImage {
   order: number;
 }
 
+export interface PropertyVideo {
+  id: string;
+  propertyId: string;
+  url: string;
+  title?: string | null;
+  order: number;
+}
+
 export interface PropertyBooking {
   id: string;
   propertyId: string;
@@ -50,6 +58,7 @@ export interface Property {
   createdAt: string;
   updatedAt: string;
   images: PropertyImage[];
+  videos?: PropertyVideo[];
   bookings?: PropertyBooking[];
 }
 

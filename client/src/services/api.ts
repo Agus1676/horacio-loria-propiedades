@@ -31,7 +31,7 @@ api.interceptors.response.use((response) => {
 
 // Helper de persistencia local para fallback offline/despliegue estático
 const getLocalProperties = (): Property[] => {
-  const saved = localStorage.getItem('hl_properties_cache_v5');
+  const saved = localStorage.getItem('hl_properties_cache_v6');
   if (saved) {
     try {
       return JSON.parse(saved);
@@ -43,7 +43,7 @@ const getLocalProperties = (): Property[] => {
 };
 
 const saveLocalProperties = (props: Property[]) => {
-  localStorage.setItem('hl_properties_cache_v5', JSON.stringify(props));
+  localStorage.setItem('hl_properties_cache_v6', JSON.stringify(props));
 };
 
 // Auth API
