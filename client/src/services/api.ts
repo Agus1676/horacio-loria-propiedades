@@ -552,7 +552,7 @@ export const configApi = {
     } catch {
       // fallback
     }
-    const saved = localStorage.getItem('hl_site_config_v7');
+    const saved = localStorage.getItem('hl_site_config_v8');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -567,7 +567,7 @@ export const configApi = {
     try {
       const res = await api.put('/config', data);
       if (res.data) {
-        localStorage.setItem('hl_site_config_v7', JSON.stringify(res.data));
+        localStorage.setItem('hl_site_config_v8', JSON.stringify(res.data));
         return res.data;
       }
     } catch {
@@ -575,7 +575,7 @@ export const configApi = {
     }
     const current = await configApi.get();
     const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
-    localStorage.setItem('hl_site_config_v7', JSON.stringify(updated));
+    localStorage.setItem('hl_site_config_v8', JSON.stringify(updated));
     return updated;
   },
 };

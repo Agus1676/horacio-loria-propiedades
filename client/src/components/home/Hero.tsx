@@ -49,7 +49,13 @@ export const Hero: React.FC<Props> = ({ zones }) => {
           initial={{ scale: 1.06, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE }}
-          src={config?.heroImage && !config.heroImage.includes('unsplash.com') ? config.heroImage : '/catalog/HL-106/01.webp'}
+          src={
+            config?.heroImage &&
+            !config.heroImage.includes('unsplash.com') &&
+            config.heroImage !== '/catalog/HL-106/01.webp'
+              ? config.heroImage
+              : '/images/hero-house.webp'
+          }
           alt="Alquileres temporales en Necochea"
           className="w-full h-full object-cover"
         />
