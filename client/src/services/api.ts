@@ -172,7 +172,13 @@ export const propertiesApi = {
       // fallback
     }
     const props = getLocalProperties();
-    const found = props.find((p) => p.slug === slugOrId || p.id === slugOrId);
+    const decoded = decodeURIComponent(slugOrId).toLowerCase();
+    const found = props.find(
+      (p) =>
+        p.slug.toLowerCase() === decoded ||
+        p.id === slugOrId ||
+        p.refCode.toLowerCase() === decoded
+    );
     if (found) return found;
     throw new Error('Propiedad no encontrada');
   },
@@ -546,7 +552,7 @@ export const configApi = {
     } catch {
       // fallback
     }
-    const saved = localStorage.getItem('hl_site_config_v6');
+    const saved = localStorage.getItem('hl_site_config_v7');
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -561,7 +567,7 @@ export const configApi = {
     try {
       const res = await api.put('/config', data);
       if (res.data) {
-        localStorage.setItem('hl_site_config_v6', JSON.stringify(res.data));
+        localStorage.setItem('hl_site_config_v7', JSON.stringify(res.data));
         return res.data;
       }
     } catch {
@@ -569,7 +575,7 @@ export const configApi = {
     }
     const current = await configApi.get();
     const updated = { ...current, ...data, updatedAt: new Date().toISOString() };
-    localStorage.setItem('hl_site_config_v6', JSON.stringify(updated));
+    localStorage.setItem('hl_site_config_v7', JSON.stringify(updated));
     return updated;
   },
 };

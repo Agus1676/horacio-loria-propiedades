@@ -39,7 +39,7 @@ export const COLLECTIONS: Collection[] = [
     id: 'mar',
     title: 'Frente al Mar',
     kicker: 'Vista y playa',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80',
+    image: '/catalog/HL-129/01.webp',
     match: (p) =>
       p.operation === 'TEMPORARIO' &&
       (/frente al mar|a \d+ ?m del mar|cuadra/i.test(p.disposition || '') ||
@@ -49,21 +49,21 @@ export const COLLECTIONS: Collection[] = [
     id: 'parque',
     title: 'Casas con Parque y Parrilla',
     kicker: 'Para compartir',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80',
+    image: '/catalog/HL-104/01.webp',
     match: (p) => p.propertyType !== 'DEPARTAMENTO' && p.propertyType !== 'LOTE' && hasAmenity(p, /parrilla|quincho|parque|jard/i),
   },
   {
     id: 'deptos',
     title: 'Departamentos Modernos',
     kicker: 'Ciudad y costa',
-    image: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1400&q=80',
+    image: '/catalog/HL-128/01.webp',
     match: (p) => p.propertyType === 'DEPARTAMENTO',
   },
   {
     id: 'ventas',
     title: 'Lotes y Casas en Venta',
     kicker: 'Inversión en Necochea',
-    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1400&q=80',
+    image: '/catalog/HL-110/01.webp',
     match: (p) => p.operation === 'VENTA',
   },
 ];
@@ -86,7 +86,7 @@ export const applyFilters = (
   const wanted = o.guests === '8+' ? 8 : parseInt(o.guests, 10) || 0;
   return stays.filter((p) => {
     if (o.fixedOperation && p.operation !== o.fixedOperation) return false;
-    if (col && !col.match(p)) return false;
+    if (col && !(o.fixedOperation === 'VENTA' && col.id !== 'ventas') && !col.match(p)) return false;
     if (o.zone && p.zone !== o.zone) return false;
     if (o.type && p.propertyType !== o.type) return false;
     if (wanted && o.fixedOperation !== 'VENTA' && o.filter !== 'VENTA' && p.operation === 'TEMPORARIO' && maxGuests(p) < wanted) {

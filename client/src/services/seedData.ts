@@ -8,7 +8,7 @@ export const SEED_SITE_CONFIG: SiteConfig = {
   name: 'HORACIO LORIA',
   subtitle: 'Alquileres Temporales',
   logoUrl: null,
-  heroImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80',
+  heroImage: '/catalog/HL-106/01.webp',
   heroTitle: 'Alquileres Temporales en Necochea y Quequén',
   heroSubtitle: 'Departamentos frente al mar, chalets junto al Parque Miguel Lillo y casas equipadas para disfrutar tus vacaciones con respaldo local.',
   aboutPhoto: '/images/oficina-frente.jpg',

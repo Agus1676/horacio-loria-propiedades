@@ -9,14 +9,14 @@ const BLOCKS = [
     icon: ShieldCheck,
     title: 'Propiedades verificadas',
     text: 'Visitamos y relevamos cada alojamiento antes de publicarlo: equipamiento real, ubicación precisa y capacidad confirmada.',
-    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1400&q=80',
+    image: '/catalog/HL-106/01.webp',
   },
   {
     n: '02',
     icon: Handshake,
     title: 'Reserva directa, sin comisiones ocultas',
     text: 'Trato directo con nuestra inmobiliaria en Necochea. Tarifas claras por día, semana o quincena desde la primera consulta.',
-    image: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1400&q=80',
+    image: '/catalog/HL-138/01.webp',
   },
   {
     n: '03',

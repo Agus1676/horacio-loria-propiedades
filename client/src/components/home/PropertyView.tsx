@@ -36,7 +36,7 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
 
   const images = property.images?.length
     ? property.images
-    : [{ id: 'x', propertyId: property.id, url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80', isMain: true, order: 0 }];
+    : [{ id: 'x', propertyId: property.id, url: '/catalog/HL-106/01.webp', isMain: true, order: 0 }];
   const amenities = parseAmenities(property.amenities);
   const cap = maxGuests(property);
   const isSale = property.operation === 'VENTA';

@@ -49,8 +49,8 @@ export const Contact: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm h-full flex flex-col justify-between gap-5">
             <div className="grid grid-cols-2 gap-2.5">
               <div className="aspect-[4/3] rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100">
                 <img
@@ -121,9 +121,9 @@ export const Contact: React.FC = () => {
             </a>
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm">
+          <div className="lg:col-span-7 bg-white border border-neutral-200 rounded-xl p-6 shadow-sm h-full flex flex-col">
             {sent ? (
-              <div className="py-8 text-center">
+              <div className="py-8 text-center my-auto">
                 <h3 className="font-display text-xl font-semibold text-neutral-900">Mensaje enviado</h3>
                 <p className="text-sm text-neutral-600 mt-1.5">Te responderemos a la brevedad desde nuestra oficina.</p>
                 <button
@@ -135,33 +135,35 @@ export const Contact: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={submit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={submit} className="flex-1 flex flex-col gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label>
+                    <span className={lab}>Nombre y apellido *</span>
+                    <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
+                  </label>
+                  <label>
+                    <span className={lab}>Teléfono / WhatsApp *</span>
+                    <input required type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={field} />
+                  </label>
+                </div>
                 <label>
-                  <span className={lab}>Nombre y apellido *</span>
-                  <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
-                </label>
-                <label>
-                  <span className={lab}>Teléfono / WhatsApp *</span>
-                  <input required type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={field} />
-                </label>
-                <label className="sm:col-span-2">
                   <span className={lab}>Email</span>
                   <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={field} />
                 </label>
-                <label className="sm:col-span-2">
+                <label className="flex-1 flex flex-col">
                   <span className={lab}>Mensaje *</span>
                   <textarea
                     required
                     rows={4}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full bg-neutral-50 border border-neutral-200 rounded-lg text-sm text-neutral-900 p-3.5 focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors resize-none"
+                    className="w-full flex-1 min-h-[140px] bg-neutral-50 border border-neutral-200 rounded-lg text-sm text-neutral-900 p-3.5 focus:outline-none focus:border-neutral-900 focus:bg-white transition-colors resize-none"
                   />
                 </label>
                 <button
                   type="submit"
                   disabled={sending}
-                  className="sm:col-span-2 h-11 rounded-lg bg-[#0F1115] hover:bg-neutral-800 text-white text-sm font-semibold transition-colors disabled:opacity-50"
+                  className="h-11 rounded-lg bg-[#0F1115] hover:bg-neutral-800 text-white text-sm font-semibold transition-colors disabled:opacity-50"
                 >
                   {sending ? 'Enviando...' : 'Enviar mensaje'}
                 </button>
