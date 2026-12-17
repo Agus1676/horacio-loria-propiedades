@@ -59,6 +59,16 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
           <span className="font-mono text-[11px] font-medium bg-[#0F1115]/85 backdrop-blur-sm text-white px-2.5 py-1 rounded-md">
             {property.refCode}
           </span>
+          {property.status === 'RESERVADO' && (
+            <span className="text-[11px] font-semibold bg-red-600 text-white px-2.5 py-1 rounded-md uppercase tracking-wide">
+              Reservado
+            </span>
+          )}
+          {property.status === 'VENDIDO' && (
+            <span className="text-[11px] font-semibold bg-neutral-900 text-white px-2.5 py-1 rounded-md uppercase tracking-wide">
+              Vendido
+            </span>
+          )}
           {isSale && (
             <span className="text-[11px] font-semibold bg-[#0F3D5E] text-white px-2.5 py-1 rounded-md uppercase tracking-wide">
               Venta
