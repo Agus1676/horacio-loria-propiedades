@@ -16,7 +16,7 @@ async function main() {
   await prisma.siteConfig.deleteMany();
 
   // 2. Crear Usuario Administrador
-  const hashedPassword = await bcrypt.hash('admin123', 10);
+  const hashedPassword = await bcrypt.hash('HoracioLoria2026', 10);
   const admin = await prisma.user.create({
     data: {
       email: 'admin@horacioloria.com.ar',

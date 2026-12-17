@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('--- Seeding Neon PostgreSQL for Horacio Loria Propiedades ---');
 
-  const hashedPassword = await bcrypt.hash('admin123', 10);
+  const hashedPassword = await bcrypt.hash('HoracioLoria2026', 10);
   await prisma.user.upsert({
     where: { email: 'admin@horacioloria.com.ar' },
     update: { password: hashedPassword, name: 'Horacio Loria', role: 'ADMIN' },
