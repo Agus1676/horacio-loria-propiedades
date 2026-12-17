@@ -1,0 +1,147 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Property {
+  id             String            @id @default(uuid())
+  slug           String            @unique
+  title          String
+  description    String
+  operation      String            // "VENTA", "ALQUILER", "TEMPORARIO"
+  propertyType   String            // "CASA", "DEPARTAMENTO", "LOTE", "LOCAL", "CHALET", "OFICINA", "CAMPO"
+  price          Float?
+  currency       String            @default("USD") // "USD", "ARS"
+  consultPrice   Boolean           @default(false)
+  expenses       Float?            // Expensas en ARS
+  address        String
+  zone           String
+  city           String            @default("Necochea")
+  state          String            @default("Buenos Aires")
+  latitude       Float?
+  longitude      Float?
+  totalSurface   Float?
+  coveredSurface Float?
+  rooms          Int?
+  bedrooms       Int?
+  bathrooms      Int?
+  garages        Int?
+  age            Int?
+  disposition    String?
+  floor          String?
+  status         String            @default("DISPONIBLE") // "DISPONIBLE", "RESERVADO", "VENDIDO", "PAUSADO"
+  featured       Boolean           @default(false)
+  refCode        String            @unique
+  amenities      String            @default("[]")
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  images         PropertyImage[]
+  videos         PropertyVideo[]
+  bookings       PropertyBooking[]
+  inquiries      Inquiry[]
+}
+
+model PropertyBooking {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  startDate  String
+  endDate    String
+  guestName  String?
+  notes      String?
+  status     String   @default("RESERVADO")
+  createdAt  DateTime @default(now())
+}
+
+model PropertyImage {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url        String
+  isMain     Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model PropertyVideo {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url        String
+  title      String?
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model Inquiry {
+  id         String    @id @default(uuid())
+  propertyId String?
+  property   Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  name       String
+  email      String
+  phone      String
+  message    String
+  status     String    @default("NUEVA")
+  notes      String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model ValuationRequest {
+  id               String   @id @default(uuid())
+  name             String
+  email            String
+  phone            String
+  propertyType     String
+  address          String
+  zone             String
+  desiredOperation String
+  approxSurface    Float?
+  rooms            Int?
+  comments         String?
+  status           String   @default("PENDIENTE")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model SiteConfig {
+  id                 String   @id @default("default")
+  name               String   @default("HORACIO LORIA")
+  subtitle           String   @default("Propiedades")
+  logoUrl            String?
+  heroImage          String?
+  heroTitle          String   @default("Excelencia inmobiliaria en Necochea")
+  heroSubtitle       String   @default("Trayectoria, rigor arquitectónico y asesoramiento personalizado frente al mar y el parque.")
+  aboutPhoto         String?
+  aboutTitle         String   @default("Más de dos décadas construyendo confianza en la costa")
+  aboutText          String   @default("En Horacio Loria Propiedades acompañamos cada operación con transparencia, conocimiento profundo del mercado de Necochea y atención directa.")
+  aboutMetrics       String   @default("[{\"label\":\"Años de Trayectoria\",\"value\":\"+25\"},{\"label\":\"Operaciones Concretadas\",\"value\":\"+850\"},{\"label\":\"Propiedades en Cartera\",\"value\":\"120+\"}]")
+  valuationCtaTitle  String   @default("¿Querés conocer el valor real de tu propiedad?")
+  valuationCtaText   String   @default("Realizamos tasaciones profesionales con criterio de mercado y confidencialidad absoluta en Necochea y Quequén.")
+  matricula          String   @default("Matrícula N° 371 · Provincia de Buenos Aires")
+  whatsappNumber     String   @default("2262 61-4161")
+  whatsappLinkNumber String   @default("5492262614161")
+  phone              String?
+  email              String?  @default("naloria400@gmail.com")
+  address            String   @default("Calle 4 N° 3943, Necochea, Provincia de Buenos Aires")
+  hours              String   @default("De 9:00 a 16:00 hs")
+  instagram          String?
+  facebook           String?
+  googleMapsUrl      String?
+  updatedAt          DateTime @updatedAt
+}
