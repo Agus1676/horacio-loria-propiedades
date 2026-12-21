@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, MapPin, Check, Users, BedDouble, Bath, Car, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, MapPin, Check, Users, BedDouble, Bath, Car, Maximize2, Copy } from 'lucide-react';
 import { Property } from '../../types';
 import { EASE, buildWaLink, parseAmenities } from '../../lib/motion';
 import { maxGuests } from '../../lib/stays';
@@ -33,6 +33,7 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
   const [form, setForm] = useState({ name: '', phone: '' });
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const images = property.images?.length
     ? property.images
@@ -61,6 +62,15 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
 
   const dates = checkIn || checkOut ? `Fechas: ${checkIn || 'a definir'} al ${checkOut || 'a definir'}. ` : '';
   const url = typeof window !== 'undefined' ? `${window.location.origin}/propiedades/${property.slug}` : '';
+  const shareWa = `https://wa.me/?text=${encodeURIComponent(
+    `Mirá esta propiedad en Horacio Loria (${property.refCode}): ${property.title} — ${url}`
+  )}`;
+  const handleCopy = () => {
+    if (!url) return;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
   const wa = buildWaLink(
     config?.whatsappLinkNumber,
     isSale
@@ -156,6 +166,27 @@ export const PropertyView: React.FC<Props> = ({ property, mode, onClose }) => {
                   <Maximize2 className="w-4 h-4 text-neutral-400" /> {property.totalSurface} m²
                 </span>
               ) : null}
+            </div>
+
+            {/* Compartir propiedad */}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-xs font-medium text-neutral-700 transition-colors"
+              >
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copied ? '¡Link copiado!' : 'Copiar link'}</span>
+              </button>
+              <a
+                href={shareWa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-neutral-200 bg-neutral-50 hover:border-[#25D366] hover:bg-[#25D366]/10 text-xs font-medium text-neutral-700 transition-colors"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#16A34A]" />
+                <span>Compartir por WhatsApp</span>
+              </a>
             </div>
 
             {/* Galería adaptativa compacta */}

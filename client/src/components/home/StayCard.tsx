@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin, Maximize2, Film } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Users, BedDouble, Car, Wifi, MapPin, Maximize2, Film, Copy, Check, Share2 } from 'lucide-react';
 import { Property } from '../../types';
 import { buildWaLink, parseAmenities } from '../../lib/motion';
 import { maxGuests } from '../../lib/stays';
@@ -17,6 +17,7 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
   const { checkIn, checkOut, guests } = useStay();
   const photos = (property.images || []).slice(0, 4);
   const [idx, setIdx] = useState(0);
+  const [copied, setCopied] = useState(false);
   const amenities = parseAmenities(property.amenities);
   const wifi = amenities.some((a) => /wi-?fi/i.test(a));
   const isSale = property.operation === 'VENTA';
@@ -37,6 +38,19 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
     ? `Hola Horacio Loria Propiedades, consulto por "${property.title}" en venta (Ref ${property.refCode}).`
     : `Hola Horacio Loria Propiedades, consulto disponibilidad para "${property.title}" (Ref ${property.refCode}).${dates} Huéspedes: ${guests}.`;
   const wa = buildWaLink(config?.whatsappLinkNumber, waMsg);
+  const shareUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}/propiedades/${property.slug}` : '';
+  const shareWa = `https://wa.me/?text=${encodeURIComponent(
+    `Mirá esta propiedad en Horacio Loria (${property.refCode}): ${property.title} — ${shareUrl}`
+  )}`;
+
+  const handleCopyLink = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!shareUrl) return;
+    navigator.clipboard?.writeText(shareUrl).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
     <article className="group bg-white rounded-xl border border-neutral-200 hover:border-neutral-300 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col overflow-hidden h-full">
@@ -80,6 +94,28 @@ export const StayCard: React.FC<Props> = ({ property, onOpen }) => {
               {property.videos.length === 1 ? 'Video' : `${property.videos.length} videos`}
             </span>
           )}
+        </div>
+        <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            title={copied ? '¡Link copiado!' : 'Copiar link'}
+            aria-label="Copiar link de la propiedad"
+            className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-800 shadow-sm flex items-center justify-center transition-colors"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+          </button>
+          <a
+            href={shareWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            title="Compartir por WhatsApp"
+            aria-label="Compartir propiedad por WhatsApp"
+            className="w-8 h-8 rounded-full bg-white/90 hover:bg-[#25D366] text-neutral-800 hover:text-white shadow-sm flex items-center justify-center transition-colors"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+          </a>
         </div>
         {photos.length > 1 && (
           <>
