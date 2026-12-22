@@ -8661,5 +8661,1388 @@
     ],
     "videos": [],
     "bookings": []
+  },
+  {
+    "id": "561052c1-e201-4687-b4bb-984d4f3369b0",
+    "slug": "casa-en-venta-3-ambientes-villa-balnearia-hl-159",
+    "title": "Casa en Venta 3 Ambientes — Villa Balnearia",
+    "description": "Casa en 22 y 81 bis\nEn oferta\n3 ambientes con garage, consola espacio aéreo\nOferta En $65000 usd",
+    "operation": "VENTA",
+    "propertyType": "CASA",
+    "price": 65000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "22 y 81 bis",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": null,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 1,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-159",
+    "amenities": "[\"Cochera\"]",
+    "createdAt": "2026-12-22T18:07:06.714Z",
+    "updatedAt": "2026-12-22T18:07:06.714Z",
+    "images": [
+      {
+        "id": "aada280f-6acf-415d-b33c-e83b5bb4417c",
+        "propertyId": "561052c1-e201-4687-b4bb-984d4f3369b0",
+        "url": "/catalog/HL-159/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:06.714Z"
+      },
+      {
+        "id": "a8f0647a-3308-4fdd-ad59-7e0f67d52385",
+        "propertyId": "561052c1-e201-4687-b4bb-984d4f3369b0",
+        "url": "/catalog/HL-159/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:06.714Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+    "slug": "chalet-en-venta-3-ambientes-villa-balnearia-hl-160",
+    "title": "Chalet en Venta 3 Ambientes — Villa Balnearia",
+    "description": "Casa en calle 28 n 4121\nHermoso chalet en uno de los barrios más lindos\nTres ambientes con patio y garaje\n$80000 usd",
+    "operation": "VENTA",
+    "propertyType": "CHALET",
+    "price": 80000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "calle 28 n 4121",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": null,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 1,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-160",
+    "amenities": "[\"Cochera\",\"Patio\"]",
+    "createdAt": "2026-12-22T18:07:11.169Z",
+    "updatedAt": "2026-12-22T18:07:11.169Z",
+    "images": [
+      {
+        "id": "38521350-445c-4c90-b8ed-c127ea8741b8",
+        "propertyId": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+        "url": "/catalog/HL-160/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:11.169Z"
+      },
+      {
+        "id": "45137164-9522-440d-9d99-0ec58b355533",
+        "propertyId": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+        "url": "/catalog/HL-160/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:11.169Z"
+      },
+      {
+        "id": "8953b91a-4ba7-44af-84ef-37fe157838e1",
+        "propertyId": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+        "url": "/catalog/HL-160/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:11.169Z"
+      },
+      {
+        "id": "573ed2f7-468c-49f5-ba35-17dcde7bf15d",
+        "propertyId": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+        "url": "/catalog/HL-160/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:11.169Z"
+      },
+      {
+        "id": "34b56fe9-033e-40b8-93c7-dafeeb333cf3",
+        "propertyId": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+        "url": "/catalog/HL-160/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:11.169Z"
+      },
+      {
+        "id": "fcce58e8-de25-4df2-8392-64dcea4dca0f",
+        "propertyId": "598c260b-1f9f-4905-9062-92d7e4743bd9",
+        "url": "/catalog/HL-160/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:11.169Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+    "slug": "casa-en-venta-5-ambientes-centro-hl-161",
+    "title": "Casa en Venta 5 Ambientes — Centro",
+    "description": "Casa en calle 14 n 3374\nCasi 69\nExcepcional edificacion\n5 ambientes\nDos baños\nDos plantas\nGarage\nParrilla\nPatios\nEn $135000usd",
+    "operation": "VENTA",
+    "propertyType": "CASA",
+    "price": 135000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "calle 14 n 3374",
+    "zone": "Centro",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": null,
+    "coveredSurface": null,
+    "rooms": 5,
+    "bedrooms": null,
+    "bathrooms": 2,
+    "garages": 1,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-161",
+    "amenities": "[\"Parrilla\",\"Cochera\",\"Patio\"]",
+    "createdAt": "2026-12-22T18:07:14.939Z",
+    "updatedAt": "2026-12-22T18:07:14.939Z",
+    "images": [
+      {
+        "id": "fc628809-e7e3-457d-9c51-1f8dfa56ffe1",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "5d7f9c65-0624-4f0a-8610-bed1bb9f6e5f",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "7098755a-92c6-4514-8edf-4a6d8b4d67b0",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "c8ab22b6-4acf-436b-800e-8e1cb966eb51",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "a1d7b5fc-94ee-48bd-a6e1-7469a7d71c22",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "c8af3b21-a010-401c-85ba-04033a0848e0",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "583424d0-2213-4276-9be0-3500c44aa095",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/07.webp",
+        "isMain": false,
+        "order": 6,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "17805e05-a568-4832-9715-79bdc49db874",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/08.webp",
+        "isMain": false,
+        "order": 7,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      },
+      {
+        "id": "55dae6e4-cb89-4619-a04e-bf891e1365fa",
+        "propertyId": "3abfcd9f-1bfc-4db9-b1a4-d253e7fd97f0",
+        "url": "/catalog/HL-161/09.webp",
+        "isMain": false,
+        "order": 8,
+        "createdAt": "2026-12-22T18:07:14.939Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+    "slug": "casa-en-venta-5-ambientes-villa-balnearia-hl-162",
+    "title": "Casa en Venta 5 Ambientes — Villa Balnearia",
+    "description": "Excepcional oportunidad\nCasa 5 ambientes dos plantas dos baños\nQuincho\nPiscina sobre lote 10x40\ny con salón de evento con piscina climatizada en lote de 10x50\nTotalmente equipado\nConsulte su valor\nAceptamos casa o departamento en pinamar, Mar del plata\nEn zona muy tranquila a solo 10 cuadras del centro comercial",
+    "operation": "VENTA",
+    "propertyType": "CASA",
+    "price": null,
+    "currency": "USD",
+    "consultPrice": true,
+    "expenses": null,
+    "address": "Villa Balnearia, Necochea",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 400,
+    "coveredSurface": null,
+    "rooms": 5,
+    "bedrooms": null,
+    "bathrooms": 2,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-162",
+    "amenities": "[\"Piscina\",\"Quincho\"]",
+    "createdAt": "2026-12-22T18:07:21.190Z",
+    "updatedAt": "2026-12-22T18:07:21.190Z",
+    "images": [
+      {
+        "id": "65445fa5-da31-4e0e-9e93-ec4eef6417ab",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "e6c9bf6d-9cc4-4dca-b462-e929f483982e",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "17d7e8a7-f1fc-4f91-81a5-e3f3d4c2760d",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "3d4228b2-ed89-4045-afa1-af73a99e23a8",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "e597e06f-8a41-4a3e-85f6-1dabbb3e10a6",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "0441f1af-4f11-4a66-8ee2-f377282ae6ec",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "e3fdc366-d9f2-4cdd-bee2-eddd4869fadd",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/07.webp",
+        "isMain": false,
+        "order": 6,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "8ff459d8-bac9-4b17-851a-6065c47909f9",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/08.webp",
+        "isMain": false,
+        "order": 7,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "181a6677-21d5-49ff-86fc-e5eceeeb2e6f",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/09.webp",
+        "isMain": false,
+        "order": 8,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "846f38b8-4c8d-4f7b-a7b2-13c69d68518d",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/10.webp",
+        "isMain": false,
+        "order": 9,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "9d63cd1b-ed2a-414b-921d-9cd3ca9b779f",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/11.webp",
+        "isMain": false,
+        "order": 10,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "e9095d22-eb75-49b5-a431-69c36eb1b4c8",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/12.webp",
+        "isMain": false,
+        "order": 11,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "37b8d186-61b3-454b-bc2f-62a21bf6329c",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/13.webp",
+        "isMain": false,
+        "order": 12,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "338a5699-42f9-4b13-94ff-d3844cfad8d5",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/14.webp",
+        "isMain": false,
+        "order": 13,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "a4b7035f-e15d-41b4-a2c3-5c9ea739d088",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/15.webp",
+        "isMain": false,
+        "order": 14,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "63f16976-cb04-4a49-abd7-01066c5f655a",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/16.webp",
+        "isMain": false,
+        "order": 15,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "401ebee9-dec4-4fe5-87fe-e8d162aa5a17",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/17.webp",
+        "isMain": false,
+        "order": 16,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "832fa319-3db4-4de8-b833-9b6e90419d91",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/18.webp",
+        "isMain": false,
+        "order": 17,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "5f9eb380-1509-4117-b3e0-ed621750e4f6",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/19.webp",
+        "isMain": false,
+        "order": 18,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "9130ce2c-ad49-4f46-aa47-01f09de0fec6",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/20.webp",
+        "isMain": false,
+        "order": 19,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "c0268662-8a82-4ea5-879c-d2c6aecdf1d8",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/21.webp",
+        "isMain": false,
+        "order": 20,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "d0b14472-fd7a-46b4-b72f-538bc296fd64",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/22.webp",
+        "isMain": false,
+        "order": 21,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "0c448ced-92a1-4e0f-8c4e-d6240153dce5",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/23.webp",
+        "isMain": false,
+        "order": 22,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "edd930df-07e6-48d0-a24e-558f1d433a1b",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/24.webp",
+        "isMain": false,
+        "order": 23,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "5b88cbec-8354-4479-952e-08e6953dffeb",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/25.webp",
+        "isMain": false,
+        "order": 24,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "47c3c72f-13c8-4112-a8f7-3203256a5ac0",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/26.webp",
+        "isMain": false,
+        "order": 25,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "9f40ae2e-4e39-44cc-96a0-149fa147d852",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/27.webp",
+        "isMain": false,
+        "order": 26,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "f28b9817-a5ef-4daf-9328-f8fb8b440970",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/28.webp",
+        "isMain": false,
+        "order": 27,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "2193b9dc-7a1f-48da-b644-2e5ca5d5c987",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/29.webp",
+        "isMain": false,
+        "order": 28,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "4a24bf3e-bcb8-4ffe-9e8e-f08877832586",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/30.webp",
+        "isMain": false,
+        "order": 29,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "e8b19521-01cc-465e-aff7-418f64818424",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/31.webp",
+        "isMain": false,
+        "order": 30,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "4edafb5a-a3b8-43ff-9719-94802a22abd2",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/32.webp",
+        "isMain": false,
+        "order": 31,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      },
+      {
+        "id": "db781e85-c0d8-4f54-b6d9-7bdfb1facf4d",
+        "propertyId": "a2ec7387-6050-44c3-bc95-ec97150d050e",
+        "url": "/catalog/HL-162/33.webp",
+        "isMain": false,
+        "order": 32,
+        "createdAt": "2026-12-22T18:07:21.190Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "18546069-79e6-4a52-b8a0-529336be7a55",
+    "slug": "casa-en-venta-3-ambientes-villa-balnearia-hl-163",
+    "title": "Casa en Venta 3 Ambientes — Villa Balnearia",
+    "description": "Oportunidad\nCasa 3 ambientes con salon\nLoza\nEspacio aereo y patio\na reciclar en 77 y 38\nEn $38000 usd",
+    "operation": "VENTA",
+    "propertyType": "CASA",
+    "price": 38000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "77 y 38",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": null,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-163",
+    "amenities": "[\"Patio\"]",
+    "createdAt": "2026-12-22T18:07:23.109Z",
+    "updatedAt": "2026-12-22T18:07:23.109Z",
+    "images": [
+      {
+        "id": "b80210ce-1c32-4bd3-8555-965dbb2f824d",
+        "propertyId": "18546069-79e6-4a52-b8a0-529336be7a55",
+        "url": "/catalog/HL-163/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:23.109Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "8b5acccc-4d29-4231-99d3-08b8531538f2",
+    "slug": "departamento-en-venta-3-ambientes-centro-hl-164",
+    "title": "Departamento en Venta 3 Ambientes — Centro",
+    "description": "Departamento en venta. Tres ambientes en 67 y 6\n90mts.°\nTodos los servicios",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": null,
+    "currency": "USD",
+    "consultPrice": true,
+    "expenses": null,
+    "address": "67 y 6",
+    "zone": "Centro",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 90,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-164",
+    "amenities": "[]",
+    "createdAt": "2026-12-22T18:07:25.796Z",
+    "updatedAt": "2026-12-22T18:07:25.796Z",
+    "images": [
+      {
+        "id": "940ba40e-68ec-4121-8f4b-18d5a326d346",
+        "propertyId": "8b5acccc-4d29-4231-99d3-08b8531538f2",
+        "url": "/catalog/HL-164/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:25.796Z"
+      },
+      {
+        "id": "686c99b4-15b3-439e-9394-1f6abf87f326",
+        "propertyId": "8b5acccc-4d29-4231-99d3-08b8531538f2",
+        "url": "/catalog/HL-164/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:25.796Z"
+      },
+      {
+        "id": "ab470fad-bc7b-4ecd-9283-279eebd0c1e3",
+        "propertyId": "8b5acccc-4d29-4231-99d3-08b8531538f2",
+        "url": "/catalog/HL-164/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:25.796Z"
+      },
+      {
+        "id": "4b9217f2-232b-4675-8441-c6c15d326914",
+        "propertyId": "8b5acccc-4d29-4231-99d3-08b8531538f2",
+        "url": "/catalog/HL-164/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:25.796Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "08ec88ce-8687-4202-8d7f-006ab1ac1dc2",
+    "slug": "departamento-en-venta-2-ambientes-villa-balnearia-hl-165",
+    "title": "Departamento en Venta 2 Ambientes — Villa Balnearia",
+    "description": "Departamento amplio dos ambientes hecho a nuevo ,\n55mts°\nCon balcon, vista al mar\n$45000 usd",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 45000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "Villa Balnearia, Necochea",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 55,
+    "coveredSurface": null,
+    "rooms": 2,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-165",
+    "amenities": "[\"Vista al mar\",\"Balcón\"]",
+    "createdAt": "2026-12-22T18:07:28.038Z",
+    "updatedAt": "2026-12-22T18:07:28.038Z",
+    "images": [
+      {
+        "id": "679f8a5c-f732-4627-b145-75e405aa5f54",
+        "propertyId": "08ec88ce-8687-4202-8d7f-006ab1ac1dc2",
+        "url": "/catalog/HL-165/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:28.038Z"
+      },
+      {
+        "id": "2e4e472d-0c40-429e-b832-f52ed9965bb5",
+        "propertyId": "08ec88ce-8687-4202-8d7f-006ab1ac1dc2",
+        "url": "/catalog/HL-165/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:28.038Z"
+      },
+      {
+        "id": "29caba60-f9b3-4fec-9466-da02a279127f",
+        "propertyId": "08ec88ce-8687-4202-8d7f-006ab1ac1dc2",
+        "url": "/catalog/HL-165/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:28.038Z"
+      },
+      {
+        "id": "7283ec44-5c32-4897-9278-a3b5edf3ca33",
+        "propertyId": "08ec88ce-8687-4202-8d7f-006ab1ac1dc2",
+        "url": "/catalog/HL-165/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:28.038Z"
+      },
+      {
+        "id": "3be1db21-005f-462e-8224-93f90cd1f996",
+        "propertyId": "08ec88ce-8687-4202-8d7f-006ab1ac1dc2",
+        "url": "/catalog/HL-165/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:28.038Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "1dc1d73e-6134-463d-8439-2616325a7df3",
+    "slug": "departamento-en-venta-3-ambientes-centro-hl-166",
+    "title": "Departamento en Venta 3 Ambientes — Centro",
+    "description": "Departamento 3 ambientes en 67 entre 4 y 6\n90mts°\nEn $50000usd",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 50000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "67 entre 4 y 6",
+    "zone": "Centro",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 90,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-166",
+    "amenities": "[]",
+    "createdAt": "2026-12-22T18:07:31.026Z",
+    "updatedAt": "2026-12-22T18:07:31.026Z",
+    "images": [
+      {
+        "id": "712f4f57-fafc-472e-bd86-2aa3a9c1471f",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      },
+      {
+        "id": "e7533049-9a73-48b7-95d3-5d637b80f3d5",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      },
+      {
+        "id": "686ef43e-f7fb-4ca1-aaf8-3e561473dff8",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      },
+      {
+        "id": "760cbf18-d395-4796-b0fa-e2d94f9949a6",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      },
+      {
+        "id": "06f075bc-b6fa-453b-9f0f-9593565083c9",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      },
+      {
+        "id": "f4c4ae5f-97f5-48ef-9427-bc55ddc645b0",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      },
+      {
+        "id": "3a337b63-d993-4f4b-8fb8-4c6d745ee353",
+        "propertyId": "1dc1d73e-6134-463d-8439-2616325a7df3",
+        "url": "/catalog/HL-166/07.webp",
+        "isMain": false,
+        "order": 6,
+        "createdAt": "2026-12-22T18:07:31.026Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "fb7d2788-f13d-4e82-b7fe-684c89f4af4b",
+    "slug": "departamento-en-venta-villa-balnearia-hl-167",
+    "title": "Departamento en Venta — Villa Balnearia",
+    "description": "Departamento nuevo equipamiento .full\nPiscina climatizada, parrilla y cochera\nEn $70000 usd\nAv 2 n 4022",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 70000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "Villa Balnearia, Necochea",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": null,
+    "coveredSurface": null,
+    "rooms": null,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 1,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-167",
+    "amenities": "[\"Piscina\",\"Parrilla\",\"Cochera\"]",
+    "createdAt": "2026-12-22T18:07:33.457Z",
+    "updatedAt": "2026-12-22T18:07:33.457Z",
+    "images": [
+      {
+        "id": "f1486af1-d473-4e54-95ad-37989709e640",
+        "propertyId": "fb7d2788-f13d-4e82-b7fe-684c89f4af4b",
+        "url": "/catalog/HL-167/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:33.457Z"
+      },
+      {
+        "id": "0f5ce540-4bcb-43b5-822c-9b55916a9a60",
+        "propertyId": "fb7d2788-f13d-4e82-b7fe-684c89f4af4b",
+        "url": "/catalog/HL-167/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:33.457Z"
+      },
+      {
+        "id": "5642bad4-94d9-4cea-9b98-8d77c5497a29",
+        "propertyId": "fb7d2788-f13d-4e82-b7fe-684c89f4af4b",
+        "url": "/catalog/HL-167/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:33.457Z"
+      },
+      {
+        "id": "666a313e-2602-4eba-b8bc-9b56743387f5",
+        "propertyId": "fb7d2788-f13d-4e82-b7fe-684c89f4af4b",
+        "url": "/catalog/HL-167/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:33.457Z"
+      },
+      {
+        "id": "57869999-0059-4068-8bf3-9fbe9a145cb4",
+        "propertyId": "fb7d2788-f13d-4e82-b7fe-684c89f4af4b",
+        "url": "/catalog/HL-167/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:33.457Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+    "slug": "departamento-en-venta-2-ambientes-villa-balnearia-hl-168",
+    "title": "Departamento en Venta 2 Ambientes — Villa Balnearia",
+    "description": "Departamento dos ambientes 60mts ° en av 2 y 81\nTodos los servicios\n$52000usd",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 52000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "av 2 y 81",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 60,
+    "coveredSurface": null,
+    "rooms": 2,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-168",
+    "amenities": "[]",
+    "createdAt": "2026-12-22T18:07:35.981Z",
+    "updatedAt": "2026-12-22T18:07:35.981Z",
+    "images": [
+      {
+        "id": "baeea2ac-23a1-44bd-8574-34fa6cdb3556",
+        "propertyId": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+        "url": "/catalog/HL-168/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:35.981Z"
+      },
+      {
+        "id": "f880f1f2-5637-4bdc-8230-871349e63076",
+        "propertyId": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+        "url": "/catalog/HL-168/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:35.981Z"
+      },
+      {
+        "id": "578ca576-67ab-403a-933b-f8767eb6e649",
+        "propertyId": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+        "url": "/catalog/HL-168/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:35.981Z"
+      },
+      {
+        "id": "65d72820-eb5b-4dd8-9286-5f7c3a363d60",
+        "propertyId": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+        "url": "/catalog/HL-168/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:35.981Z"
+      },
+      {
+        "id": "babc7bda-8f27-434e-8e72-fb0ae46dc44f",
+        "propertyId": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+        "url": "/catalog/HL-168/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:35.981Z"
+      },
+      {
+        "id": "6f599685-0305-436b-976a-3022ece4e4da",
+        "propertyId": "28aae52b-c69e-4cf0-84c8-8f5cab3bed19",
+        "url": "/catalog/HL-168/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:35.981Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+    "slug": "duplex-en-venta-3-ambientes-villa-balnearia-hl-169",
+    "title": "Dúplex en Venta 3 Ambientes — Villa Balnearia",
+    "description": "Duplex Ph. En 79 casi 24. A estrenar\n$80000usd\n3 ambientes 98mts.°",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 80000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "79 casi 24. A estrenar",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 98,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-169",
+    "amenities": "[]",
+    "createdAt": "2026-12-22T18:07:40.274Z",
+    "updatedAt": "2026-12-22T18:07:40.274Z",
+    "images": [
+      {
+        "id": "ef873c3f-7e4d-44a3-bac0-663c964036c7",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "6954d7e6-3b0b-454f-a14d-21c9653dd53b",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "244289c3-a901-4ad6-9384-1fa5d78b0a70",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "df61bc2e-207b-48f9-8941-cf2e281afd7d",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "dd944cd3-6db9-439b-8fcf-75dd97293b69",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "3cd4d87d-8878-4ded-a6d3-756cc207dc16",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "b3a6dfc4-482c-4de6-a038-489f70dad6df",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/07.webp",
+        "isMain": false,
+        "order": 6,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "928edd60-dd5b-445f-8b21-3006aea9ac85",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/08.webp",
+        "isMain": false,
+        "order": 7,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "74abfd3a-12c8-45ad-b8a2-c526681e768f",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/09.webp",
+        "isMain": false,
+        "order": 8,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "77083131-814e-440c-bf26-3fb4a2118f6e",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/10.webp",
+        "isMain": false,
+        "order": 9,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "0bf66398-18fa-4a66-8382-13766e83315e",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/11.webp",
+        "isMain": false,
+        "order": 10,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "7370d39a-0879-4a1e-b562-d11c5a9cba56",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/12.webp",
+        "isMain": false,
+        "order": 11,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "7f036e15-09a1-4660-80b4-b2be81760eed",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/13.webp",
+        "isMain": false,
+        "order": 12,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "218af42a-329e-4fb3-9d04-a73303e4109b",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/14.webp",
+        "isMain": false,
+        "order": 13,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "dc89ec7b-e67b-4da2-a66d-83ef54a53667",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/15.webp",
+        "isMain": false,
+        "order": 14,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "246f3014-81a1-4dce-b172-fbd4242e7c34",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/16.webp",
+        "isMain": false,
+        "order": 15,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      },
+      {
+        "id": "067437ce-8b65-417a-b4a0-2fcb9a1b0192",
+        "propertyId": "bdf1f962-f29a-40fb-a896-77f43e0309ae",
+        "url": "/catalog/HL-169/17.webp",
+        "isMain": false,
+        "order": 16,
+        "createdAt": "2026-12-22T18:07:40.274Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "84a24378-f4ea-46f3-bacd-cdab5637eb45",
+    "slug": "duplex-en-venta-villa-balnearia-hl-170",
+    "title": "Dúplex en Venta — Villa Balnearia",
+    "description": "Duples en 24 y 89\n119mts, dos plantas",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": null,
+    "currency": "USD",
+    "consultPrice": true,
+    "expenses": null,
+    "address": "24 y 89",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 119,
+    "coveredSurface": null,
+    "rooms": null,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-170",
+    "amenities": "[]",
+    "createdAt": "2026-12-22T18:07:49.035Z",
+    "updatedAt": "2026-12-22T18:07:49.035Z",
+    "images": [
+      {
+        "id": "1d7a8c1c-163f-4ef3-bdcc-9997d13309eb",
+        "propertyId": "84a24378-f4ea-46f3-bacd-cdab5637eb45",
+        "url": "/catalog/HL-170/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:49.035Z"
+      }
+    ],
+    "videos": [
+      {
+        "id": "cb086668-8483-4aa7-affc-8874d1303dba",
+        "propertyId": "84a24378-f4ea-46f3-bacd-cdab5637eb45",
+        "url": "/catalog/HL-170/video-1.mp4",
+        "title": "Recorrido 1",
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:49.035Z"
+      }
+    ],
+    "bookings": []
+  },
+  {
+    "id": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+    "slug": "departamento-en-venta-3-ambientes-quequen-hl-171",
+    "title": "Departamento en Venta 3 Ambientes — Quequén",
+    "description": "Departamento 3 ambientes con cocheras y baulera en Pinocho\nbalcon parrilla . Cochera $180000usd",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 180000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "Edificio Pinocho, Quequén",
+    "zone": "Quequén",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": null,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 1,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-171",
+    "amenities": "[\"Parrilla\",\"Cochera\",\"Balcón\",\"Baulera\"]",
+    "createdAt": "2026-12-22T18:07:51.835Z",
+    "updatedAt": "2026-12-22T18:07:51.835Z",
+    "images": [
+      {
+        "id": "aa4f2358-642f-4069-8649-0a8210510a9c",
+        "propertyId": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+        "url": "/catalog/HL-171/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:51.835Z"
+      },
+      {
+        "id": "266dcc66-b3f6-42d5-aace-a274f38f80df",
+        "propertyId": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+        "url": "/catalog/HL-171/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:51.835Z"
+      },
+      {
+        "id": "70fbcca8-51cf-4dec-99ff-24ada3c825f5",
+        "propertyId": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+        "url": "/catalog/HL-171/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:51.835Z"
+      },
+      {
+        "id": "0663c626-03ce-458a-b2e8-bce1627287af",
+        "propertyId": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+        "url": "/catalog/HL-171/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:51.835Z"
+      },
+      {
+        "id": "19b6957b-11cb-4043-af74-f8f18088da8f",
+        "propertyId": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+        "url": "/catalog/HL-171/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:51.835Z"
+      },
+      {
+        "id": "eb27de01-991d-4290-834a-b22759b0f22e",
+        "propertyId": "2b335b00-70df-4a6c-8ffc-94845e2aa6cc",
+        "url": "/catalog/HL-171/06.webp",
+        "isMain": false,
+        "order": 5,
+        "createdAt": "2026-12-22T18:07:51.835Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
+  },
+  {
+    "id": "7fb59229-2761-4fe8-ad7f-d721229b31b7",
+    "slug": "departamento-en-venta-3-ambientes-villa-balnearia-hl-172",
+    "title": "Departamento en Venta 3 Ambientes — Villa Balnearia",
+    "description": "3 ambientes en edificio soli\n95mts°\n$55000.USD",
+    "operation": "VENTA",
+    "propertyType": "DEPARTAMENTO",
+    "price": 55000,
+    "currency": "USD",
+    "consultPrice": false,
+    "expenses": null,
+    "address": "Edificio Soli, Necochea",
+    "zone": "Villa Balnearia",
+    "city": "Necochea",
+    "state": "Buenos Aires",
+    "latitude": null,
+    "longitude": null,
+    "totalSurface": 95,
+    "coveredSurface": null,
+    "rooms": 3,
+    "bedrooms": null,
+    "bathrooms": null,
+    "garages": 0,
+    "age": null,
+    "disposition": null,
+    "floor": null,
+    "status": "DISPONIBLE",
+    "featured": false,
+    "refCode": "HL-172",
+    "amenities": "[]",
+    "createdAt": "2026-12-22T18:07:54.069Z",
+    "updatedAt": "2026-12-22T18:07:54.069Z",
+    "images": [
+      {
+        "id": "37fbb5a1-cd98-4991-91da-78380adcdd21",
+        "propertyId": "7fb59229-2761-4fe8-ad7f-d721229b31b7",
+        "url": "/catalog/HL-172/01.webp",
+        "isMain": true,
+        "order": 0,
+        "createdAt": "2026-12-22T18:07:54.069Z"
+      },
+      {
+        "id": "15f3395a-1c93-40d9-8114-9dab41aeab8b",
+        "propertyId": "7fb59229-2761-4fe8-ad7f-d721229b31b7",
+        "url": "/catalog/HL-172/02.webp",
+        "isMain": false,
+        "order": 1,
+        "createdAt": "2026-12-22T18:07:54.069Z"
+      },
+      {
+        "id": "6f7a060b-4734-446f-8f95-cba729eaa2b7",
+        "propertyId": "7fb59229-2761-4fe8-ad7f-d721229b31b7",
+        "url": "/catalog/HL-172/03.webp",
+        "isMain": false,
+        "order": 2,
+        "createdAt": "2026-12-22T18:07:54.069Z"
+      },
+      {
+        "id": "da369135-7f3f-4580-9a4e-129cd1810fd8",
+        "propertyId": "7fb59229-2761-4fe8-ad7f-d721229b31b7",
+        "url": "/catalog/HL-172/04.webp",
+        "isMain": false,
+        "order": 3,
+        "createdAt": "2026-12-22T18:07:54.069Z"
+      },
+      {
+        "id": "3f05c0c9-10d0-4544-ae49-64ce2ac957f9",
+        "propertyId": "7fb59229-2761-4fe8-ad7f-d721229b31b7",
+        "url": "/catalog/HL-172/05.webp",
+        "isMain": false,
+        "order": 4,
+        "createdAt": "2026-12-22T18:07:54.069Z"
+      }
+    ],
+    "videos": [],
+    "bookings": []
   }
 ]
