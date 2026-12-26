@@ -78,6 +78,15 @@ export const FILTERS: { id: StayFilter; label: string }[] = [
   { id: 'PET', label: 'Pet friendly' },
 ];
 
+export const SALE_FILTERS: { id: StayFilter; label: string }[] = [
+  { id: 'ALL', label: 'Todas' },
+  { id: 'SALE_CASA', label: 'Casas' },
+  { id: 'SALE_DEPTO', label: 'Departamentos' },
+  { id: 'SALE_MAR', label: 'Vista frente al mar' },
+  { id: 'SALE_TERRENO', label: 'Terrenos' },
+  { id: 'SALE_CABANA', label: 'Cabañas' },
+];
+
 export const applyFilters = (
   stays: Property[],
   o: { filter: StayFilter; collection: string; guests: string; zone: string; type: string; fixedOperation?: 'VENTA' | 'TEMPORARIO' }
@@ -96,6 +105,22 @@ export const applyFilters = (
     switch (o.filter) {
       case 'TEMPORARIO': return p.operation === 'TEMPORARIO';
       case 'VENTA': return p.operation === 'VENTA';
+      case 'SALE_CASA': return p.operation === 'VENTA' && p.propertyType === 'CASA';
+      case 'SALE_DEPTO': return p.operation === 'VENTA' && p.propertyType === 'DEPARTAMENTO';
+      case 'SALE_MAR':
+        return (
+          p.operation === 'VENTA' &&
+          (/frente al mar|vista al mar|av\.?\s*2\b|502\b/i.test(
+            `${p.title} ${p.description} ${p.address} ${p.disposition || ''}`
+          ) ||
+            hasAmenity(p, /vista .*mar|frente al mar/i))
+        );
+      case 'SALE_TERRENO': return p.operation === 'VENTA' && p.propertyType === 'LOTE';
+      case 'SALE_CABANA':
+        return (
+          p.operation === 'VENTA' &&
+          (p.propertyType === 'CHALET' || /caba[ñn]a|chalet/i.test(`${p.title} ${p.description}`))
+        );
       case 'UP_TO_4': return p.operation === 'TEMPORARIO' && g <= 4;
       case 'FAMILY_5': return p.operation === 'TEMPORARIO' && g >= 5;
       case 'PARKING': return !!p.garages;

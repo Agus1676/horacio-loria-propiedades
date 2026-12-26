@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { LayoutGroup, motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Property } from '../../types';
-import { FILTERS, COLLECTIONS, applyFilters } from '../../lib/stays';
+import { FILTERS, SALE_FILTERS, COLLECTIONS, applyFilters } from '../../lib/stays';
 import { useStay } from '../../context/StayContext';
 import { EASE } from '../../lib/motion';
 import { StayCard } from './StayCard';
@@ -22,9 +22,7 @@ export const Catalog: React.FC<Props> = ({ stays, loading, title = 'Alojamientos
   const [open, setOpen] = useState<Property | null>(null);
   const [page, setPage] = useState(1);
 
-  const visibleFilters = fixedOperation === 'VENTA'
-    ? FILTERS.filter((f) => f.id === 'ALL' || f.id === 'PARKING')
-    : FILTERS;
+  const visibleFilters = fixedOperation === 'VENTA' ? SALE_FILTERS : FILTERS;
 
   const list = useMemo(
     () => applyFilters(stays, { filter, collection, guests, zone, type, fixedOperation }),
